@@ -1,0 +1,3 @@
+# progress backups never go into the public repo
+*progress*.json
+zz-*

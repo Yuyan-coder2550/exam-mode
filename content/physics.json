@@ -1,0 +1,2601 @@
+{
+"id": "physics",
+"name": "Physics",
+"short": "Physics",
+"color": "#3a6ff7",
+"examInfo": "Bioengineering Physics I (BE 1 4212): graded written exam + lab certificate. The equation sheet \"Equations (BE 03 – 2026)\" lists the formulas: you must know what each symbol means and when to use it.",
+"topics": [
+{
+"id": "p1",
+"t": "Measurement, significant figures and units",
+"src": "01 Introduction (part 1)",
+"learn": [
+{
+"k": "read",
+"t": "Models, theories and laws",
+"b": "Physics builds **models** (simplified pictures), **theories** (broad, testable explanations) and **laws** (concise statements of how nature behaves, often an equation, e.g. Newton's 2nd law). A **principle** is a more general statement, e.g. conservation of energy.\n> No measurement is exact: every measured value carries an **uncertainty** from the limited accuracy of the instrument (a ruler on a coin: about ± 1 mm)."
+},
+{
+"k": "read",
+"t": "Significant figures",
+"b": "The number of **significant figures** = number of reliably known digits.\n- 13.71 dm → **4** s.f.\n- 0.012 µm → **2** s.f. (leading zeros never count)\n- 60 kg is ambiguous (1 or 2 s.f.). Three s.f. must be written **60.0 kg** or 6.00 × 10^{1} kg.\n> **× and ÷**: the result keeps as many s.f. as the factor with the *fewest* s.f. 7.0 / 3.0 = 2.3; 7.5 × 1.2 = 9.0.\n> **+ and −**: the result is only as precise as the *least precise decimal place*.\n**Accuracy** = how close to the true value. **Precision** = how reproducible / how fine the scale is. Scientific notation (e.g. 3.80 × 10^{3}) shows the s.f. clearly."
+},
+{
+"k": "read",
+"t": "SI units",
+"b": "We work in the **SI system**: base units **metre (m), kilogram (kg), second (s)**, plus ampere (A), kelvin (K), mole (mol), candela (cd).\n|Quantity|Unit|\n|length|m|\n|mass|kg|\n|time|s|\n|electric current|A|\n|temperature|K|\n|amount of substance|mol|\n|luminous intensity|cd|\nOther systems: **cgs** (cm, g, s) and the **British engineering system** (uses *force* instead of mass as base).\nPrefixes: n = 10^{−9}, µ = 10^{−6}, m = 10^{−3}, c = 10^{−2}, k = 10^{3}, M = 10^{6}, G = 10^{9}.\nDerived units are built from base units, e.g. N = kg·m/s^{2}, J = N·m, W = J/s."
+},
+{
+"k": "read",
+"t": "Estimates and unit conversion",
+"b": "An **order-of-magnitude estimate** rounds everything to the nearest power of 10 to check if a result is reasonable.\nUnit conversion: multiply by a factor equal to 1. The most used one: **1 m/s = 3.6 km/h** (divide km/h by 3.6 to get m/s).\nPressure units on the equation sheet: **1 atm = 760 mmHg = 101.325 kPa**; **1 mmHg = 1 torr ≈ 133 Pa**."
+},
+{
+"k": "ex",
+"t": "A patient (lecture example)",
+"q": "A patient weighs 78 kg on a scale. Overnight she gets 3 saline bags of 0.250 kg each and an ECG set of 18.4 g. What is her total mass next morning, with correct significant figures?",
+"s": [
+"Convert to one unit: 18.4 g = 0.0184 kg.",
+"Add: 78 + 3 × 0.250 + 0.0184 = 78.7684 kg.",
+"Addition rule: the least precise value (78 kg) is known only to the **units** place.",
+"Round to units: **79 kg**."
+],
+"a": "79 kg"
+},
+{
+"k": "try",
+"q": "A car drives at 90 km/h. What is this in m/s?",
+"n": 25,
+"sol": "90 / 3.6 = **25 m/s**.",
+"h": "Divide km/h by 3.6.",
+"u": "m/s"
+},
+{
+"k": "mc",
+"q": "How many significant figures does 0.00450 m have?",
+"o": [
+"2",
+"3",
+"5",
+"6"
+],
+"c": 1,
+"w": "Leading zeros don't count; the trailing zero after the decimal point does: 4, 5, 0 → **3**."
+},
+{
+"k": "try",
+"q": "Calculate 7.5 × 1.2 and give the value with the correct number of s.f.",
+"n": 9.0,
+"sol": "7.5 × 1.2 = 9.0 (2 s.f., same as each factor).",
+"tol": 0.001
+},
+{
+"k": "mc",
+"q": "A blood pressure of 120 mmHg is about how many kPa?",
+"o": [
+"1.2 kPa",
+"16 kPa",
+"120 kPa",
+"0.9 kPa"
+],
+"c": 1,
+"w": "120 × 133 Pa ≈ 16 000 Pa = **16 kPa**.",
+"h": "1 mmHg ≈ 133 Pa."
+}
+],
+"quiz": [
+{
+"k": "try",
+"q": "Convert 1 atm to Pa.",
+"n": 101325,
+"sol": "1 atm = 101.325 kPa = **101 325 Pa**.",
+"u": "Pa",
+"tol": 0.001
+},
+{
+"k": "mc",
+"q": "Which of these is an SI base unit?",
+"o": [
+"newton",
+"joule",
+"kelvin",
+"watt"
+],
+"c": 2,
+"w": "Kelvin is a base unit; N, J and W are derived."
+},
+{
+"k": "try",
+"q": "Express 0.012 µm in metres (write as e.g. 1.2e-8).",
+"n": 1.2e-08,
+"sol": "0.012 × 10^{−6} m = **1.2 × 10^{−8} m**.",
+"u": "m"
+},
+{
+"k": "mc",
+"q": "A set of measurements is tightly clustered but far from the true value. It is…",
+"o": [
+"accurate and precise",
+"precise but not accurate",
+"accurate but not precise",
+"neither"
+],
+"c": 1,
+"w": "Clustered = precise; far from true value = not accurate."
+}
+],
+"drill": [
+{
+"p": "The SI base unit of mass is the ___",
+"a": [
+"kilogram",
+"kg"
+]
+},
+{
+"p": "The SI base unit of time is the ___",
+"a": [
+"second",
+"s"
+]
+},
+{
+"p": "The SI base unit of length is the ___",
+"a": [
+"metre",
+"meter",
+"m"
+]
+},
+{
+"p": "The number of reliably known digits in a number is the number of ___ figures.",
+"a": [
+"significant"
+]
+},
+{
+"p": "When multiplying, the result has as many s.f. as the factor with the ___ s.f.",
+"a": [
+"fewest",
+"least"
+]
+},
+{
+"p": "When adding, the result is as precise as the least precise ___ place.",
+"a": [
+"decimal"
+]
+},
+{
+"p": "To convert km/h to m/s, divide by ___",
+"a": [
+"3.6"
+]
+},
+{
+"p": "1 atm = ___ mmHg",
+"a": [
+"760"
+]
+},
+{
+"p": "1 atm = ___ kPa",
+"a": [
+"101.325",
+"101.3"
+]
+},
+{
+"p": "1 mmHg = 1 ___ ≈ 133 Pa",
+"a": [
+"torr"
+]
+},
+{
+"p": "The prefix µ (micro) means 10^{___}",
+"a": [
+"-6",
+"−6"
+]
+},
+{
+"p": "The prefix M (mega) means 10^{___}",
+"a": [
+"6"
+]
+},
+{
+"p": "How close a measurement is to the true value is called ___",
+"a": [
+"accuracy"
+]
+},
+{
+"p": "How reproducible a measurement is, is called ___",
+"a": [
+"precision"
+]
+},
+{
+"p": "The cgs system uses centimetre, ___ and second.",
+"a": [
+"gram",
+"g"
+]
+},
+{
+"p": "1 N = 1 kg·m/___",
+"a": [
+"s^2",
+"s2",
+"s²"
+]
+}
+],
+"exe": []
+},
+{
+"id": "p2",
+"t": "Velocity and acceleration (1D kinematics)",
+"src": "01 Introduction (part 2) · 01 Velocity and Acceleration – Exercises",
+"learn": [
+{
+"k": "read",
+"t": "Reference frames, distance and displacement",
+"b": "Every position or speed is measured **relative to a reference frame**. A coordinate system needs an **origin, a scale and a positive direction**.\n- **Distance** = length of the actual path travelled (scalar, ≥ 0).\n- **Displacement** Δx = x_{2} − x_{1} = final − initial position (**vector**, can be negative).\nExample: walk 28 m east, then 20 m back west. Distance = **48 m**, displacement = **+8 m** (east)."
+},
+{
+"k": "read",
+"t": "Velocity",
+"b": "**Speed** is a scalar and always positive: average speed = distance / time.\n**Velocity** is a vector: average velocity v̄ = Δx/Δt = (x_{2} − x_{1})/(t_{2} − t_{1}). In 1D it can be + or −.\n**Instantaneous velocity**: v = lim_{Δt→0} Δx/Δt = **dx/dt** = the slope of the tangent on an x–t graph."
+},
+{
+"k": "read",
+"t": "Acceleration",
+"b": "Acceleration = how fast velocity changes. Average: ā = Δv/Δt. Instantaneous: **a = dv/dt** = slope of the v–t graph (= d^{2}x/dt^{2}). Unit m/s^{2}.\nDeceleration just means a points opposite to v (the object slows down)."
+},
+{
+"k": "read",
+"t": "The constant-acceleration equations (on the equation sheet)",
+"b": "> v = v_{0} + a t\n> x = x_{0} + v_{0} t + ½ a t^{2}\n> v^{2} = v_{0}^{2} + 2a(x − x_{0})\n> v̄ = (v + v_{0})/2 (only for constant a)\nProblem recipe from the lecture: 1) pick object and time interval, 2) sketch and choose axes, 3) list knowns/unknowns, 4) decide what physics applies, 5) pick the equation linking them, 6) calculate, 7) check units and whether the answer is reasonable."
+},
+{
+"k": "ex",
+"t": "Crossing an intersection (lecture)",
+"q": "How long does a car take to cross a 30.0 m wide intersection if it accelerates from rest at 2.00 m/s^{2}?",
+"s": [
+"Knowns: x − x_{0} = 30.0 m, v_{0} = 0, a = 2.00 m/s^{2}. Unknown: t.",
+"Use x − x_{0} = v_{0}t + ½at^{2} → 30.0 = ½·2.00·t^{2}.",
+"t^{2} = 30.0 → t = **5.48 s**."
+],
+"a": "5.48 s"
+},
+{
+"k": "ex",
+"t": "Throwing a baseball (Exercise 01 · 2)",
+"q": "A pitcher accelerates a ball over about 3.5 m to a release speed of 41 m/s. Estimate the average acceleration.",
+"s": [
+"No time given → use v^{2} = v_{0}^{2} + 2a·Δx.",
+"a = v^{2}/(2Δx) = 41^{2}/(2·3.5) = 1681/7.",
+"a ≈ **240 m/s^{2}** (about 25 g)."
+],
+"a": "≈ 240 m/s^{2}"
+},
+{
+"k": "try",
+"q": "A car accelerates from rest at 3.0 m/s^{2} for 4.0 s. What is its speed?",
+"n": 12,
+"sol": "v = v_{0} + at = 0 + 3.0·4.0 = **12 m/s**.",
+"u": "m/s"
+},
+{
+"k": "try",
+"q": "A cyclist brakes from 10 m/s to rest over 25 m. What is the magnitude of the deceleration?",
+"n": 2.0,
+"sol": "0 = 10^{2} + 2a·25 → a = −2.0 m/s^{2}; magnitude **2.0 m/s^{2}**.",
+"h": "Use v² = v₀² + 2aΔx with v = 0.",
+"u": "m/s^2"
+},
+{
+"k": "mc",
+"q": "On an x–t graph, the instantaneous velocity is…",
+"o": [
+"the area under the curve",
+"the slope of the tangent",
+"the y-intercept",
+"the curvature"
+],
+"c": 1,
+"w": "v = dx/dt = slope of the tangent."
+},
+{
+"k": "mc",
+"q": "You walk 5 m east, then 5 m west. Which is true?",
+"o": [
+"distance 0, displacement 10 m",
+"distance 10 m, displacement 0",
+"both 10 m",
+"both 0"
+],
+"c": 1,
+"w": "Distance counts the whole path (10 m); you end where you started, so displacement is 0."
+}
+],
+"quiz": [
+{
+"k": "try",
+"q": "A train goes from 0 to 72 km/h in 40 s. What is its average acceleration in m/s^{2}?",
+"n": 0.5,
+"sol": "72 km/h = 20 m/s; a = 20/40 = **0.50 m/s^{2}**.",
+"u": "m/s^2"
+},
+{
+"k": "mc",
+"q": "On a v–t graph, the area under the curve gives…",
+"o": [
+"acceleration",
+"displacement",
+"jerk",
+"force"
+],
+"c": 1,
+"w": "∫v dt = displacement."
+},
+{
+"k": "try",
+"q": "An object starts at 2.0 m/s and accelerates at 1.5 m/s^{2}. How far does it travel in 4.0 s?",
+"n": 20,
+"sol": "x = 2.0·4 + ½·1.5·16 = 8 + 12 = **20 m**.",
+"u": "m"
+},
+{
+"k": "mc",
+"q": "A ball's velocity is −3 m/s and its acceleration is +2 m/s^{2}. The ball is…",
+"o": [
+"speeding up",
+"slowing down",
+"at rest",
+"moving with constant speed"
+],
+"c": 1,
+"w": "v and a have opposite signs → it slows down."
+}
+],
+"drill": [
+{
+"p": "Displacement Δx = x_{2} − ___",
+"a": [
+"x1",
+"x_1",
+"x₁"
+]
+},
+{
+"p": "Speed is a ___ quantity (scalar or vector?)",
+"a": [
+"scalar"
+]
+},
+{
+"p": "Velocity is a ___ quantity (scalar or vector?)",
+"a": [
+"vector"
+]
+},
+{
+"p": "Instantaneous velocity v = d___/dt",
+"a": [
+"x"
+]
+},
+{
+"p": "Instantaneous acceleration a = d___/dt",
+"a": [
+"v"
+]
+},
+{
+"p": "Constant a: v = v_{0} + ___",
+"a": [
+"at",
+"a t",
+"a·t"
+]
+},
+{
+"p": "Constant a: x = x_{0} + v_{0}t + ___",
+"a": [
+"1/2at^2",
+"½at²",
+"0.5at^2",
+"1/2 a t^2",
+"½ a t^2"
+]
+},
+{
+"p": "Constant a: v^{2} = v_{0}^{2} + ___",
+"a": [
+"2a(x-x0)",
+"2a(x−x0)",
+"2aΔx",
+"2a(x-x_0)",
+"2a delta x"
+]
+},
+{
+"p": "Constant a only: average velocity = (v + ___)/2",
+"a": [
+"v0",
+"v_0",
+"v₀"
+]
+},
+{
+"p": "The slope of a position–time graph is the ___",
+"a": [
+"velocity"
+]
+},
+{
+"p": "The slope of a velocity–time graph is the ___",
+"a": [
+"acceleration"
+]
+},
+{
+"p": "The area under a velocity–time graph is the ___",
+"a": [
+"displacement"
+]
+},
+{
+"p": "A coordinate system needs an origin, a scale and a positive ___",
+"a": [
+"direction"
+]
+},
+{
+"p": "Length of the actual path travelled = ___ (distance or displacement?)",
+"a": [
+"distance"
+]
+},
+{
+"p": "The SI unit of acceleration is m/___",
+"a": [
+"s^2",
+"s2",
+"s²"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "A car at 85 km/h overtakes a 1.10 km long train going 75 km/h in the same direction. How long (in s) does the car take to pass it?",
+"n": 396,
+"sol": "Relative speed 10 km/h; t = 1.10 km / 10 km/h = 0.110 h = **396 s** (6.6 min).",
+"h": "Use the speed of the car relative to the train.",
+"u": "s",
+"ref": "Exercise 01 · 1a"
+},
+{
+"k": "try",
+"q": "Same situation (same direction): how far (in km) does the car travel while passing?",
+"n": 9.35,
+"sol": "d = 85 km/h · 0.110 h = **9.35 km**.",
+"h": "Multiply the car's own speed by the passing time.",
+"u": "km",
+"ref": "Exercise 01 · 1a"
+},
+{
+"k": "try",
+"q": "Now car (85 km/h) and train (75 km/h, 1.10 km long) move in opposite directions. How long (in s) does passing take?",
+"n": 24.75,
+"sol": "Relative speed 160 km/h; t = 1.10/160 h = 6.875 × 10^{−3} h = **24.8 s**.",
+"h": "Opposite directions: add the speeds.",
+"u": "s",
+"ref": "Exercise 01 · 1b"
+},
+{
+"k": "try",
+"q": "Opposite directions: how far (in m) does the car travel while passing?",
+"n": 584,
+"sol": "d = 85 km/h · 6.875 × 10^{−3} h = 0.584 km = **584 m**.",
+"u": "m",
+"ref": "Exercise 01 · 1b"
+},
+{
+"k": "try",
+"q": "Pitcher: ball accelerated over 3.5 m to 41 m/s. Average acceleration in m/s^{2}?",
+"n": 240,
+"sol": "a = v^{2}/(2Δx) = 41^{2}/7 ≈ **240 m/s^{2}**.",
+"h": "v² = v₀² + 2aΔx with v₀ = 0.",
+"u": "m/s^2",
+"ref": "Exercise 01 · 2"
+},
+{
+"k": "try",
+"q": "You drive at 75 km/h; a friend passes at 95 km/h. Exactly 1.00 s later you accelerate at 1.50 m/s^{2}. How many seconds after he passed you do you catch him?",
+"n": 9.3,
+"sol": "75 km/h = 20.83 m/s, 95 km/h = 26.39 m/s. Friend: x = 26.39t. You: x = 20.83t + 0.75(t − 1)^{2}. Equal → 0.75(t − 1)^{2} = 5.556t → 0.75t^{2} − 7.056t + 0.75 = 0 → t = **9.30 s** (8.30 s after you start accelerating).",
+"h": "Origin where he passes you, timer starts then. Your motion: constant speed for 1 s, then accelerate.",
+"u": "s",
+"ref": "Exercise 01 · 3"
+},
+{
+"k": "try",
+"q": "Runner: 10 000 m target under 30.0 min. After 27.0 min at constant speed, 1100 m remain. For how many seconds must she accelerate at 0.20 m/s^{2} (then hold the new speed) to finish in exactly 30.0 min?",
+"n": 3.1,
+"sol": "v = 8900 m / 1620 s = 5.494 m/s. In the last 180 s: v·t_{1} + ½·0.2·t_{1}^{2} + (v + 0.2t_{1})(180 − t_{1}) = 1100 → −0.1t_{1}^{2} + 36t_{1} − 111.1 = 0 → t_{1} ≈ **3.1 s**.",
+"h": "First find her speed from the first 27 min (8900 m). Then split the last 3 min into an accelerating phase t₁ and a constant phase.",
+"u": "s",
+"tol": 0.03,
+"ref": "Exercise 01 · 4"
+}
+]
+},
+{
+"id": "p3",
+"t": "Free fall and projectile motion",
+"src": "03 Free Fall and Projectile Motion · Exercise 02 · 1",
+"learn": [
+{
+"k": "read",
+"t": "Free fall",
+"b": "Near Earth's surface and **without air resistance, all objects fall with the same constant acceleration** g ≈ **9.80 m/s^{2}** downward (Galileo).\nTake +y upward: a = −g. Then\n> v = v_{0} − g t, y = y_{0} + v_{0}t − ½ g t^{2}, v^{2} = v_{0}^{2} − 2g(y − y_{0})\nAt the **highest point** of a vertical throw: **v = 0 but a = −g** (acceleration is never zero during flight).\nThe motion is symmetric: time up = time down, and the ball returns to the launch height with the same speed."
+},
+{
+"k": "read",
+"t": "Vectors in 2D/3D",
+"b": "Position, displacement, velocity and acceleration are **vectors**. With unit vectors **i, j, k** (magnitude 1):\n> r = x**i** + y**j** + z**k**, v = dr/dt = v_{x}**i** + v_{y}**j** + v_{z}**k**, a = dv/dt\nThe constant-acceleration equations hold **component by component** (separately for x and y).\nScalars (speed, mass, time, energy) have only a magnitude."
+},
+{
+"k": "read",
+"t": "Projectile motion",
+"b": "A projectile moves under gravity only → its path is a **parabola**. Key idea: **horizontal and vertical motions are independent**.\n- Horizontal: a_{x} = 0 → v_{x} = v_{0x} = v_{0}cos θ_{0} stays constant; x = v_{0x}t.\n- Vertical: a_{y} = −g → v_{y} = v_{0}sin θ_{0} − gt; y = y_{0} + v_{0y}t − ½gt^{2}.\nUseful results (launch and landing at the same height):\n> time of flight t = 2v_{0}sin θ_{0}/g; maximum height h = v_{0y}^{2}/(2g); range R = v_{0}^{2}sin(2θ_{0})/g (max at 45°)\n\"Shoot the monkey\": aim straight at a target that drops at the moment you fire → you hit it, because both fall the same distance ½gt^{2}."
+},
+{
+"k": "read",
+"t": "Classic concept questions",
+"b": "- Alice throws down, Bill throws up, same speed v_{0}, from a cliff: they hit the ground with the **same speed** (Bill's ball comes back past the top at v_{0} downward).\n- Two stones with the same initial speed: the one that goes **higher** stays longer in the air (flight time depends only on vertical motion).\n- Water fountain in a free-falling elevator: relative to the fountain the arc becomes a **straight line** (gravity seems to vanish)."
+},
+{
+"k": "ex",
+"t": "Jumping on Mars (lecture)",
+"q": "On Mars (g = 3.71 m/s^{2}) an astronaut jumps straight up with a hang time of 1.5 s. How high did his centre of mass rise?",
+"s": [
+"Symmetric motion: time up = 1.5/2 = 0.75 s.",
+"Falling back from the top for 0.75 s: h = ½ g t^{2}.",
+"h = ½ · 3.71 · 0.75^{2} = **1.04 m**."
+],
+"a": "≈ 1.04 m"
+},
+{
+"k": "ex",
+"t": "Projectile from a cliff (Exercise 02 · 1)",
+"q": "A projectile is shot from a 115 m high cliff at 65.0 m/s, 35.0° above horizontal. Find the time to hit the ground and the range.",
+"s": [
+"Components: v_{0x} = 65.0 cos 35° = 53.2 m/s; v_{0y} = 65.0 sin 35° = 37.3 m/s.",
+"Vertical (origin at cliff top, up +): −115 = 37.3t − 4.90t^{2}.",
+"Quadratic → t = [37.3 + √(37.3^{2} + 4·4.90·115)]/(2·4.90) = **9.96 s**.",
+"Range: x = v_{0x}t = 53.2 · 9.96 = **531 m**."
+],
+"a": "t ≈ 9.96 s, range ≈ 531 m"
+},
+{
+"k": "try",
+"q": "A stone falls from rest. How far does it fall in 1.50 s? (g = 9.80 m/s^{2})",
+"n": 11.0,
+"sol": "y = ½gt^{2} = ½·9.80·2.25 = **11.0 m**.",
+"u": "m"
+},
+{
+"k": "mc",
+"q": "A ball is thrown straight up. At the highest point…",
+"o": [
+"v = 0 and a = 0",
+"v = 0 and a = g downward",
+"v ≠ 0 and a = 0",
+"v and a both point up"
+],
+"c": 1,
+"w": "Velocity is zero for an instant, but gravity still accelerates it at g downward."
+},
+{
+"k": "try",
+"q": "A ball is kicked at 20 m/s at 30° above level ground. What is its maximum height? (g = 9.80 m/s^{2})",
+"n": 5.1,
+"sol": "v_{0y} = 20 sin 30° = 10 m/s; h = 10^{2}/(2·9.80) = **5.10 m**.",
+"h": "Only the vertical component matters for height.",
+"u": "m"
+},
+{
+"k": "mc",
+"q": "For the same launch speed on level ground, which angle gives the largest range?",
+"o": [
+"30°",
+"45°",
+"60°",
+"90°"
+],
+"c": 1,
+"w": "R = v₀²sin(2θ)/g is max when 2θ = 90°."
+}
+],
+"quiz": [
+{
+"k": "try",
+"q": "A ball is thrown straight up at 14.7 m/s. How long until it reaches the top? (g = 9.80 m/s^{2})",
+"n": 1.5,
+"sol": "t = v_{0}/g = 14.7/9.80 = **1.50 s**.",
+"u": "s"
+},
+{
+"k": "mc",
+"q": "A ball rolls off a table at 3 m/s while another is dropped from the same height at the same moment. Which lands first?",
+"o": [
+"the rolling ball",
+"the dropped ball",
+"both together",
+"depends on mass"
+],
+"c": 2,
+"w": "Vertical motion is independent of horizontal motion; both have v_{0y} = 0."
+},
+{
+"k": "try",
+"q": "A projectile is launched horizontally at 8.0 m/s from 20 m height. How far horizontally does it land? (g = 9.80 m/s^{2})",
+"n": 16.2,
+"sol": "t = √(2·20/9.80) = 2.02 s; x = 8.0·2.02 = **16.2 m**.",
+"u": "m"
+},
+{
+"k": "mc",
+"q": "Which quantity stays constant during projectile motion (no air resistance)?",
+"o": [
+"vertical velocity",
+"speed",
+"horizontal velocity",
+"height"
+],
+"c": 2,
+"w": "a_x = 0, so v_x is constant."
+}
+],
+"drill": [
+{
+"p": "Acceleration due to gravity near Earth's surface: g ≈ ___ m/s^{2}",
+"a": [
+"9.80",
+"9.8",
+"9.81"
+]
+},
+{
+"p": "Without air resistance, all objects fall with the same ___ acceleration.",
+"a": [
+"constant"
+]
+},
+{
+"p": "At the top of a vertical throw, the velocity is ___",
+"a": [
+"0",
+"zero"
+]
+},
+{
+"p": "At the top of a vertical throw, the acceleration is ___ (value, direction down)",
+"a": [
+"g",
+"9.8",
+"9.80"
+]
+},
+{
+"p": "Projectile path shape: a ___",
+"a": [
+"parabola"
+]
+},
+{
+"p": "In projectile motion the horizontal and vertical motions are ___",
+"a": [
+"independent"
+]
+},
+{
+"p": "Horizontal acceleration of a projectile: a_{x} = ___",
+"a": [
+"0",
+"zero"
+]
+},
+{
+"p": "Initial horizontal velocity: v_{0x} = v_{0}·___ θ",
+"a": [
+"cos"
+]
+},
+{
+"p": "Initial vertical velocity: v_{0y} = v_{0}·___ θ",
+"a": [
+"sin"
+]
+},
+{
+"p": "Maximum height: h = v_{0y}^{2}/(___)",
+"a": [
+"2g"
+]
+},
+{
+"p": "Level-ground range: R = v_{0}^{2} sin(___)/g",
+"a": [
+"2θ",
+"2theta",
+"2θ0",
+"2θ₀"
+]
+},
+{
+"p": "The range on level ground is maximal at a launch angle of ___°",
+"a": [
+"45"
+]
+},
+{
+"p": "Unit vectors have magnitude ___",
+"a": [
+"1",
+"one"
+]
+},
+{
+"p": "Free fall, starting from rest: y = ½ g ___",
+"a": [
+"t^2",
+"t2",
+"t²"
+]
+},
+{
+"p": "Mass, time and energy are ___ (scalars or vectors?)",
+"a": [
+"scalars"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "Cliff projectile (115 m, 65.0 m/s, 35.0°): time to hit the ground level?",
+"n": 9.96,
+"sol": "v_{0y} = 37.28 m/s; −115 = 37.28t − 4.90t^{2} → t = **9.96 s**.",
+"h": "Put the origin at the cliff top; landing is at y = −115 m. Solve the quadratic.",
+"u": "s",
+"ref": "Exercise 02 · 1a"
+},
+{
+"k": "try",
+"q": "Cliff projectile: range measured from the base of the cliff?",
+"n": 531,
+"sol": "x = v_{0x}t = 53.24 · 9.96 = **531 m**.",
+"h": "Horizontal velocity is constant: v₀cos35°.",
+"u": "m",
+"ref": "Exercise 02 · 1b"
+},
+{
+"k": "try",
+"q": "Cliff projectile: horizontal velocity component just before impact?",
+"n": 53.2,
+"sol": "v_{x} = 65.0 cos 35° = **53.2 m/s** (unchanged).",
+"u": "m/s",
+"ref": "Exercise 02 · 1c"
+},
+{
+"k": "try",
+"q": "Cliff projectile: vertical velocity component just before impact (sign: up = +)?",
+"n": -60.4,
+"sol": "v_{y} = 37.28 − 9.80·9.96 = **−60.4 m/s** (downward).",
+"h": "v_y = v₀sinθ − gt.",
+"u": "m/s",
+"ref": "Exercise 02 · 1c"
+},
+{
+"k": "try",
+"q": "Cliff projectile: speed just before impact?",
+"n": 80.5,
+"sol": "|v| = √(53.2^{2} + 60.4^{2}) = **80.5 m/s**.",
+"u": "m/s",
+"ref": "Exercise 02 · 1c"
+},
+{
+"k": "try",
+"q": "Cliff projectile: angle of the velocity below the horizontal at impact (degrees)?",
+"n": 48.6,
+"sol": "tan θ = 60.4/53.2 → θ = **48.6°** below horizontal.",
+"u": "°",
+"ref": "Exercise 02 · 1c"
+},
+{
+"k": "try",
+"q": "Cliff projectile: maximum height above the cliff top?",
+"n": 70.9,
+"sol": "h = v_{0y}^{2}/(2g) = 37.28^{2}/19.6 = **70.9 m**.",
+"u": "m",
+"ref": "Exercise 02 · 1d"
+}
+]
+},
+{
+"id": "p4",
+"t": "Newton's laws of motion",
+"src": "04 Newton's Laws of Motion · Exercise 02 · 2, 4",
+"learn": [
+{
+"k": "read",
+"t": "Force and Newton's first law",
+"b": "A **force** is a push or a pull (a vector, unit **newton N = kg·m/s^{2}**). Its size can be measured with a spring scale.\nAristotle thought a force is needed to *keep* things moving. Galileo/Newton: a force is needed to *change* the motion.\n> **1st law (law of inertia):** every object stays at rest or in uniform straight-line motion as long as **no net force** acts on it.\n**Inertia** = resistance to change in velocity; **mass** is its measure.\nThe 1st law only holds in an **inertial reference frame** (not accelerating, not rotating). Check: does the 1st law hold? The book sliding off the seat when the bus brakes feels *no* net force: the bus decelerates under it."
+},
+{
+"k": "read",
+"t": "Newton's second law",
+"b": "> **ΣF = m a** — acceleration is proportional to the net force and inversely proportional to mass.\nIt takes a net force to change the **speed or the direction** of motion.\nConsequences from lecture examples:\n- Half the force for the same final speed → **twice the time** (a halves).\n- Same force over twice the distance → v ∝ √d → **√2 ×** the speed (50 km/h → 70.7 km/h).\n- Force F gives m_{1} acceleration a_{1} and m_{2} acceleration 2a_{1} → m_{2} = m_{1}/2; glued together: a = F/(1.5m_{1}) = **0.67 a_{1}**."
+},
+{
+"k": "read",
+"t": "Newton's third law",
+"b": "> Whenever A exerts a force on B, B exerts a force **equal in size and opposite in direction** on A: F_{AB} = −F_{BA}.\nThe two forces act on **different objects**, so they never cancel each other.\nCar vs truck collision: **equal forces**, but the car (smaller mass) has the **larger acceleration**. A rocket pushes on its exhaust gas, the gas pushes the rocket: it needs nothing to push against."
+},
+{
+"k": "read",
+"t": "Weight, normal force and apparent weight",
+"b": "**Weight** = gravitational force: **F_{G} = m g** (g = 9.80 m/s^{2}). Mass (kg) ≠ weight (N).\nThe **normal force** F_{N} acts perpendicular to a surface, exactly as large as needed (on a flat table at rest: F_{N} = mg; but this pair is *not* a third-law pair).\nIn an elevator with acceleration a (up = +): **F_{N} = m(g + a)** — this is what a scale shows (apparent weight)."
+},
+{
+"k": "read",
+"t": "Free-body diagrams",
+"b": "1) Sketch. 2) Draw **only the forces acting on the chosen object**. 3) Choose axes (on an incline: along and perpendicular to the slope) and resolve forces into components. 4) Apply ΣF_{x} = ma_{x}, ΣF_{y} = ma_{y}. 5) Solve.\nBox on a frictionless incline of angle θ:\n> F_{N} = mg cos θ, a = g sin θ (down the slope)"
+},
+{
+"k": "ex",
+"t": "Apparent weight loss (lecture)",
+"q": "Kevin (70 kg) stands on a scale in an elevator that accelerates downward at 0.20 g. What is his weight and what does the scale show?",
+"s": [
+"Weight does not change: F_{G} = mg = 70·9.80 = 686 N.",
+"Up = +: F_{N} − mg = m(−0.20g) → F_{N} = 0.80 mg = 549 N.",
+"The scale (calibrated in kg) shows F_{N}/g = **56 kg**."
+],
+"a": "Weight 686 N; scale reads 56 kg"
+},
+{
+"k": "ex",
+"t": "Box on an incline (lecture)",
+"q": "A 10 kg box slides on a frictionless 30° incline. Find the normal force and the acceleration.",
+"s": [
+"Axes along/perpendicular to the slope. Perpendicular: F_{N} − mg cos θ = 0.",
+"F_{N} = 10·9.80·cos 30° = **84.9 N**.",
+"Along: mg sin θ = ma → a = g sin 30° = **4.90 m/s^{2}**."
+],
+"a": "F_N ≈ 84.9 N, a = 4.90 m/s^{2}"
+},
+{
+"k": "try",
+"q": "A net force of 30 N acts on a 6.0 kg cart. What is its acceleration?",
+"n": 5.0,
+"sol": "a = F/m = 30/6.0 = **5.0 m/s^{2}**.",
+"u": "m/s^2"
+},
+{
+"k": "mc",
+"q": "A small car collides with a large truck. Which feels the larger force?",
+"o": [
+"the car",
+"the truck",
+"both the same",
+"depends on velocities"
+],
+"c": 2,
+"w": "Newton's 3rd law: equal and opposite forces."
+},
+{
+"k": "try",
+"q": "A 60 kg person stands in a lift accelerating upward at 2.0 m/s^{2}. What force does the floor exert? (g = 9.80 m/s^{2})",
+"n": 708,
+"sol": "F_{N} = m(g + a) = 60·11.8 = **708 N**.",
+"u": "N"
+},
+{
+"k": "mc",
+"q": "Force F on mass m_{1} gives a_{1}; on m_{2} gives 2a_{1}. Glued together, the same F gives…",
+"o": [
+"0.50 a₁",
+"0.67 a₁",
+"1.33 a₁",
+"1.50 a₁"
+],
+"c": 1,
+"w": "m₂ = m₁/2, total 1.5m₁ → a = a₁/1.5 = 0.67a₁."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "You push with ½F instead of F. How long must you push to reach the same final speed (it took 5 s with F)?",
+"o": [
+"2.5 s",
+"5 s",
+"10 s",
+"20 s"
+],
+"c": 2,
+"w": "Half the acceleration → twice the time."
+},
+{
+"k": "mc",
+"q": "An inertial reference frame is one that…",
+"o": [
+"rotates slowly",
+"accelerates uniformly",
+"is not accelerating (1st law holds)",
+"is attached to Earth's centre only"
+],
+"c": 2,
+"w": "Newton's 1st law holds only in non-accelerating, non-rotating frames."
+},
+{
+"k": "try",
+"q": "What is the weight of a 2.5 kg object on Earth? (g = 9.80 m/s^{2})",
+"n": 24.5,
+"sol": "F_{G} = mg = 2.5·9.80 = **24.5 N**.",
+"u": "N"
+},
+{
+"k": "mc",
+"q": "The forces of a third-law pair…",
+"o": [
+"act on the same object and cancel",
+"act on different objects",
+"are always gravitational",
+"only exist when objects are at rest"
+],
+"c": 1,
+"w": "They act on different objects, so they never cancel."
+},
+{
+"k": "try",
+"q": "A force of 100 N over 40 m speeds a car to 50 km/h from rest. Applied over 80 m, what final speed (km/h)?",
+"n": 70.7,
+"sol": "v^{2} ∝ distance → v = 50·√2 = **70.7 km/h**.",
+"u": "km/h"
+}
+],
+"drill": [
+{
+"p": "Newton's 1st law is also called the law of ___",
+"a": [
+"inertia"
+]
+},
+{
+"p": "An object stays at rest or moves uniformly as long as no ___ force acts.",
+"a": [
+"net"
+]
+},
+{
+"p": "Newton's 2nd law: ΣF = ___",
+"a": [
+"ma",
+"m a",
+"m·a"
+]
+},
+{
+"p": "Newton's 3rd law: F_{AB} = ___",
+"a": [
+"-F_BA",
+"−F_BA",
+"-FBA",
+"−FBA"
+]
+},
+{
+"p": "The two forces of a third-law pair act on ___ objects.",
+"a": [
+"different"
+]
+},
+{
+"p": "1 N = 1 kg·m/s^{___}",
+"a": [
+"2"
+]
+},
+{
+"p": "Weight near Earth: F_{G} = ___",
+"a": [
+"mg",
+"m g",
+"m·g"
+]
+},
+{
+"p": "The force perpendicular to a contact surface is the ___ force.",
+"a": [
+"normal"
+]
+},
+{
+"p": "A frame where Newton's 1st law holds is an ___ reference frame.",
+"a": [
+"inertial"
+]
+},
+{
+"p": "Apparent weight in an elevator accelerating upward: F_{N} = m(g + ___)",
+"a": [
+"a"
+]
+},
+{
+"p": "On a frictionless incline: a = g ___ θ",
+"a": [
+"sin"
+]
+},
+{
+"p": "On an incline: F_{N} = mg ___ θ",
+"a": [
+"cos"
+]
+},
+{
+"p": "A diagram of only the forces acting on one object is a ___ diagram.",
+"a": [
+"free-body",
+"free body",
+"freebody"
+]
+},
+{
+"p": "The measure of an object's inertia is its ___",
+"a": [
+"mass"
+]
+},
+{
+"p": "Doubling the distance over which a constant force acts multiplies the final speed by ___",
+"a": [
+"√2",
+"sqrt2",
+"1.41",
+"root 2"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "A person jumps from a 3.9 m high roof. What is his speed just before his feet hit the ground?",
+"n": 8.74,
+"sol": "v = √(2gh) = √(2·9.80·3.9) = **8.74 m/s**.",
+"h": "Free fall from rest: v² = 2gh.",
+"u": "m/s",
+"ref": "Exercise 02 · 2a"
+},
+{
+"k": "try",
+"q": "He bends his knees so his torso (42 kg) decelerates over 0.70 m. What average force do his legs exert on the torso?",
+"n": 2705,
+"sol": "a = v^{2}/(2d) = 76.4/1.4 = 54.6 m/s^{2} (upward). Legs: F − mg = ma → F = 42(54.6 + 9.80) = **2.7 × 10^{3} N**.",
+"h": "Find the deceleration with v² = 2ad, then ΣF = ma with gravity included.",
+"u": "N",
+"tol": 0.02,
+"ref": "Exercise 02 · 2b"
+},
+{
+"k": "try",
+"q": "A watch hangs from a string in a plane during take-off; the string makes 25° with the vertical. What is the plane's acceleration?",
+"n": 4.57,
+"sol": "Vertical: T cos 25° = mg. Horizontal: T sin 25° = ma → a = g tan 25° = **4.57 m/s^{2}**.",
+"h": "Write ΣF for x and y separately and divide them.",
+"u": "m/s^2",
+"ref": "Exercise 02 · 4"
+},
+{
+"k": "try",
+"q": "Take-off lasts about 16 s from rest at that acceleration. Estimate the take-off speed in m/s.",
+"n": 73.1,
+"sol": "v = at = 4.57·16 = **73 m/s** (≈ 263 km/h).",
+"u": "m/s",
+"ref": "Exercise 02 · 4"
+}
+]
+},
+{
+"id": "p5",
+"t": "Friction, circular motion and gravitation",
+"src": "05 Friction and Circular Motion · Exercise 02 · 3, Exercise 03 · 5",
+"learn": [
+{
+"k": "read",
+"t": "Kinetic and static friction",
+"b": "Friction arises from microscopic interactions between surfaces.\n> **Kinetic (sliding):** F_{fr} = μ_{k} F_{N}, opposite to the motion.\n> **Static:** F_{fr} ≤ μ_{s} F_{N} — it is only as large as needed to prevent slipping, up to the maximum μ_{s}F_{N}.\nUsually **μ_{s} > μ_{k}**: it is easier to keep something moving than to start it.\n|Surfaces|μ_{s}|μ_{k}|\n|wood on wood|0.4|0.2|\n|ice on ice|0.1|0.03|\n|rubber on concrete|1.0|0.8|\n|Teflon on Teflon|0.04|0.04|\n|synovial joints|0.01|0.01|\n**Antilock brakes**: wheels keep rolling, so *static* friction acts, and μ_{s} > μ_{k} → shorter stop."
+},
+{
+"k": "read",
+"t": "Friction on an incline",
+"b": "On an incline at angle θ: F_{N} = mg cos θ; component of gravity down the slope = mg sin θ.\n- The box starts to slide when mg sin θ > μ_{s} mg cos θ → **tan θ > μ_{s}** (the gravity component along the plane grew, and the normal force dropped).\n- Sliding at constant speed means **μ_{k} = tan θ** — independent of mass, so a block of 2m also slides at constant speed.\n- Sliding down with friction: a = g(sin θ − μ_{k}cos θ). Sliding up: a = −g(sin θ + μ_{k}cos θ)."
+},
+{
+"k": "read",
+"t": "Uniform circular motion",
+"b": "Constant speed on a circle of radius r. The velocity is always **tangent** to the circle, so its direction keeps changing → there is an acceleration toward the centre:\n> **a_{R} = v^{2}/r** (centripetal / radial acceleration)\n**Period** T = time for one revolution; **frequency** f = 1/T (revolutions per second). v = 2πr/T.\nSo also a_{R} = 4π^{2}r/T^{2} = ω^{2}r with ω = 2πf.\nA **net inward force** F = m v^{2}/r is needed (tension, friction, gravity, normal force…). There is **no outward centrifugal force**; if the inward force vanishes the object flies off **along the tangent**."
+},
+{
+"k": "read",
+"t": "Newton's law of universal gravitation",
+"b": "> **F_{G} = G m_{1}m_{2}/r^{2}**, G = 6.67 × 10^{−11} N·m^{2}/kg^{2}\nAttractive, along the line joining the masses, **inverse-square** in distance (double r → ¼ of the force).\nThe four fundamental forces: **gravitational, electromagnetic, strong nuclear, weak nuclear**. Friction, normal and tension forces are all electromagnetic at the microscopic level."
+},
+{
+"k": "ex",
+"t": "Ultracentrifuge (lecture)",
+"q": "An ultracentrifuge spins at 50 000 rpm. What is the centripetal acceleration 6.00 cm from the axis?",
+"s": [
+"f = 50 000/60 = 833 rev/s, so T = 1.20 × 10^{−3} s.",
+"v = 2πr/T = 2π·0.0600/1.20 × 10^{−3} = 314 m/s.",
+"a_{R} = v^{2}/r = 314^{2}/0.0600 ≈ **1.64 × 10^{6} m/s^{2}** ≈ 1.7 × 10^{5} g."
+],
+"a": "≈ 1.6 × 10^{6} m/s^{2}"
+},
+{
+"k": "ex",
+"t": "Child on a slide (Exercise 02 · 3)",
+"q": "A child slides down a 34° slide; at the bottom her speed is half of the frictionless value. Find μ_{k}.",
+"s": [
+"Over length L: v^{2} = 2aL, so v^{2} ∝ a.",
+"Half the speed → a quarter of the acceleration: g(sin θ − μ_{k}cos θ) = ¼ g sin θ.",
+"μ_{k} = ¾ tan θ = 0.75·tan 34° = **0.51**."
+],
+"a": "μ_k ≈ 0.51"
+},
+{
+"k": "mc",
+"q": "A 100 N box rests on a floor with μ_{s} = 0.4. You pull horizontally with 30 N. What happens?",
+"o": [
+"it moves right",
+"it moves left",
+"it lifts off",
+"it does not move"
+],
+"c": 3,
+"w": "Max static friction = 0.4·100 = 40 N > 30 N, so static friction (30 N) holds it."
+},
+{
+"k": "try",
+"q": "A 2.0 kg block slides on a floor with μ_{k} = 0.25. What is the friction force? (g = 9.80 m/s^{2})",
+"n": 4.9,
+"sol": "F = μ_{k}mg = 0.25·2.0·9.80 = **4.9 N**.",
+"u": "N"
+},
+{
+"k": "try",
+"q": "A car takes a curve of radius 50 m at 15 m/s. What is its centripetal acceleration?",
+"n": 4.5,
+"sol": "a = v^{2}/r = 225/50 = **4.5 m/s^{2}**.",
+"u": "m/s^2"
+},
+{
+"k": "mc",
+"q": "Two equal masses whirl with the same period; radius 2 = 2 × radius 1. Tension T_{2} compared to T_{1}?",
+"o": [
+"T₁/4",
+"T₁/2",
+"T₁",
+"2T₁"
+],
+"c": 3,
+"w": "F = 4π²mr/T²: same T, double r → **2T₁**."
+},
+{
+"k": "mc",
+"q": "In tetherball, the net force on the ball points…",
+"o": [
+"toward the top of the pole",
+"toward the ground",
+"horizontally toward the pole (centre of the circle)",
+"along the tangent"
+],
+"c": 2,
+"w": "The net force is the centripetal force: the horizontal component of the tension."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Why do antilock brakes shorten stopping distance?",
+"o": [
+"μk > μs so sliding is better",
+"μs > μk so static friction is better",
+"μs > μk so sliding is better",
+"they increase the normal force"
+],
+"c": 1,
+"w": "Rolling tyres use static friction, which is larger."
+},
+{
+"k": "try",
+"q": "A block slides down an incline at constant speed when θ = 20°. What is μ_{k}?",
+"n": 0.364,
+"sol": "Constant speed → μ_{k} = tan 20° = **0.364**.",
+"tol": 0.01
+},
+{
+"k": "try",
+"q": "By what factor does the gravitational force change if the distance between two masses triples? (give as decimal)",
+"n": 0.111,
+"sol": "F ∝ 1/r^{2} → 1/9 = **0.111**.",
+"tol": 0.01
+},
+{
+"k": "mc",
+"q": "If the string of a whirling ball breaks, the ball moves…",
+"o": [
+"radially outward",
+"along the tangent",
+"in a spiral",
+"toward the centre"
+],
+"c": 1,
+"w": "No force → straight line along the instantaneous velocity (tangent)."
+},
+{
+"k": "try",
+"q": "Something turns at 2.0 revolutions per second. What is its period?",
+"n": 0.5,
+"sol": "T = 1/f = **0.50 s**.",
+"u": "s"
+}
+],
+"drill": [
+{
+"p": "Kinetic friction: F_{fr} = μ_{k} ___",
+"a": [
+"FN",
+"F_N",
+"N"
+]
+},
+{
+"p": "Static friction: F_{fr} ≤ μ_{s} ___",
+"a": [
+"FN",
+"F_N",
+"N"
+]
+},
+{
+"p": "Usually μ_{s} is ___ than μ_{k}",
+"a": [
+"larger",
+"greater",
+"bigger"
+]
+},
+{
+"p": "A block slides at constant speed on an incline when μ_{k} = ___ θ",
+"a": [
+"tan"
+]
+},
+{
+"p": "Centripetal acceleration: a_{R} = v^{2}/___",
+"a": [
+"r"
+]
+},
+{
+"p": "Centripetal acceleration points toward the ___ of the circle.",
+"a": [
+"centre",
+"center"
+]
+},
+{
+"p": "Frequency and period: f = 1/___",
+"a": [
+"T"
+]
+},
+{
+"p": "Speed in uniform circular motion: v = 2πr/___",
+"a": [
+"T"
+]
+},
+{
+"p": "The velocity in circular motion is always ___ to the circle.",
+"a": [
+"tangent",
+"tangential"
+]
+},
+{
+"p": "There is no outward ___ force in an inertial frame.",
+"a": [
+"centrifugal"
+]
+},
+{
+"p": "Universal gravitation: F = G m_{1}m_{2}/___",
+"a": [
+"r^2",
+"r2",
+"r²"
+]
+},
+{
+"p": "G = 6.67 × 10^{___} N·m^{2}/kg^{2}",
+"a": [
+"-11",
+"−11"
+]
+},
+{
+"p": "Gravitation depends on distance as an inverse-___ law.",
+"a": [
+"square"
+]
+},
+{
+"p": "The four fundamental forces: gravitational, electromagnetic, strong and ___ nuclear.",
+"a": [
+"weak"
+]
+},
+{
+"p": "μ_{s} for synovial joints ≈ ___",
+"a": [
+"0.01"
+]
+},
+{
+"p": "μ_{k} for rubber on concrete ≈ ___",
+"a": [
+"0.8"
+]
+},
+{
+"p": "Net force needed for circular motion: F = m v^{2}/___",
+"a": [
+"r"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "A child slides down a 34° slide; at the bottom her speed is exactly half of the frictionless value. Find μ_{k}.",
+"n": 0.506,
+"sol": "v^{2} ∝ a over the same length; half speed → ¼ acceleration: sin θ − μ_{k}cos θ = ¼ sin θ → μ_{k} = ¾ tan 34° = **0.51**.",
+"h": "Compare v² = 2aL with and without friction.",
+"ref": "Exercise 02 · 3"
+},
+{
+"k": "try",
+"q": "A 25.0 m diameter Ferris wheel turns once every 10.0 s. What is the centripetal acceleration of a rider?",
+"n": 4.93,
+"sol": "a = 4π^{2}r/T^{2} = 4π^{2}·12.5/100 = **4.93 m/s^{2}**.",
+"h": "Radius is half the diameter.",
+"u": "m/s^2",
+"ref": "Exercise 03 · 5"
+},
+{
+"k": "try",
+"q": "Ferris wheel: ratio of apparent weight to real weight at the top?",
+"n": 0.496,
+"sol": "Top: mg − F_{N} = ma → F_{N}/mg = (g − a)/g = (9.80 − 4.93)/9.80 = **0.50**.",
+"h": "At the top the centripetal acceleration points down.",
+"ref": "Exercise 03 · 5a"
+},
+{
+"k": "try",
+"q": "Ferris wheel: ratio of apparent weight to real weight at the bottom?",
+"n": 1.504,
+"sol": "Bottom: F_{N} − mg = ma → (g + a)/g = **1.50**.",
+"ref": "Exercise 03 · 5b"
+}
+]
+},
+{
+"id": "p6",
+"t": "Work, energy and power",
+"src": "06 Work and Energy · Exercise 03 · 1, 2",
+"learn": [
+{
+"k": "read",
+"t": "Work",
+"b": "Work by a **constant force** over a displacement d:\n> **W = F d cos θ** = F·d (dot product), unit **joule J = N·m**\nθ = angle between force and displacement.\n- θ < 90° → positive work; θ = 90° → **zero work** (normal force, gravity on the Moon in a circular orbit, carrying a bag horizontally at constant height); θ > 90° → negative work (friction does **negative** work on a sliding box).\n- An object that does not move has **no work** done on it (d = 0).\nFor a variable force: W = ∫F dx (area under the F–x graph)."
+},
+{
+"k": "read",
+"t": "Kinetic energy and the work–energy theorem",
+"b": "> **E_{K} = ½ m v^{2}**\n> **W_{net} = ΔE_{K}** = ½mv_{2}^{2} − ½mv_{1}^{2} (work–energy theorem)\nThe net work on an object equals its change in kinetic energy. Stopping a car: the braking force does W = −E_{K}, so **F·d = ½mv^{2}** → double speed = 4× stopping distance."
+},
+{
+"k": "read",
+"t": "Potential energy",
+"b": "**Gravitational:** E_{P} = m g h (h above a chosen zero level). Lifting at constant speed: the work you do = mgh = increase in E_{P}; gravity does −mgh.\nOnly **changes** ΔE_{P} have physical meaning: two people with different zero levels disagree on E_{P} but agree on ΔE_{P} and on the kinetic energy. E_{P} can be negative (below the zero level).\n**Elastic (spring):** Hooke's law F = −kx; **E_{S} = ½ k x^{2}**.\nOther forms: thermal, chemical (bonds), electric, latent heat (phase)."
+},
+{
+"k": "read",
+"t": "Conservative forces and energy conservation",
+"b": "A force is **conservative** if the work it does around any closed path is zero (equivalently, work is path-independent): gravity, spring force. **Friction is non-conservative** (work depends on path).\n> Only conservative forces: **ΔE_{K} + ΔE_{P} = 0**, i.e. ½mv_{1}^{2} + mgy_{1} = ½mv_{2}^{2} + mgy_{2}\n> With friction: W_{NC} = ΔE_{K} + ΔE_{P} (friction turns mechanical energy into thermal energy)\nCart on a hill: from rest it reaches 4 m/s, so ½v^{2} = gh = 8. With a 3 m/s push: v^{2} = 9 + 16 → **5 m/s** (not 7!)."
+},
+{
+"k": "read",
+"t": "Power",
+"b": "> **P = W/t = dE/dt**, unit **watt W = J/s**. For a constant force along the motion: P = F v.\nRunning vs walking up stairs: same ΔE_{P}, different power."
+},
+{
+"k": "ex",
+"t": "Work on a crate (lecture)",
+"q": "A 50 kg crate is pulled 40 m along a frictionless floor by F_{P} = 100 N at 37° above horizontal. Find the work of each force and the net work.",
+"s": [
+"W_{P} = F_{P}d cos 37° = 100·40·0.799 = **3.2 × 10^{3} J**.",
+"Gravity and normal force are perpendicular to the displacement → **W = 0** each.",
+"W_{net} = **3.2 × 10^{3} J** (this all becomes kinetic energy)."
+],
+"a": "W_P ≈ 3.2 kJ; W_G = W_N = 0; W_net ≈ 3.2 kJ"
+},
+{
+"k": "ex",
+"t": "Stopping a car (lecture)",
+"q": "A 1500 kg car at 60 km/h must stop in 20 m. How much work is needed and what braking force?",
+"s": [
+"v = 60/3.6 = 16.7 m/s.",
+"E_{K} = ½·1500·16.7^{2} = 2.08 × 10^{5} J → the brakes must do W = −2.08 × 10^{5} J.",
+"F = E_{K}/d = 2.08 × 10^{5}/20 = **1.04 × 10^{4} N**."
+],
+"a": "W ≈ −2.1 × 10^{5} J, F ≈ 1.0 × 10^{4} N"
+},
+{
+"k": "try",
+"q": "How much work is needed to accelerate a 1500 kg car from 10 km/h to 50 km/h?",
+"n": 138889,
+"sol": "ΔE_{K} = ½·1500·(13.89^{2} − 2.78^{2}) = **1.39 × 10^{5} J**.",
+"h": "Convert to m/s first.",
+"u": "J"
+},
+{
+"k": "try",
+"q": "You carry a 15.0 kg backpack up a 10.0 m high hill at constant speed. How much work do you do on it? (g = 9.80 m/s^{2})",
+"n": 1470,
+"sol": "W = mgh = 15.0·9.80·10.0 = **1470 J** (gravity does −1470 J; net work 0).",
+"u": "J"
+},
+{
+"k": "mc",
+"q": "A box is pulled across a rough floor at constant speed. The work done by friction is…",
+"o": [
+"zero",
+"positive",
+"negative",
+"depends on mass"
+],
+"c": 2,
+"w": "Friction points opposite to the displacement (θ = 180°)."
+},
+{
+"k": "try",
+"q": "A cart from rest reaches 4 m/s at the bottom of a hill. With a 3 m/s start at the top, what speed at the bottom (no friction)?",
+"n": 5,
+"sol": "v^{2} = 3^{2} + 4^{2} = 25 → **5 m/s**.",
+"h": "Energy, not speeds, add up: ½v² = ½v₀² + gh.",
+"u": "m/s"
+},
+{
+"k": "mc",
+"q": "Two students choose different zero levels for E_{P} of a skier. What do they agree on?",
+"o": [
+"only E_P",
+"E_P and ΔE_P",
+"ΔE_P and final E_K",
+"nothing"
+],
+"c": 2,
+"w": "Only differences in E_P matter; the kinetic energy is the same."
+}
+],
+"quiz": [
+{
+"k": "try",
+"q": "A 1500 kg car at 130 km/h must stop within 40 m. What braking force is needed?",
+"n": 24450,
+"sol": "E_{K} = ½·1500·36.1^{2} = 9.78 × 10^{5} J; F = E_{K}/d = **2.4 × 10^{4} N**.",
+"u": "N"
+},
+{
+"k": "try",
+"q": "A 70 kg person climbs 3.0 m of stairs in 4.0 s. What average power (in W)? (g = 9.80 m/s^{2})",
+"n": 514.5,
+"sol": "P = mgh/t = 70·9.80·3.0/4.0 = **515 W**.",
+"u": "W"
+},
+{
+"k": "mc",
+"q": "Which force is non-conservative?",
+"o": [
+"gravity",
+"spring force",
+"kinetic friction",
+"gravitation between planets"
+],
+"c": 2,
+"w": "Friction's work depends on the path."
+},
+{
+"k": "try",
+"q": "A spring with k = 200 N/m is compressed 0.10 m. How much energy does it store?",
+"n": 1.0,
+"sol": "E = ½kx^{2} = ½·200·0.01 = **1.0 J**.",
+"u": "J"
+},
+{
+"k": "mc",
+"q": "Doubling a car's speed multiplies its braking distance (same force) by…",
+"o": [
+"√2",
+"2",
+"4",
+"8"
+],
+"c": 2,
+"w": "d = ½mv²/F ∝ v²."
+}
+],
+"drill": [
+{
+"p": "Work by a constant force: W = F d ___ θ",
+"a": [
+"cos"
+]
+},
+{
+"p": "Unit of work and energy: the ___",
+"a": [
+"joule",
+"j"
+]
+},
+{
+"p": "1 J = 1 N·___",
+"a": [
+"m"
+]
+},
+{
+"p": "A force perpendicular to the displacement does ___ work.",
+"a": [
+"zero",
+"no",
+"0"
+]
+},
+{
+"p": "Kinetic energy: E_{K} = ___",
+"a": [
+"1/2mv^2",
+"½mv²",
+"0.5mv^2",
+"½ m v^2",
+"1/2 m v^2"
+]
+},
+{
+"p": "Work–energy theorem: W_{net} = Δ___",
+"a": [
+"EK",
+"E_K",
+"KE",
+"Ek"
+]
+},
+{
+"p": "Gravitational potential energy: E_{P} = ___",
+"a": [
+"mgh",
+"m g h"
+]
+},
+{
+"p": "Spring potential energy: E_{S} = ___",
+"a": [
+"1/2kx^2",
+"½kx²",
+"0.5kx^2",
+"½ k x^2",
+"1/2 k x^2"
+]
+},
+{
+"p": "Hooke's law: F = ___",
+"a": [
+"-kx",
+"−kx",
+"-k x",
+"−k x"
+]
+},
+{
+"p": "A force whose work around a closed path is zero is ___",
+"a": [
+"conservative"
+]
+},
+{
+"p": "Friction is a ___ force.",
+"a": [
+"non-conservative",
+"nonconservative",
+"dissipative"
+]
+},
+{
+"p": "Only conservative forces: ΔE_{K} + ΔE_{P} = ___",
+"a": [
+"0",
+"zero"
+]
+},
+{
+"p": "Power: P = W/___",
+"a": [
+"t"
+]
+},
+{
+"p": "Unit of power: the ___ (= J/s)",
+"a": [
+"watt",
+"w"
+]
+},
+{
+"p": "Power for a constant force along the motion: P = F ___",
+"a": [
+"v"
+]
+},
+{
+"p": "Only ___ in potential energy have physical meaning.",
+"a": [
+"changes",
+"differences"
+]
+},
+{
+"p": "Work for a variable force = area under the F–___ graph",
+"a": [
+"x"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "A 65 kg trampoline artist jumps up at 5.0 m/s from a platform 3.0 m above the trampoline. How fast is he going when he lands on it?",
+"n": 9.15,
+"sol": "Energy: v^{2} = v_{0}^{2} + 2gh = 25 + 2·9.80·3.0 = 83.8 → **9.15 m/s**. (Direction of the initial velocity doesn't matter.)",
+"h": "Use energy conservation; speed, not direction, matters.",
+"u": "m/s",
+"ref": "Exercise 03 · 1a"
+},
+{
+"k": "try",
+"q": "The trampoline acts like a spring with k = 6.2 × 10^{4} N/m. How far is it depressed?",
+"n": 0.307,
+"sol": "From landing to lowest point: ½mv^{2} + mgx = ½kx^{2} → 3.1 × 10^{4}x^{2} − 637x − 2724 = 0 → x = **0.31 m**.",
+"h": "He keeps falling while compressing it: include mgx. Solve the quadratic.",
+"u": "m",
+"tol": 0.02,
+"ref": "Exercise 03 · 1b"
+},
+{
+"k": "try",
+"q": "A skier at 12.0 m/s glides 12.2 m up an 18.0° slope before stopping. What is the average coefficient of friction?",
+"n": 0.308,
+"sol": "½mv^{2} = mg d sin θ + μ_{k} mg cos θ d → μ_{k} = (v^{2}/(2gd) − sin θ)/cos θ = (0.602 − 0.309)/0.951 = **0.31**.",
+"h": "All the initial kinetic energy goes into potential energy and friction work.",
+"ref": "Exercise 03 · 2"
+}
+]
+},
+{
+"id": "p7",
+"t": "Simple harmonic motion and resonance",
+"src": "07 Simple Harmonic Motion · Exercise 03 · 4",
+"learn": [
+{
+"k": "read",
+"t": "Oscillations of a spring",
+"b": "**Periodic motion**: the object moves back and forth over the same path, each **cycle** taking the same time.\nThe spring force follows **Hooke's law: F = −kx** (restoring, always toward the equilibrium position x = 0; k = spring constant in N/m).\n- **Amplitude A** = maximum displacement.\n- **Period T** = time per cycle; **frequency f = 1/T** (Hz).\nAt x = ±A: v = 0, |a| maximal. At x = 0: v maximal, a = 0. So **v and a are never zero at the same time**.\nA vertically hung spring oscillates the same way; only the equilibrium position shifts down by mg/k."
+},
+{
+"k": "read",
+"t": "Equation of motion",
+"b": "Any system with a restoring force ∝ displacement does **simple harmonic motion (SHM)**:\n> x(t) = A cos(ωt + φ), ω = 2πf = √(k/m)\n> v(t) = −Aω sin(ωt + φ), v_{max} = Aω\n> a(t) = −Aω^{2}cos(ωt + φ) = −ω^{2}x, a_{max} = Aω^{2}\n> **T = 2π √(m/k)** (spring) — independent of amplitude\nφ = **phase angle** (sets where in the cycle the motion starts). Simple pendulum (small angles): **T = 2π √(L/g)**."
+},
+{
+"k": "read",
+"t": "Energy in SHM",
+"b": "Without friction the mechanical energy is conserved:\n> E = ½mv^{2} + ½kx^{2} = ½kA^{2} = ½mv_{max}^{2}\nAt the turning points all energy is elastic potential, at x = 0 all kinetic.\nDouble the amplitude → frequency and period **unchanged**, v_{max} and a_{max} ×2, total energy **×4** (changes the most)."
+},
+{
+"k": "read",
+"t": "Damping and resonance",
+"b": "Real oscillations lose energy (friction) → **damped harmonic motion**:\n- **Underdamped**: oscillates with slowly decreasing amplitude.\n- **Critically damped**: returns to equilibrium fastest without oscillating (car shock absorbers).\n- **Overdamped**: returns slowly, no oscillation.\n**Forced oscillation**: an external periodic force drives the system. When the driving frequency equals the **natural frequency** f_{0} = (1/2π)√(k/m), the amplitude becomes very large: **resonance** (lab experiment \"Resonance\"). Less damping → higher, sharper resonance peak."
+},
+{
+"k": "ex",
+"t": "A big fish (lecture exercise)",
+"q": "A 65.0 kg fish stretches a spring by 12.0 cm. a) Spring constant? b) Period if pulled down and released?",
+"s": [
+"Equilibrium: kx = mg → k = 65.0·9.80/0.120 = **5.31 × 10^{3} N/m**.",
+"T = 2π√(m/k) = 2π√(65.0/5308) = **0.695 s**.",
+"Neat shortcut: m/k = x/g, so T = 2π√(0.120/9.80)."
+],
+"a": "k ≈ 5.3 × 10^{3} N/m, T ≈ 0.70 s"
+},
+{
+"k": "try",
+"q": "A 0.50 kg mass on a spring with k = 200 N/m. What is the period?",
+"n": 0.314,
+"sol": "T = 2π√(0.50/200) = **0.314 s**.",
+"u": "s"
+},
+{
+"k": "mc",
+"q": "Where in SHM are v = 0 and a = 0 at the same time?",
+"o": [
+"x = A",
+"0 < x < A",
+"x = 0",
+"x < 0",
+"nowhere"
+],
+"c": 4,
+"w": "v = 0 at x = ±A (where |a| is max); a = 0 at x = 0 (where v is max)."
+},
+{
+"k": "mc",
+"q": "If the amplitude of an oscillator is doubled, which quantity changes the most?",
+"o": [
+"frequency",
+"period",
+"maximum speed",
+"maximum acceleration",
+"total energy"
+],
+"c": 4,
+"w": "E = ½kA² → ×4; v_max and a_max only ×2; f and T don't change."
+},
+{
+"k": "try",
+"q": "A mass oscillates with A = 0.10 m and ω = 5.0 rad/s. What is its maximum speed?",
+"n": 0.5,
+"sol": "v_{max} = Aω = **0.50 m/s**.",
+"u": "m/s"
+},
+{
+"k": "try",
+"q": "What is the period of a 1.00 m simple pendulum? (g = 9.80 m/s^{2})",
+"n": 2.007,
+"sol": "T = 2π√(1.00/9.80) = **2.01 s**.",
+"u": "s"
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "A system shows very large amplitude when driven at its natural frequency. This is called…",
+"o": [
+"damping",
+"resonance",
+"beats",
+"critical damping"
+],
+"c": 1,
+"w": "Resonance."
+},
+{
+"k": "mc",
+"q": "The damping that returns a system to equilibrium fastest without oscillating is…",
+"o": [
+"underdamped",
+"critically damped",
+"overdamped",
+"undamped"
+],
+"c": 1,
+"w": "Critical damping."
+},
+{
+"k": "try",
+"q": "A spring oscillator has T = 0.40 s. What is its frequency?",
+"n": 2.5,
+"sol": "f = 1/T = **2.5 Hz**.",
+"u": "Hz"
+},
+{
+"k": "try",
+"q": "A spring (k = 400 N/m) oscillates with amplitude 0.05 m. What is its total energy?",
+"n": 0.5,
+"sol": "E = ½kA^{2} = ½·400·0.0025 = **0.50 J**.",
+"u": "J"
+},
+{
+"k": "mc",
+"q": "The mass on a spring is quadrupled. The period…",
+"o": [
+"halves",
+"stays the same",
+"doubles",
+"quadruples"
+],
+"c": 2,
+"w": "T ∝ √m → ×2."
+}
+],
+"drill": [
+{
+"p": "Hooke's law: F = ___",
+"a": [
+"-kx",
+"−kx",
+"-k x",
+"−k x"
+]
+},
+{
+"p": "The maximum displacement in an oscillation is the ___",
+"a": [
+"amplitude"
+]
+},
+{
+"p": "Period of a mass on a spring: T = 2π√(m/___)",
+"a": [
+"k"
+]
+},
+{
+"p": "Period of a simple pendulum: T = 2π√(L/___)",
+"a": [
+"g"
+]
+},
+{
+"p": "Angular frequency: ω = 2π___",
+"a": [
+"f"
+]
+},
+{
+"p": "Angular frequency of a spring: ω = √(___/m)",
+"a": [
+"k"
+]
+},
+{
+"p": "SHM position: x(t) = A ___(ωt + φ)",
+"a": [
+"cos"
+]
+},
+{
+"p": "Maximum speed in SHM: v_{max} = A___",
+"a": [
+"ω",
+"omega",
+"w"
+]
+},
+{
+"p": "Maximum acceleration in SHM: a_{max} = A___^{2}",
+"a": [
+"ω",
+"omega",
+"w"
+]
+},
+{
+"p": "Total energy of a spring oscillator: E = ½k___^{2}",
+"a": [
+"A"
+]
+},
+{
+"p": "In SHM, the acceleration is proportional to −___",
+"a": [
+"x"
+]
+},
+{
+"p": "φ in x = A cos(ωt + φ) is the ___ angle",
+"a": [
+"phase"
+]
+},
+{
+"p": "The period of SHM does not depend on the ___",
+"a": [
+"amplitude"
+]
+},
+{
+"p": "Damping where it returns fastest without oscillating: ___ damping",
+"a": [
+"critical"
+]
+},
+{
+"p": "Large amplitude when the driving frequency = natural frequency: ___",
+"a": [
+"resonance"
+]
+},
+{
+"p": "Oscillation with slowly shrinking amplitude: ___damped",
+"a": [
+"under"
+]
+},
+{
+"p": "Natural frequency of a spring: f_{0} = (1/2π)√(k/___)",
+"a": [
+"m"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "A 65.0 kg fish stretches a spring 12.0 cm. What is the spring constant?",
+"n": 5308,
+"sol": "k = mg/x = 65.0·9.80/0.120 = **5.31 × 10^{3} N/m**.",
+"h": "At equilibrium kx = mg.",
+"u": "N/m",
+"ref": "Lecture 07 · Exercise Big Fish a"
+},
+{
+"k": "try",
+"q": "Big fish: period of oscillation if pulled down and released?",
+"n": 0.695,
+"sol": "T = 2π√(m/k) = **0.695 s**.",
+"u": "s",
+"ref": "Lecture 07 · Exercise Big Fish b"
+},
+{
+"k": "try",
+"q": "A 65.0 kg bungee jumper hits a low point eight more times in 38.0 s. What is the period of oscillation?",
+"n": 4.75,
+"sol": "8 full periods in 38.0 s → T = **4.75 s**.",
+"u": "s",
+"ref": "Exercise 03 · 4"
+},
+{
+"k": "try",
+"q": "Bungee: what is the spring stiffness constant of the cord?",
+"n": 113.7,
+"sol": "k = 4π^{2}m/T^{2} = 4π^{2}·65.0/4.75^{2} = **114 N/m**.",
+"h": "Rearrange T = 2π√(m/k).",
+"u": "N/m",
+"ref": "Exercise 03 · 4"
+},
+{
+"k": "try",
+"q": "Bungee: he finally rests 25.0 m below the bridge. What is the unstretched length of the cord?",
+"n": 19.4,
+"sol": "At rest: kΔx = mg → Δx = 65.0·9.80/114 = 5.60 m. L_{0} = 25.0 − 5.60 = **19.4 m**.",
+"u": "m",
+"ref": "Exercise 03 · 4"
+}
+]
+},
+{
+"id": "p8",
+"t": "Linear momentum, impulse and collisions",
+"src": "08 Linear Momentum and Momentum Conservation",
+"learn": [
+{
+"k": "read",
+"t": "Momentum and impulse",
+"b": "> **p = m v** (vector, unit kg·m/s)\nNewton's 2nd law in its general form: **F = dp/dt** (net force = rate of change of momentum).\n**Impulse** J = F_{avg}·Δt = **Δp**. A long contact time means a small force for the same Δp (airbags, bending knees, catching a ball softly).\nSame momentum, same stopping force → same stopping *time*; but the light ping-pong ball is faster, so it needs a **larger stopping distance** (its E_{K} = p^{2}/2m is bigger)."
+},
+{
+"k": "read",
+"t": "Conservation of momentum",
+"b": "If no external net force acts, the **total momentum of a system is constant**:\n> m_{A}v_{A} + m_{B}v_{B} = m_{A}v'_{A} + m_{B}v'_{B}\nThis follows from Newton's 3rd law: during the collision each body exerts an equal and opposite force on the other for the same time, so the impulses cancel.\nApplications: recoil, rockets, nuclear fission (nucleus at rest splits → fragments fly apart with equal and opposite momenta; the **light fragment gets more speed and more kinetic energy**)."
+},
+{
+"k": "read",
+"t": "Elastic and inelastic collisions",
+"b": "Momentum is conserved in **every** collision (isolated system).\n- **Elastic**: kinetic energy is also conserved. In 1D head-on: v_{A} − v_{B} = −(v'_{A} − v'_{B}) (relative speed reverses).\n- **Inelastic**: part of E_{K} turns into heat/deformation. **Perfectly (completely) inelastic**: the bodies stick together, v' = (m_{A}v_{A} + m_{B}v_{B})/(m_{A} + m_{B}).\nSuperball vs clay on a door: the bouncing superball has the larger Δp (it reverses) → **superball** closes the door better.\nA very heavy ball hitting a very light ball elastically: the light ball leaves with ≈ 2v_{heavy} − v_{light}."
+},
+{
+"k": "read",
+"t": "Ballistic pendulum",
+"b": "A pellet m hits a hanging block M and sticks; they swing up to height h. Two steps:\n1) **Collision** (momentum conserved, not energy): m v = (m + M)v'.\n2) **Swing** (energy conserved): ½(m + M)v'^{2} = (m + M)gh → v' = √(2gh).\n> v = (m + M)/m · √(2gh)"
+},
+{
+"k": "read",
+"t": "Centre of mass",
+"b": "x_{CM} = (m_{1}x_{1} + m_{2}x_{2} + …)/(m_{1} + m_{2} + …). The total momentum equals M_{total}·v_{CM}; with no external force the centre of mass moves at constant velocity."
+},
+{
+"k": "ex",
+"t": "Golf ball (lecture exercise)",
+"q": "A 45 g golf ball leaves the club at 300 km/h; contact time 0.002 s. Average force?",
+"s": [
+"v = 300/3.6 = 83.3 m/s; ball starts at rest.",
+"Δp = m v = 0.045·83.3 = 3.75 kg·m/s.",
+"F = Δp/Δt = 3.75/0.002 = **1.9 × 10^{3} N**."
+],
+"a": "≈ 1.9 × 10^{3} N"
+},
+{
+"k": "ex",
+"t": "Ballistic pendulum (lecture)",
+"q": "A 0.50 g pellet embeds in a 100 g block, which swings up 10 cm. Pellet speed? Kinetic energy lost?",
+"s": [
+"After collision: v' = √(2·9.80·0.10) = 1.40 m/s.",
+"Momentum: v = (100.5/0.50)·1.40 = **281 m/s**.",
+"E_{K} before = ½·0.0005·281^{2} = 19.8 J; after = ½·0.1005·1.40^{2} = 0.098 J.",
+"ΔE_{K} ≈ **−19.7 J** (≈ 99.5 % lost to heat/deformation)."
+],
+"a": "v ≈ 281 m/s; ΔE_K ≈ −19.7 J"
+},
+{
+"k": "try",
+"q": "What is the momentum of a 0.15 kg ball moving at 40 m/s?",
+"n": 6,
+"sol": "p = mv = 0.15·40 = **6.0 kg·m/s**.",
+"u": "kg·m/s"
+},
+{
+"k": "try",
+"q": "A 1000 kg car at 20 m/s hits a stationary 1500 kg car and they lock together. What is their common speed?",
+"n": 8,
+"sol": "v' = 1000·20/2500 = **8.0 m/s**.",
+"u": "m/s"
+},
+{
+"k": "mc",
+"q": "In which type of collision is kinetic energy conserved?",
+"o": [
+"perfectly inelastic",
+"inelastic",
+"elastic",
+"all collisions"
+],
+"c": 2,
+"w": "Only elastic. Momentum is conserved in all."
+},
+{
+"k": "mc",
+"q": "Superball or clay (same mass and speed) to close a door?",
+"o": [
+"superball",
+"clay",
+"same"
+],
+"c": 0,
+"w": "The bouncing ball reverses → larger Δp → larger impulse on the door."
+},
+{
+"k": "try",
+"q": "A 7.0 kg bowling ball at +6 km/h hits a 2.7 g ping-pong ball moving at −6 km/h, perfectly elastic. Final velocity of the ping-pong ball (km/h)?",
+"n": 18.0,
+"sol": "Heavy ball barely changes (≈ +5.99 km/h); relative speed reverses: v' ≈ 2·6 − (−6) = **+18 km/h** (to the right).",
+"u": "km/h",
+"tol": 0.01
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Bowling ball and ping-pong ball have the same momentum; same stopping force. Which needs the longer stopping distance?",
+"o": [
+"bowling ball",
+"same",
+"ping-pong ball",
+"impossible to say"
+],
+"c": 2,
+"w": "Same time (Δp/F), but the ping-pong ball is faster → longer distance (larger E_K)."
+},
+{
+"k": "try",
+"q": "A 60 kg skater at rest throws a 3.0 kg ball forward at 10 m/s. What is her recoil speed?",
+"n": 0.5,
+"sol": "0 = 3.0·10 + 60·v → |v| = **0.50 m/s** backwards.",
+"u": "m/s"
+},
+{
+"k": "try",
+"q": "A 0.20 kg ball hits a wall at 5.0 m/s and bounces back at 5.0 m/s. What is the magnitude of the impulse?",
+"n": 2.0,
+"sol": "Δp = 0.20·(5.0 − (−5.0)) = **2.0 N·s**.",
+"u": "N·s"
+},
+{
+"k": "mc",
+"q": "Newton's second law in terms of momentum:",
+"o": [
+"F = p/m",
+"F = dp/dt",
+"F = m dp/dt",
+"F = p·v"
+],
+"c": 1,
+"w": "F = dp/dt."
+},
+{
+"k": "mc",
+"q": "A nucleus at rest splits into a heavy and a light fragment. Which has more kinetic energy?",
+"o": [
+"heavy",
+"light",
+"equal"
+],
+"c": 1,
+"w": "Equal |p|; E_K = p²/2m → the lighter one."
+}
+],
+"drill": [
+{
+"p": "Linear momentum: p = ___",
+"a": [
+"mv",
+"m v",
+"m·v"
+]
+},
+{
+"p": "Impulse = F·Δt = Δ___",
+"a": [
+"p"
+]
+},
+{
+"p": "General form of Newton's 2nd law: F = d___/dt",
+"a": [
+"p"
+]
+},
+{
+"p": "With no external force, total momentum is ___",
+"a": [
+"conserved",
+"constant"
+]
+},
+{
+"p": "In an elastic collision, ___ energy is also conserved.",
+"a": [
+"kinetic"
+]
+},
+{
+"p": "In a perfectly inelastic collision the bodies ___ together.",
+"a": [
+"stick"
+]
+},
+{
+"p": "Momentum is conserved in ___ collisions (elastic only, or all?)",
+"a": [
+"all"
+]
+},
+{
+"p": "Kinetic energy in terms of momentum: E_{K} = p^{2}/___",
+"a": [
+"2m"
+]
+},
+{
+"p": "Ballistic pendulum: speed right after impact v' = √(___)",
+"a": [
+"2gh"
+]
+},
+{
+"p": "Unit of momentum: kg·___/s",
+"a": [
+"m"
+]
+},
+{
+"p": "Unit of impulse: N·___",
+"a": [
+"s"
+]
+},
+{
+"p": "Conservation of momentum follows from Newton's ___ law.",
+"a": [
+"third",
+"3rd",
+"3"
+]
+},
+{
+"p": "Longer contact time → ___ average force for the same Δp",
+"a": [
+"smaller",
+"lower",
+"less"
+]
+},
+{
+"p": "Centre of mass: x_{CM} = Σm_{i}x_{i}/Σ___",
+"a": [
+"mi",
+"m_i",
+"m"
+]
+},
+{
+"p": "Elastic 1D: the relative velocity of approach equals the relative velocity of ___",
+"a": [
+"separation",
+"recession"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "A 45 g golf ball is hit to 300 km/h with 0.002 s contact. Average force on the ball?",
+"n": 1875,
+"sol": "F = mΔv/Δt = 0.045·83.3/0.002 = **1.9 × 10^{3} N**.",
+"h": "Convert km/h to m/s; F = Δp/Δt.",
+"u": "N",
+"ref": "Lecture 08 · Golf ball"
+},
+{
+"k": "try",
+"q": "A 0.50 g pellet embeds in a 100 g pendulum block which rises 10 cm. Pellet speed before impact?",
+"n": 281,
+"sol": "v' = √(2gh) = 1.40 m/s; v = (100.5/0.50)·1.40 = **281 m/s**.",
+"h": "Energy for the swing, momentum for the collision.",
+"u": "m/s",
+"ref": "Lecture 08 · Ballistic pendulum"
+},
+{
+"k": "try",
+"q": "Same pellet/block: change in kinetic energy during the collision (in J, with sign)?",
+"n": -19.7,
+"sol": "19.8 J before → 0.098 J after: **ΔE_{K} ≈ −19.7 J**.",
+"u": "J",
+"ref": "Lecture 08 · Ballistic pendulum"
+},
+{
+"k": "try",
+"q": "7.0 kg bowling ball at 6 km/h right, 2.7 g ping-pong ball at 6 km/h left, perfectly elastic. Final velocity of the bowling ball (km/h, right = +)?",
+"n": 5.99,
+"sol": "v'_{A} = [(m_{A} − m_{B})v_{A} + 2m_{B}v_{B}]/(m_{A} + m_{B}) = **+5.99 km/h** (barely changes).",
+"u": "km/h",
+"tol": 0.005,
+"ref": "Lecture 08 · Bowling ball and ping-pong ball"
+},
+{
+"k": "try",
+"q": "Same collision: final velocity of the ping-pong ball (km/h, right = +)?",
+"n": 17.99,
+"sol": "v'_{B} = [(m_{B} − m_{A})v_{B} + 2m_{A}v_{A}]/(m_{A} + m_{B}) = **+18.0 km/h** (to the right).",
+"u": "km/h",
+"tol": 0.01,
+"ref": "Lecture 08 · Bowling ball and ping-pong ball"
+}
+]
+},
+{
+"id": "p9",
+"t": "Rotation: torque, moment of inertia, angular momentum",
+"src": "08 Linear Momentum (rotation objectives) · Equations (BE 03 – 2026) · Experiment Moments of Inertia",
+"learn": [
+{
+"k": "read",
+"t": "Angular variables",
+"b": "For a body rotating about a fixed axis, every point at radius r moves through angle θ (in **radians**):\n> arc length x = r θ, v = r ω, a_{tan} = r α\n- **ω** = dθ/dt (angular velocity, rad/s); ω = 2πf.\n- **α** = dω/dt (angular acceleration, rad/s^{2}).\n- Centripetal acceleration of a point: a_{R} = ω^{2}r = v^{2}/r.\nOne revolution = 2π rad = 360°."
+},
+{
+"k": "read",
+"t": "Rotational kinematics (constant α)",
+"b": "Exact analogues of the linear equations (x → θ, v → ω, a → α):\n> ω = ω_{0} + α t\n> θ = θ_{0} + ω_{0}t + ½ α t^{2}\n> ω^{2} = ω_{0}^{2} + 2α(θ − θ_{0})"
+},
+{
+"k": "read",
+"t": "Torque and the rotational 2nd law",
+"b": "**Torque** τ = r F sin θ = **F · r_{⊥}** (force × lever arm, the perpendicular distance from the axis to the line of action). Unit N·m.\n> **τ = I α** (rotational form of F = ma)\nSame force farther from the hinge → larger torque (that's why door handles are far from the hinges)."
+},
+{
+"k": "read",
+"t": "Moment of inertia",
+"b": "> **I = Σ m r^{2}** (point masses) — the rotational analogue of mass. Unit kg·m^{2}.\nIt depends on the **mass distribution relative to the axis**: mass farther out → larger I.\nStandard results: hoop/thin ring about centre I = MR^{2}; solid disc/cylinder I = ½MR^{2}; solid sphere I = (2/5)MR^{2}; thin rod about centre I = (1/12)ML^{2}, about one end (1/3)ML^{2}.\n> **Parallel-axis theorem (Steiner):** I = I_{CM} + M h^{2} (h = distance between the axes)\nThis is used in the lab experiment *Moments of Inertia*."
+},
+{
+"k": "read",
+"t": "Rotational energy and angular momentum",
+"b": "> E_{rot} = ½ I ω^{2}; rolling object: E_{K} = ½Mv_{CM}^{2} + ½I_{CM}ω^{2}\n> **L = I ω** (angular momentum); τ = dL/dt\nWith no external torque **L is conserved**: I_{1}ω_{1} = I_{2}ω_{2}. A figure skater pulls her arms in → I drops → ω rises.\nMechanical energy (including E_{rot}) is conserved if only conservative forces do work: a solid ball rolling down a slope is slower than a sliding (frictionless) block because some energy goes into rotation."
+},
+{
+"k": "ex",
+"t": "Parallel axis (rod)",
+"q": "A thin rod (M = 0.60 kg, L = 1.0 m) has I_{CM} = (1/12)ML^{2}. Find I about one end using the parallel-axis theorem.",
+"s": [
+"I_{CM} = (1/12)·0.60·1.0^{2} = 0.050 kg·m^{2}.",
+"Distance from centre to end h = L/2 = 0.50 m.",
+"I = I_{CM} + Mh^{2} = 0.050 + 0.60·0.25 = **0.20 kg·m^{2}** (= ⅓ML^{2} ✓)."
+],
+"a": "0.20 kg·m^{2}"
+},
+{
+"k": "ex",
+"t": "Skater (angular momentum)",
+"q": "A skater spins at 2.0 rev/s with I = 3.0 kg·m^{2}, then pulls her arms in to I = 1.0 kg·m^{2}. New spin rate?",
+"s": [
+"No external torque → L conserved: I_{1}ω_{1} = I_{2}ω_{2}.",
+"ω_{2} = 3.0·2.0/1.0 = **6.0 rev/s**.",
+"Her rotational energy triples (½Iω^{2}): the work comes from her arm muscles."
+],
+"a": "6.0 rev/s"
+},
+{
+"k": "try",
+"q": "A wheel accelerates from rest at α = 4.0 rad/s^{2}. What is ω after 3.0 s?",
+"n": 12,
+"sol": "ω = 0 + 4.0·3.0 = **12 rad/s**.",
+"u": "rad/s"
+},
+{
+"k": "try",
+"q": "Two 0.50 kg masses sit 0.40 m from an axis on a light rod (one each side). What is I?",
+"n": 0.16,
+"sol": "I = Σmr^{2} = 2·0.50·0.40^{2} = **0.16 kg·m^{2}**.",
+"u": "kg·m^2"
+},
+{
+"k": "try",
+"q": "A force of 20 N acts perpendicular to a 0.30 m wrench. What torque?",
+"n": 6,
+"sol": "τ = F r_{⊥} = 20·0.30 = **6.0 N·m**.",
+"u": "N·m"
+},
+{
+"k": "mc",
+"q": "A hoop and a solid disc (same M, R) roll down the same slope from rest. Which reaches the bottom first?",
+"o": [
+"hoop",
+"disc",
+"same time"
+],
+"c": 1,
+"w": "The disc has smaller I (½MR² vs MR²) so less energy goes into rotation → faster."
+},
+{
+"k": "try",
+"q": "A disc with I = 0.20 kg·m^{2} spins at 10 rad/s. What is its rotational kinetic energy?",
+"n": 10,
+"sol": "E = ½Iω^{2} = ½·0.20·100 = **10 J**.",
+"u": "J"
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "The rotational analogue of mass is…",
+"o": [
+"torque",
+"angular momentum",
+"moment of inertia",
+"angular velocity"
+],
+"c": 2,
+"w": "I plays the role of m in τ = Iα."
+},
+{
+"k": "try",
+"q": "A point on a wheel 0.25 m from the axis; ω = 8.0 rad/s. Its linear speed?",
+"n": 2.0,
+"sol": "v = rω = **2.0 m/s**.",
+"u": "m/s"
+},
+{
+"k": "try",
+"q": "A wheel turning at 5.0 rad/s gets α = 2.0 rad/s^{2} for 4.0 s. How many radians does it turn?",
+"n": 36,
+"sol": "θ = 5.0·4.0 + ½·2.0·16 = **36 rad**.",
+"u": "rad"
+},
+{
+"k": "mc",
+"q": "A skater pulls her arms in. Which stays constant (no external torque)?",
+"o": [
+"ω",
+"I",
+"L",
+"E_rot"
+],
+"c": 2,
+"w": "Angular momentum L = Iω is conserved."
+},
+{
+"k": "try",
+"q": "Torque of 3.0 N·m on a wheel with I = 0.50 kg·m^{2}. Angular acceleration?",
+"n": 6.0,
+"sol": "α = τ/I = **6.0 rad/s^{2}**.",
+"u": "rad/s^2"
+}
+],
+"drill": [
+{
+"p": "Arc length: x = r ___",
+"a": [
+"θ",
+"theta"
+]
+},
+{
+"p": "Linear speed of a rotating point: v = r ___",
+"a": [
+"ω",
+"omega",
+"w"
+]
+},
+{
+"p": "Tangential acceleration: a_{tan} = r ___",
+"a": [
+"α",
+"alpha"
+]
+},
+{
+"p": "Rotational kinematics: ω = ω_{0} + ___",
+"a": [
+"αt",
+"alpha t",
+"α t"
+]
+},
+{
+"p": "Rotational kinematics: θ = θ_{0} + ω_{0}t + ___",
+"a": [
+"½αt²",
+"1/2αt^2",
+"0.5αt^2",
+"½ α t^2",
+"1/2 α t^2"
+]
+},
+{
+"p": "Rotational kinematics: ω^{2} = ω_{0}^{2} + ___",
+"a": [
+"2αθ",
+"2α(θ-θ0)",
+"2α(θ−θ0)",
+"2 alpha theta"
+]
+},
+{
+"p": "Torque: τ = F · r_{___} (lever arm)",
+"a": [
+"⊥",
+"perp",
+"perpendicular"
+]
+},
+{
+"p": "Rotational 2nd law: τ = ___",
+"a": [
+"Iα",
+"I α",
+"I alpha",
+"I·α"
+]
+},
+{
+"p": "Moment of inertia of point masses: I = Σ m ___",
+"a": [
+"r^2",
+"r2",
+"r²"
+]
+},
+{
+"p": "Parallel-axis theorem: I = I_{CM} + M ___",
+"a": [
+"h^2",
+"h2",
+"h²",
+"d^2",
+"d²"
+]
+},
+{
+"p": "Rotational kinetic energy: E_{rot} = ½ I ___",
+"a": [
+"ω^2",
+"ω²",
+"omega^2",
+"w^2"
+]
+},
+{
+"p": "Angular momentum: L = ___",
+"a": [
+"Iω",
+"I ω",
+"I omega",
+"I·ω"
+]
+},
+{
+"p": "With no external torque, ___ is conserved.",
+"a": [
+"angular momentum",
+"l"
+]
+},
+{
+"p": "Solid disc about its axis: I = ___ MR^{2}",
+"a": [
+"½",
+"1/2",
+"0.5"
+]
+},
+{
+"p": "Thin hoop about its axis: I = ___",
+"a": [
+"MR^2",
+"MR²",
+"mr^2",
+"M R^2"
+]
+},
+{
+"p": "Solid sphere: I = ___ MR^{2}",
+"a": [
+"2/5",
+"0.4"
+]
+},
+{
+"p": "Unit of moment of inertia: kg·___",
+"a": [
+"m^2",
+"m2",
+"m²"
+]
+},
+{
+"p": "One revolution = ___ rad",
+"a": [
+"2π",
+"2pi",
+"6.28"
+]
+}
+],
+"exe": []
+}
+]
+}

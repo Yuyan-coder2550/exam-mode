@@ -1,0 +1,184 @@
+{
+"examDefault": "2027-02-10",
+"examWindow": "10–26 Feb 2027",
+"revisionStart": "2027-02-01",
+"updateNote": "Content is built from your Google Drive course folders. New lecture slides are checked every week and added as new topics.",
+"subjects": [
+{
+"id": "chemistry",
+"name": "Fundamentals of Chemistry",
+"short": "Chemistry",
+"sym": "Ch",
+"color": "#e4572e",
+"file": "content/chemistry.json"
+},
+{
+"id": "biology",
+"name": "Cell Biology and Microbiology",
+"short": "Biology",
+"sym": "Bi",
+"color": "#2a9d58",
+"file": "content/biology.json"
+},
+{
+"id": "physics",
+"name": "Physics",
+"short": "Physics",
+"sym": "Ph",
+"color": "#3a6ff7",
+"file": "content/physics.json"
+},
+{
+"id": "maths",
+"name": "Mathematics",
+"short": "Maths",
+"sym": "Ma",
+"color": "#7b4dff",
+"file": "content/maths.json"
+},
+{
+"id": "r",
+"name": "R Programming",
+"short": "R",
+"sym": "R",
+"color": "#0e9aa7",
+"examInfo": "R seminar (Prof. Henrik Rudolf) is part of the Mathematics module (BE 1, WT 26/27); the seminars' checkpoints are mini-challenges submitted in Moodle. The module handbook does not say how much R is in the written exam, so expect code-reading questions (what does this line return?) and the matrix/vector handouts. Built from R Seminars 1–7 and Handouts 1–4.",
+"sources": [
+"R Seminar 1–7",
+"1. Calculating with Vectors",
+"2. Calculating with Matrices",
+"3. Plotting Vectors and Lines in 2D",
+"4. Plotting Vectors, Lines and Planes in 3D",
+"R Lecture Notes",
+"Paradis: R for beginners",
+"Verzani: Simple R",
+"Smith: An Introduction to R",
+"Hystad: Integration of R with introductory statistics",
+"Hiebeler: MATLAB/R reference"
+],
+"file": "content/r.json"
+},
+{
+"id": "law",
+"name": "Basics of Law",
+"short": "Law",
+"sym": "Lw",
+"color": "#b5850b",
+"batch": "batch 3",
+"examInfo": "see module handbook",
+"sources": [
+"1 – Slides 1–3",
+"2 – Slides 4–5",
+"3 – Slides 6–7",
+"5 – Slides 8–10",
+"6 – Slides 11–15",
+"7.1 – Slides 16–18",
+"7.2 – Patent Law Overview (17 Nov 2026)"
+]
+},
+{
+"id": "business",
+"name": "Basic Economic Sciences",
+"short": "Business",
+"sym": "Ec",
+"color": "#d6336c",
+"batch": "batch 3",
+"examInfo": "see module handbook",
+"sources": [
+"Lecture 1",
+"Lecture 2",
+"Lecture 3",
+"Lecture 4",
+"Lecture 5",
+"Lecture 6",
+"Lecture 7"
+]
+},
+{
+"id": "pm",
+"name": "International Project Management",
+"short": "Proj. Mgmt",
+"sym": "Pm",
+"color": "#5f6b7a",
+"batch": "batch 3",
+"examInfo": "see module handbook",
+"sources": [
+"Project Management BE 01",
+"BE 02",
+"BE 03",
+"BE 04",
+"BE 05",
+"BE 06",
+"BE 07"
+]
+}
+],
+"events": [
+{
+"date": "2026-12-02",
+"subj": "biology",
+"text": "Bio lab Unit 3: growth curve and generation time (08:00–14:00)",
+"prep": "Pre-test must be passed first. Post-test Thursday 17:00.",
+"topic": "b8"
+},
+{
+"date": "2026-12-07",
+"subj": "physics",
+"text": "Physics lab (Mon 14–18)",
+"prep": "Data-analysis and experiment tests passed first."
+},
+{
+"date": "2026-12-08",
+"subj": "chemistry",
+"text": "Chem lab Exp 9: electrochemical series and electrolysis",
+"prep": "Moodle pre-quiz by 7 Dec; H/P-phrases in your notebook."
+},
+{
+"date": "2026-12-14",
+"subj": "physics",
+"text": "Physics lab (Mon 14–18)"
+},
+{
+"date": "2026-12-15",
+"subj": "chemistry",
+"text": "Chem lab Exp 10: complex compounds (last)",
+"prep": "Moodle pre-quiz by 14 Dec; H/P-phrases in your notebook."
+},
+{
+"date": "2026-12-16",
+"subj": "biology",
+"text": "Bio lab Unit 5",
+"prep": "Pre-test first; post-test Thursday 17:00."
+},
+{
+"date": "2027-01-04",
+"subj": "physics",
+"text": "Physics lab (Mon 14–18)"
+},
+{
+"date": "2027-01-11",
+"subj": "physics",
+"text": "Physics lab make-up date"
+},
+{
+"date": "2027-01-13",
+"subj": "biology",
+"text": "Bio lab Unit 4 I"
+},
+{
+"date": "2027-01-20",
+"subj": "biology",
+"text": "Bio lab Unit 4 II + Unit 6"
+},
+{
+"date": "2027-01-27",
+"subj": "biology",
+"text": "Bio lab student task (mandatory)"
+},
+{
+"date": "2027-02-01",
+"subj": "chemistry",
+"text": "Revision week starts: one mock exam a day"
+}
+]
+}

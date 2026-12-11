@@ -1,0 +1,3519 @@
+{
+ "id": "r",
+ "name": "R Programming",
+ "short": "R",
+ "color": "#0e9aa7",
+ "examInfo": "R seminar (Prof. Henrik Rudolf) is part of the Mathematics module (BE 1, WT 26/27); the seminars' checkpoints are mini-challenges submitted in Moodle. The module handbook does not say how much R is in the written exam, so expect code-reading questions (what does this line return?) and the matrix/vector handouts. Built from R Seminars 1–7 and Handouts 1–4.",
+ "topics": [
+  {
+   "id": "r1",
+   "t": "R basics: calculating, objects and data types",
+   "src": "R Seminar 1 (13 Oct 2026) · Hands-On Programming with R",
+   "learn": [
+    {
+     "k": "read",
+     "t": "R and RStudio",
+     "b": "**R** is the programming language; **RStudio** is the editor you work in (script, console, environment, plots/help).\n- Type a command in the **console** and press Enter, or write it in a **script** (.R) and run the line with Ctrl+Enter.\n- `#` starts a **comment**: R ignores the rest of the line.\n- R is **case-sensitive**: `Summer` and `summer` are two different objects.\nBasic arithmetic:\n|Operator|Meaning|Example → result|\n|`+ - * /`|add, subtract, multiply, divide|`2*2` → 4|\n|`^`|power|`2^4` → 16|\n|`%%`|remainder (modulo)|`10 %% 3` → 1|\n|`%/%`|integer division|`10 %/% 3` → 3|\n|`:`|sequence|`4:6` → 4 5 6|"
+    },
+    {
+     "k": "read",
+     "t": "Built-in functions",
+     "b": "A **function** is called with its name and round brackets: `name(argument)`.\n- `sqrt(2)` square root → 1.414214\n- `log(1)` **natural** logarithm (base e) → 0; `log10(100)` → 2; `log(8, base = 2)` → 3\n- `exp(1)` → 2.718282 (Euler's number e)\n- `abs(-10)` → 10\n- `round(3.14159, 2)` → 3.14; `floor()` rounds down, `ceiling()` rounds up\n> log() in R is ln, not log base 10. This is a classic exam trap."
+    },
+    {
+     "k": "read",
+     "t": "Creating and naming objects",
+     "b": "You store a value in an **object** with the assignment arrow `<-` (or `=`):\n- `a <- log(1)` stores 0 in `a`\n- `days <- 1:31` stores the numbers 1 to 31\nNames may contain letters, digits, `.` and `_`, but must not start with a digit.\nUseful commands:\n- `ls()` lists all objects in the workspace\n- `str(x)` shows the **structure** of x (type and first values)\n- `help(mean)` or `?mean` opens the help page\n- `rm(a)` removes the object a"
+    },
+    {
+     "k": "read",
+     "t": "The basic data types",
+     "b": "|Type|Example|`class()` gives|\n|Numeric (decimal)|`3.5`, `5`|\"numeric\"|\n|Integer|`5L`|\"integer\"|\n|Character (text)|`\"July\"`|\"character\"|\n|Logical|`TRUE`, `FALSE`|\"logical\"|\nA plain `5` is **numeric**, not integer; the suffix `L` makes an integer.\nMissing values are `NA`. Check the type with `class(x)` or `str(x)`."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 1 · the first commands",
+     "q": "What does R print for `2^4`, `4:4`, `sqrt(16)`, `log(1)` and `exp(0)`?",
+     "s": [
+      "`2^4` is 2 to the power 4 = **16**.",
+      "`4:4` is a sequence from 4 to 4, so just **4**.",
+      "`sqrt(16)` = **4**.",
+      "`log(1)` = ln 1 = **0**; `exp(0)` = e^{0} = **1**."
+     ],
+     "a": "16, 4, 4, 0, 1"
+    },
+    {
+     "k": "mc",
+     "q": "What does `log(100)` return in R?",
+     "o": [
+      "2",
+      "4.60517",
+      "100",
+      "an error"
+     ],
+     "c": 1,
+     "w": "log() is the natural logarithm: ln 100 ≈ 4.605. For base 10 use log10(100) = 2.",
+     "h": "log() in R uses base e."
+    },
+    {
+     "k": "try",
+     "q": "What does `10 %% 3` return?",
+     "n": 1,
+     "sol": "`%%` gives the remainder: 10 = 3·3 + **1**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "`x <- 5` and then `class(x)` gives…",
+     "o": [
+      "\"integer\"",
+      "\"numeric\"",
+      "\"double5\"",
+      "\"character\""
+     ],
+     "c": 1,
+     "w": "A number without L is stored as numeric (double). class(5L) would be \"integer\"."
+    },
+    {
+     "k": "try",
+     "q": "Which command lists all objects in your workspace?",
+     "a": [
+      "ls()",
+      "ls"
+     ],
+     "sol": "**ls()** lists them; rm() deletes one, str() shows the structure."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "mc",
+     "q": "Which line stores the numbers 1 to 31 in `days`?",
+     "o": [
+      "`days <- c(1-31)`",
+      "`days <- 1:31`",
+      "`days = (1,31)`",
+      "`days <- seq(31)`, nothing else works"
+     ],
+     "c": 1,
+     "w": "The colon operator builds an integer sequence. (seq(1, 31) or seq_len(31) would also work, so option 4 is false.)"
+    },
+    {
+     "k": "try",
+     "q": "What does `round(2.71828, 2)` return?",
+     "n": 2.72,
+     "sol": "Two decimal places: **2.72**.",
+     "tol": 0.001
+    },
+    {
+     "k": "mc",
+     "q": "Which statement about R is true?",
+     "o": [
+      "`Months` and `months` are the same object",
+      "`#` starts a comment",
+      "`=` cannot be used for assignment",
+      "`str()` converts to text"
+     ],
+     "c": 1,
+     "w": "R is case-sensitive, `=` also assigns, and str() shows the structure."
+    },
+    {
+     "k": "try",
+     "q": "What does `ceiling(-2.5)` return?",
+     "n": -2,
+     "sol": "ceiling() rounds **up** towards +∞: −2.5 → **−2**. (floor(−2.5) = −3.)",
+     "tol": 0
+    }
+   ],
+   "drill": [
+    {
+     "p": "The assignment operator in R is ___",
+     "a": [
+      "<-",
+      "="
+     ]
+    },
+    {
+     "p": "A comment in R starts with ___",
+     "a": [
+      "#"
+     ]
+    },
+    {
+     "p": "`log()` in R is the ___ logarithm",
+     "a": [
+      "natural",
+      "ln"
+     ]
+    },
+    {
+     "p": "Logarithm base 10 in R: ___(100)",
+     "a": [
+      "log10"
+     ]
+    },
+    {
+     "p": "`2^4` returns ___",
+     "a": [
+      "16"
+     ]
+    },
+    {
+     "p": "`10 %% 3` returns ___",
+     "a": [
+      "1"
+     ],
+     "x": "%% is the remainder (modulo)."
+    },
+    {
+     "p": "`10 %/% 3` returns ___",
+     "a": [
+      "3"
+     ],
+     "x": "%/% is integer division."
+    },
+    {
+     "p": "`floor(7.5)` returns ___",
+     "a": [
+      "7"
+     ]
+    },
+    {
+     "p": "`ceiling(7.5)` returns ___",
+     "a": [
+      "8"
+     ]
+    },
+    {
+     "p": "`abs(-10)` returns ___",
+     "a": [
+      "10"
+     ]
+    },
+    {
+     "p": "`exp(1)` ≈ ___ (3 decimals)",
+     "a": [
+      "2.718"
+     ]
+    },
+    {
+     "p": "List all objects in the workspace: ___",
+     "a": [
+      "ls()",
+      "ls"
+     ]
+    },
+    {
+     "p": "Show the structure of x: ___(x)",
+     "a": [
+      "str"
+     ]
+    },
+    {
+     "p": "Remove object a: ___(a)",
+     "a": [
+      "rm"
+     ]
+    },
+    {
+     "p": "Open help for mean: ___(mean) or ?mean",
+     "a": [
+      "help"
+     ]
+    },
+    {
+     "p": "The suffix ___ makes 5 an integer (5L)",
+     "a": [
+      "L"
+     ]
+    },
+    {
+     "p": "`class(TRUE)` returns \"___\"",
+     "a": [
+      "logical"
+     ]
+    },
+    {
+     "p": "`class(\"July\")` returns \"___\"",
+     "a": [
+      "character"
+     ]
+    },
+    {
+     "p": "A missing value in R is written ___",
+     "a": [
+      "NA"
+     ]
+    }
+   ],
+   "exe": []
+  },
+  {
+   "id": "r2",
+   "t": "Vectors and indexing",
+   "src": "R Seminar 1 · Vectors: your task (Ex 1–6) · Handout 1",
+   "learn": [
+    {
+     "k": "read",
+     "t": "Creating vectors",
+     "b": "A **vector** combines values of **the same type**.\n- `c(1, 2, 3)` concatenates (combines) values\n- `1:31` a sequence in steps of 1\n- `seq(0, 1, by = 0.25)` → 0.00 0.25 0.50 0.75 1.00\n- `seq(2, 20, length.out = 4)` → 2 8 14 20\n- `rep(2, 5)` → 2 2 2 2 2; `rep(c(1, 2), times = 3)` → 1 2 1 2 1 2; `rep(c(1, 2), each = 2)` → 1 1 2 2\nIf you mix types, R **coerces** to the most general one: `c(1, \"a\", TRUE)` becomes all character; `c(1, TRUE, FALSE)` becomes 1 1 0.\n`length(x)` gives the number of elements."
+    },
+    {
+     "k": "read",
+     "t": "Indexing with [ ]",
+     "b": "Positions start at **1** (not 0).\n- `x[2]` the 2nd element; `x[c(1, 3)]` elements 1 and 3\n- `x[-1]` everything **except** the 1st\n- `x[x > 3]` **logical indexing**: only elements that meet the condition\n- `which(x > 3)` gives the **positions** where the condition is TRUE\n- An index past the end gives `NA`\n- A decimal index is **truncated**: `x[7.5]` is `x[7]`\nExample: `x <- c(5, 9, 2)`: `x[-1]` → 9 2, `x[x > 3]` → 5 9, `which(x > 3)` → 1 2."
+    },
+    {
+     "k": "read",
+     "t": "Vector arithmetic is element-wise",
+     "b": "Operations work **element by element** (vectorised), no loop needed:\n- `c(1, 2, 3) + c(10, 20, 30)` → 11 22 33\n- `c(1, 2, 3) * 2` → 2 4 6\n- If lengths differ, the shorter vector is **recycled**: `c(1, 2, 3, 4) + c(10, 20)` → 11 22 13 24\nSummary functions: `sum()`, `mean()`, `median()`, `min()`, `max()`, `range()`, `var()`, `sd()`, `sort()`, `rev()`.\nWith logical vectors TRUE counts as 1: `sum(x > 3)` counts how many elements are greater than 3, and `mean(x > 3)` gives the **proportion**."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 1 · Months and Summer",
+     "q": "Months is the vector of the 12 month names, Summer <- 6:9. What are Months[Summer], Months[Summer * 3], and Months[mean(Summer)]?",
+     "s": [
+      "`Months[Summer]` = Months[6:9] → \"June\" \"July\" \"August\" \"September\".",
+      "`Summer * 3` = 18 21 24 27. Months has only 12 elements, so every index is past the end → **NA NA NA NA**.",
+      "`mean(Summer)` = 7.5. A decimal index is truncated to 7 → **\"July\"**.",
+      "`floor(7.5)` = 7 → July and `ceiling(7.5)` = 8 → August give the lower and upper month."
+     ],
+     "a": "June–September; NA NA NA NA; \"July\""
+    },
+    {
+     "k": "mc",
+     "q": "`x <- c(4, 8, 15, 16)`. What is `x[-2]`?",
+     "o": [
+      "8",
+      "4 15 16",
+      "-8",
+      "4 8 15"
+     ],
+     "c": 1,
+     "w": "A negative index drops that position."
+    },
+    {
+     "k": "try",
+     "q": "`x <- c(5, 9, 2)`. What does `which(x > 3)` return? (numbers separated by a space)",
+     "a": [
+      "1 2",
+      "1,2",
+      "c(1,2)"
+     ],
+     "sol": "**1 2**: the positions, not the values (the values would be x[x > 3] = 5 9)."
+    },
+    {
+     "k": "try",
+     "q": "What does `c(1, 2, 3, 4) + c(10, 20)` return?",
+     "a": [
+      "11 22 13 24",
+      "11,22,13,24"
+     ],
+     "sol": "Recycling: 10 20 10 20 is added → **11 22 13 24**."
+    },
+    {
+     "k": "mc",
+     "q": "What is `c(1, \"a\", TRUE)`?",
+     "o": [
+      "an error",
+      "a character vector \"1\" \"a\" \"TRUE\"",
+      "a list",
+      "numeric 1 NA 1"
+     ],
+     "c": 1,
+     "w": "A vector holds one type, so everything is coerced to character."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "try",
+     "q": "`x <- c(4, 8, 15, 16, 23, 42)`. `mean(x)`?",
+     "n": 18,
+     "sol": "(4+8+15+16+23+42)/6 = 108/6 = **18**.",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "Same x. `median(x)`?",
+     "n": 15.5,
+     "sol": "Middle two values 15 and 16 → **15.5**.",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "Same x. `mean(x < mean(x))` gives the proportion below the mean. Value?",
+     "n": 0.6667,
+     "sol": "4, 8, 15, 16 are below 18: 4 of 6 = **0.667**.",
+     "tol": 0.01
+    },
+    {
+     "k": "mc",
+     "q": "`rep(c(1, 2), each = 2)` returns…",
+     "o": [
+      "1 2 1 2",
+      "1 1 2 2",
+      "2 2",
+      "1 2 2"
+     ],
+     "c": 1,
+     "w": "each repeats every element in place; times repeats the whole vector."
+    },
+    {
+     "k": "try",
+     "q": "`seq(0, 1, by = 0.25)` has how many elements? (number)",
+     "a": [
+      "5"
+     ],
+     "sol": "0, 0.25, 0.5, 0.75, 1 → **5**."
+    }
+   ],
+   "drill": [
+    {
+     "p": "Combine values into a vector: ___(1, 2, 3)",
+     "a": [
+      "c"
+     ]
+    },
+    {
+     "p": "R positions start at index ___",
+     "a": [
+      "1"
+     ]
+    },
+    {
+     "p": "`x[-1]` returns all elements ___ the first",
+     "a": [
+      "except",
+      "but",
+      "without"
+     ]
+    },
+    {
+     "p": "Index past the end of a vector gives ___",
+     "a": [
+      "NA"
+     ]
+    },
+    {
+     "p": "Positions where a condition is TRUE: ___(x > 3)",
+     "a": [
+      "which"
+     ]
+    },
+    {
+     "p": "Number of elements of a vector: ___(x)",
+     "a": [
+      "length"
+     ]
+    },
+    {
+     "p": "`rep(2, 5)` returns 2 2 2 2 ___",
+     "a": [
+      "2"
+     ]
+    },
+    {
+     "p": "Sequence with a step: seq(0, 1, ___ = 0.25)",
+     "a": [
+      "by"
+     ]
+    },
+    {
+     "p": "Sequence with a fixed count: seq(2, 20, ___ = 4)",
+     "a": [
+      "length.out",
+      "length"
+     ]
+    },
+    {
+     "p": "Shorter vectors are ___ in arithmetic",
+     "a": [
+      "recycled"
+     ]
+    },
+    {
+     "p": "Mixing numbers and text in c() gives a ___ vector",
+     "a": [
+      "character"
+     ]
+    },
+    {
+     "p": "`sum(x > 3)` ___ the elements greater than 3",
+     "a": [
+      "counts"
+     ]
+    },
+    {
+     "p": "`mean(x > 3)` gives the ___ of elements greater than 3",
+     "a": [
+      "proportion",
+      "fraction",
+      "share"
+     ]
+    },
+    {
+     "p": "A decimal index like x[7.5] is ___ to x[7]",
+     "a": [
+      "truncated",
+      "rounded down"
+     ]
+    },
+    {
+     "p": "Reverse a vector: ___(x)",
+     "a": [
+      "rev"
+     ]
+    },
+    {
+     "p": "The 12 month names are built into R as month.___",
+     "a": [
+      "name"
+     ]
+    },
+    {
+     "p": "Sort values ascending: ___(x)",
+     "a": [
+      "sort"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Ex 1: create a text vector Months with the 12 month names (shortest built-in way).",
+     "a": [
+      "Months <- month.name",
+      "Months<-month.name",
+      "Months = month.name"
+     ],
+     "sol": "`Months <- month.name` (or type them out with c(\"January\", …, \"December\")).",
+     "ref": "R Seminar 1 · Ex 1"
+    },
+    {
+     "k": "try",
+     "q": "Ex 2: create Summer with the index positions of the 4 summer months June–September.",
+     "a": [
+      "Summer <- 6:9",
+      "Summer <- c(6,7,8,9)",
+      "Summer<-6:9",
+      "Summer = 6:9"
+     ],
+     "sol": "`Summer <- 6:9`.",
+     "ref": "R Seminar 1 · Ex 2 (June–September assumed)"
+    },
+    {
+     "k": "try",
+     "q": "Ex 3: what does Months[Summer] return? (month names separated by spaces)",
+     "a": [
+      "June July August September"
+     ],
+     "sol": "\"June\" \"July\" \"August\" \"September\".",
+     "ref": "R Seminar 1 · Ex 3"
+    },
+    {
+     "k": "mc",
+     "q": "Ex 4: Months[Summer * 3] returns NA NA NA NA. Why?",
+     "o": [
+      "Multiplication turns numbers into text",
+      "Summer * 3 = 18 21 24 27, all past the 12 elements of Months",
+      "Months is a list",
+      "* only works on matrices"
+     ],
+     "c": 1,
+     "w": "Indices beyond the length give NA.",
+     "ref": "R Seminar 1 · Ex 4"
+    },
+    {
+     "k": "try",
+     "q": "Ex 5: mean(Summer) = ?",
+     "n": 7.5,
+     "sol": "(6+7+8+9)/4 = **7.5**.",
+     "tol": 0,
+     "ref": "R Seminar 1 · Ex 5"
+    },
+    {
+     "k": "try",
+     "q": "Ex 5: Months[mean(Summer)] returns which month?",
+     "a": [
+      "July"
+     ],
+     "sol": "The index 7.5 is truncated to 7 → **July**.",
+     "ref": "R Seminar 1 · Ex 5"
+    },
+    {
+     "k": "try",
+     "q": "Ex 6: Months[ceiling(mean(Summer))] returns which month?",
+     "a": [
+      "August"
+     ],
+     "sol": "ceiling(7.5) = 8 → **August** (floor gives July).",
+     "ref": "R Seminar 1 · Ex 6"
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "t": "Data frames and writing your own functions",
+   "src": "R Seminar 1–2 · Data.frames, Functions (Ex 7–11)",
+   "learn": [
+    {
+     "k": "read",
+     "t": "Data frames",
+     "b": "A **data frame** stores data in **rows and columns** like a table. Each column is a vector (one type per column), and different columns may have different types.\n- Build: `store.df <- data.frame(store.num, store.rev, store.visits, store.manager)`\n- Size: `dim(store.df)` → 5 4 (rows, columns); `nrow()`, `ncol()`\n- Look: `head(df)`, `str(df)`, `summary(df)`\nIn Seminar 2: store.num is a `factor` (a category, here a store id), the others are numeric or character."
+    },
+    {
+     "k": "read",
+     "t": "Indexing data frames",
+     "b": "- `df[row, column]`: `store.df[2, 3]` is row 2, column 3\n- `df[2, ]` the whole 2nd row; `df[, 3]` the whole 3rd column\n- `df$name` a column by name: `store.df$store.visits`\n- `df[df$store.manager == \"Bert\", ]` the rows where the condition is TRUE\n- `subset(df, store.rev > 500)` the same idea, easier to read\nSave and load: `save(store.df, file = \"store.RData\")` / `load(\"store.RData\")`; `write.csv(df, \"file.csv\")` / `read.csv(\"file.csv\")`.\n> Check your indexing by printing the whole matching row (one line of output), not just the number."
+    },
+    {
+     "k": "read",
+     "t": "Writing functions",
+     "b": "`name <- function(arguments) { body }`: the value of the **last expression** is returned (or use `return()`).\n> PieArea <- function(r) { pi * r^2 }\nThen `PieArea(4)` → 50.27. Because R is vectorised, `PieArea(c(4, 4.5, 5, 6))` gives all four areas at once.\n- Arguments can have defaults: `f <- function(x, k = 2) x^k`\n- `pi` is built in (3.141593)\nWhy write functions? Reuse, fewer typing errors, readable code. A one-liner like `pi * c(4, 4.5, 5, 6)^2` is shorter, but the function says what it means."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 2 · Ex 7–8: Bert's visits",
+     "q": "store.df has columns store.num, store.rev, store.visits, store.manager; Bert is the 2nd manager. How many visits, and how do you prove it is Bert's row?",
+     "s": [
+      "Column by name, 2nd element: `store.df$store.visits[2]` → **78** (thousand visits).",
+      "Same thing with row/column numbers: `store.df[2, 3]`.",
+      "Proof in one line of output: `store.df[store.df$store.manager == \"Bert\", ]` prints row 2: 14, 654, 78, Bert."
+     ],
+     "a": "78 (thousand visits); check with store.df[store.df$store.manager == \"Bert\", ]"
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 2 · Ex 9–11: PieArea",
+     "q": "Write PieArea and evaluate it for slice lengths 4.0, 4.5, 5.0, 6.0.",
+     "s": [
+      "The slice length is the radius r, so the area is πr².",
+      "`PieArea <- function(r) { pi * r^2 }`",
+      "`PieArea(c(4, 4.5, 5, 6))` → 50.27 63.62 78.54 113.10.",
+      "One line without the function: `pi * c(4, 4.5, 5, 6)^2`, same result."
+     ],
+     "a": "50.27, 63.62, 78.54, 113.10"
+    },
+    {
+     "k": "mc",
+     "q": "`df[, 3]` returns…",
+     "o": [
+      "the 3rd row",
+      "the 3rd column",
+      "the element in row 3",
+      "the first 3 rows"
+     ],
+     "c": 1,
+     "w": "Empty before the comma = all rows; 3 after the comma = column 3."
+    },
+    {
+     "k": "try",
+     "q": "`PieArea(5)` with PieArea <- function(r) pi * r^2. Value?",
+     "n": 78.54,
+     "sol": "π·25 = **78.54**.",
+     "tol": 0.005
+    },
+    {
+     "k": "mc",
+     "q": "Which returns the store.rev column as a vector?",
+     "o": [
+      "`store.df[store.rev]`",
+      "`store.df$store.rev`",
+      "`store.df.store.rev`",
+      "`store.df(store.rev)`"
+     ],
+     "c": 1,
+     "w": "The dollar sign picks a column by name."
+    },
+    {
+     "k": "try",
+     "q": "`dim(store.df)` for 5 stores and 4 variables? (two numbers separated by a space)",
+     "a": [
+      "5 4"
+     ],
+     "sol": "Rows first, then columns: **5 4**."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "try",
+     "q": "store.rev = 543, 654, 345, 678, 234 (in $1000). `mean(store.df$store.rev)`?",
+     "n": 490.8,
+     "sol": "2454 / 5 = **490.8**.",
+     "tol": 0.001
+    },
+    {
+     "k": "try",
+     "q": "store.visits = 45, 78, 32, 56, 34. `sum(store.df$store.visits)`?",
+     "n": 245,
+     "sol": "**245** (thousand).",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "What does a function return if there is no return()?",
+     "o": [
+      "NULL",
+      "the value of the last expression",
+      "the first argument",
+      "TRUE"
+     ],
+     "c": 1,
+     "w": "R returns the last evaluated expression."
+    },
+    {
+     "k": "mc",
+     "q": "Which gives the rows where revenue is above 500?",
+     "o": [
+      "`store.df[store.df$store.rev > 500, ]`",
+      "`store.df[, store.df$store.rev > 500]`",
+      "`store.df$store.rev > 500`",
+      "`store.df[500, ]`"
+     ],
+     "c": 0,
+     "w": "The logical condition goes in the row position; option 3 only gives TRUE/FALSE values."
+    }
+   ],
+   "drill": [
+    {
+     "p": "A table with columns of different types is a data.___",
+     "a": [
+      "frame"
+     ]
+    },
+    {
+     "p": "Pick a column by name with the ___ sign",
+     "a": [
+      "$",
+      "dollar"
+     ]
+    },
+    {
+     "p": "`df[2, ]` returns the whole 2nd ___",
+     "a": [
+      "row"
+     ]
+    },
+    {
+     "p": "`df[, 3]` returns the whole 3rd ___",
+     "a": [
+      "column"
+     ]
+    },
+    {
+     "p": "`dim(df)` gives rows, then ___",
+     "a": [
+      "columns"
+     ]
+    },
+    {
+     "p": "First 6 rows of a data frame: ___(df)",
+     "a": [
+      "head"
+     ]
+    },
+    {
+     "p": "Rows meeting a condition, readable form: ___(df, store.rev > 500)",
+     "a": [
+      "subset"
+     ]
+    },
+    {
+     "p": "A categorical variable in R is a ___",
+     "a": [
+      "factor"
+     ]
+    },
+    {
+     "p": "Keyword to define a function: f <- ___(x) { … }",
+     "a": [
+      "function"
+     ]
+    },
+    {
+     "p": "A function returns the value of its ___ expression",
+     "a": [
+      "last"
+     ]
+    },
+    {
+     "p": "Area of a circle in R: pi * r___2",
+     "a": [
+      "^"
+     ]
+    },
+    {
+     "p": "Read a CSV file: ___(\"file.csv\")",
+     "a": [
+      "read.csv"
+     ]
+    },
+    {
+     "p": "Write a CSV file: ___(df, \"file.csv\")",
+     "a": [
+      "write.csv"
+     ]
+    },
+    {
+     "p": "Save an object to an .RData file: ___(store.df, file = \"store.RData\")",
+     "a": [
+      "save"
+     ]
+    },
+    {
+     "p": "Compare for equality in R with ___",
+     "a": [
+      "=="
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Ex 7: how many visits (in 1000s) did Bert's store have?",
+     "n": 78,
+     "sol": "`store.df$store.visits[2]` → **78**.",
+     "tol": 0,
+     "ref": "R Seminar 2 · Ex 7"
+    },
+    {
+     "k": "try",
+     "q": "Ex 8: one command that prints only Bert's row (use ==).",
+     "a": [
+      "store.df[store.df$store.manager == \"Bert\", ]",
+      "store.df[store.df$store.manager==\"Bert\",]",
+      "subset(store.df, store.manager == \"Bert\")",
+      "store.df[2, ]",
+      "store.df[2,]"
+     ],
+     "sol": "`store.df[store.df$store.manager == \"Bert\", ]` → one row: 14, 654, 78, Bert.",
+     "ref": "R Seminar 2 · Ex 8"
+    },
+    {
+     "k": "try",
+     "q": "Ex 9: define PieArea (argument r).",
+     "a": [
+      "PieArea <- function(r) pi * r^2",
+      "PieArea <- function(r) { pi * r^2 }",
+      "PieArea <- function(r) {pi*r^2}",
+      "PieArea<-function(r) pi*r^2",
+      "PieArea <- function(r) return(pi * r^2)"
+     ],
+     "sol": "`PieArea <- function(r) { pi * r^2 }`",
+     "ref": "R Seminar 2 · Ex 9"
+    },
+    {
+     "k": "try",
+     "q": "Ex 10: PieArea(4.5)?",
+     "n": 63.62,
+     "sol": "π·4.5² = **63.62**.",
+     "tol": 0.002,
+     "ref": "R Seminar 2 · Ex 10"
+    },
+    {
+     "k": "try",
+     "q": "Ex 10: PieArea(6)?",
+     "n": 113.1,
+     "sol": "π·36 = **113.10**.",
+     "tol": 0.002,
+     "ref": "R Seminar 2 · Ex 10"
+    },
+    {
+     "k": "try",
+     "q": "Ex 11: the same four areas in one line without PieArea().",
+     "a": [
+      "pi * c(4, 4.5, 5, 6)^2",
+      "pi*c(4,4.5,5,6)^2",
+      "c(4, 4.5, 5, 6)^2 * pi"
+     ],
+     "sol": "`pi * c(4, 4.5, 5, 6)^2`: vectorised, so no loop is needed.",
+     "ref": "R Seminar 2 · Ex 11"
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "t": "Random values and probability distributions",
+   "src": "R Seminar 2 · Random values – distributions (Checkpoint)",
+   "learn": [
+    {
+     "k": "read",
+     "t": "Four prefixes for every distribution",
+     "b": "Each distribution has four functions. The **prefix** says what you get:\n|Prefix|Gives|Example|\n|`r`|**r**andom values|`rnorm(100, mean = 10, sd = 2)`|\n|`d`|**d**ensity (continuous) or probability mass (discrete)|`dnorm(0)` = 0.399|\n|`p`|cumulative distribution function P(X ≤ x)|`pnorm(1.96)` = 0.975|\n|`q`|**q**uantile: the inverse of p|`qnorm(0.975)` = 1.96|\n> p and q are inverses: qnorm(pnorm(x)) = x"
+    },
+    {
+     "k": "read",
+     "t": "The distributions from the seminar",
+     "b": "**Continuous:** `norm` (normal/Gaussian), `exp` (exponential), `weibull`, `t` (Student t), `unif` (uniform).\n**Discrete:** `binom` (binomial), `pois` (Poisson), `hyper` (hypergeometric), plus `sample()` for a uniform pick from a set.\nExamples:\n- `rexp(100, rate = 0.1)`: 100 lifetimes with mean 1/rate = **10**\n- `runif(5, min = 0, max = 1)`\n- `rbinom(10, size = 20, prob = 0.3)`\n- `rpois(10, lambda = 4)`\n- `rt(100, df = 9)`\nUse `set.seed(1)` first if you want the same random numbers every time (reproducible)."
+    },
+    {
+     "k": "read",
+     "t": "Describing a sample",
+     "b": "- `mean(x)`, `median(x)`\n- `range(x)` gives **min and max** together; `min(x)`, `max(x)`\n- `var(x)` sample variance (divides by n − 1), `sd(x)` = sqrt(var(x))\n- `hist(x)` draws a histogram\n- `sort(x)` returns the **sorted values**; `order(x)` returns the **positions** that would sort x\n- Proportion below the mean: `mean(x < mean(x))`\nExample: `sort(c(3, 1, 2))` → 1 2 3 but `order(c(3, 1, 2))` → 2 3 1 (the smallest value is at position 2)."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 2 · Checkpoint",
+     "q": "Generate 100 normal values with mean 10 and sd 2, describe them, plot them, sort them and find the proportion below the mean.",
+     "s": [
+      "`x <- rnorm(100, mean = 10, sd = 2)`",
+      "`mean(x); range(x); var(x); sd(x)`: expect values near 10 and 2 (var ≈ 4).",
+      "`hist(x)` draws the histogram.",
+      "`sort(x)` gives the sorted values; `order(x)` the indices.",
+      "`mean(x < mean(x))` is the proportion below the mean: about **0.5** for a symmetric distribution (for the skewed exponential it is about 0.63)."
+     ],
+     "a": "About half of the values lie below the mean."
+    },
+    {
+     "k": "mc",
+     "q": "Which function gives P(X ≤ 1.96) for a standard normal X?",
+     "o": [
+      "`dnorm(1.96)`",
+      "`pnorm(1.96)`",
+      "`qnorm(1.96)`",
+      "`rnorm(1.96)`"
+     ],
+     "c": 1,
+     "w": "p = cumulative distribution function. pnorm(1.96) = 0.975."
+    },
+    {
+     "k": "try",
+     "q": "`qnorm(0.5)` returns?",
+     "n": 0,
+     "sol": "The median of the standard normal is **0**.",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "`order(c(3, 1, 2))` returns? (numbers separated by spaces)",
+     "a": [
+      "2 3 1"
+     ],
+     "sol": "The smallest value is at position 2, next at 3, largest at 1 → **2 3 1**."
+    },
+    {
+     "k": "mc",
+     "q": "`rexp(1000, rate = 0.1)`: the mean is close to…",
+     "o": [
+      "0.1",
+      "1",
+      "10",
+      "100"
+     ],
+     "c": 2,
+     "w": "Exponential mean = 1/rate = 10."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "try",
+     "q": "`x <- c(4, 8, 15, 16, 23, 42)`. `var(x)`?",
+     "n": 182,
+     "sol": "Sum of squared deviations from 18 = 910; 910/(6 − 1) = **182**.",
+     "tol": 0.001
+    },
+    {
+     "k": "mc",
+     "q": "`sd(x)` equals…",
+     "o": [
+      "var(x)^2",
+      "sqrt(var(x))",
+      "var(x)/n",
+      "mean(abs(x))"
+     ],
+     "c": 1,
+     "w": "The standard deviation is the square root of the variance."
+    },
+    {
+     "k": "mc",
+     "q": "Which is a discrete distribution?",
+     "o": [
+      "norm",
+      "exp",
+      "pois",
+      "weibull"
+     ],
+     "c": 2,
+     "w": "Poisson counts events (0, 1, 2, …)."
+    },
+    {
+     "k": "try",
+     "q": "`dnorm(0)` (to 3 decimals)?",
+     "n": 0.399,
+     "sol": "1/√(2π) = **0.399**.",
+     "tol": 0.005
+    },
+    {
+     "k": "mc",
+     "q": "What makes random results reproducible?",
+     "o": [
+      "`set.seed()`",
+      "`rm()`",
+      "`sort()`",
+      "`hist()`"
+     ],
+     "c": 0,
+     "w": "The same seed gives the same sequence of random numbers."
+    }
+   ],
+   "drill": [
+    {
+     "p": "Prefix for random values: ___norm",
+     "a": [
+      "r"
+     ]
+    },
+    {
+     "p": "Prefix for density / probability mass: ___norm",
+     "a": [
+      "d"
+     ]
+    },
+    {
+     "p": "Prefix for the cumulative distribution P(X ≤ x): ___norm",
+     "a": [
+      "p"
+     ]
+    },
+    {
+     "p": "Prefix for quantiles: ___norm",
+     "a": [
+      "q"
+     ]
+    },
+    {
+     "p": "`qnorm(0.975)` ≈ ___",
+     "a": [
+      "1.96"
+     ]
+    },
+    {
+     "p": "`pnorm(1.96)` ≈ ___",
+     "a": [
+      "0.975"
+     ]
+    },
+    {
+     "p": "Exponential distribution: mean = 1 / ___",
+     "a": [
+      "rate"
+     ]
+    },
+    {
+     "p": "Normal distribution in R: rnorm(n, mean, ___)",
+     "a": [
+      "sd"
+     ]
+    },
+    {
+     "p": "Poisson random values: r___(10, lambda = 4)",
+     "a": [
+      "pois"
+     ]
+    },
+    {
+     "p": "Binomial random values: r___(10, size = 20, prob = 0.3)",
+     "a": [
+      "binom"
+     ]
+    },
+    {
+     "p": "Uniform random values: r___(5, min = 0, max = 1)",
+     "a": [
+      "unif"
+     ]
+    },
+    {
+     "p": "Min and max together: ___(x)",
+     "a": [
+      "range"
+     ]
+    },
+    {
+     "p": "Sample variance: ___(x)",
+     "a": [
+      "var"
+     ]
+    },
+    {
+     "p": "`var()` divides by n − ___",
+     "a": [
+      "1"
+     ]
+    },
+    {
+     "p": "Draw a histogram: ___(x)",
+     "a": [
+      "hist"
+     ]
+    },
+    {
+     "p": "`sort()` returns values; `___()` returns the positions that sort x",
+     "a": [
+      "order"
+     ]
+    },
+    {
+     "p": "Make random numbers reproducible: set.___(1)",
+     "a": [
+      "seed"
+     ]
+    },
+    {
+     "p": "Proportion of values below the mean: mean(x ___ mean(x))",
+     "a": [
+      "<"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Checkpoint: generate 100 random values from a normal distribution with mean 10 and sd 2.",
+     "a": [
+      "x <- rnorm(100, mean = 10, sd = 2)",
+      "rnorm(100, 10, 2)",
+      "x <- rnorm(100, 10, 2)",
+      "rnorm(100, mean = 10, sd = 2)"
+     ],
+     "sol": "`x <- rnorm(100, mean = 10, sd = 2)`",
+     "ref": "R Seminar 2 · Random values (practice parameters)"
+    },
+    {
+     "k": "try",
+     "q": "Checkpoint: one command for the proportion of the 100 values below their mean.",
+     "a": [
+      "mean(x < mean(x))",
+      "sum(x < mean(x)) / 100",
+      "sum(x<mean(x))/length(x)",
+      "mean(x<mean(x))"
+     ],
+     "sol": "`mean(x < mean(x))`: TRUE counts as 1, so the mean of the logical vector is the proportion.",
+     "ref": "R Seminar 2 · Checkpoint"
+    },
+    {
+     "k": "mc",
+     "q": "Checkpoint: for 100 values from rexp(100, rate = 0.1), the proportion below the mean is typically…",
+     "o": [
+      "about 0.37",
+      "about 0.5",
+      "about 0.63",
+      "exactly 0.5"
+     ],
+     "c": 2,
+     "w": "The exponential is right-skewed: P(X < mean) = 1 − e^{−1} ≈ 0.63.",
+     "ref": "R Seminar 2 · Checkpoint (exponential version)"
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "t": "Confidence intervals and importing data",
+   "src": "R Seminar 2–3 · Quantiles: confidence interval, Load / Read data (Kleve weather)",
+   "learn": [
+    {
+     "k": "read",
+     "t": "Confidence interval for μ, σ known",
+     "b": "A sample of size n from a normal distribution with **known** σ. The (1 − α) confidence interval for the mean μ:\n> CI = x̄ ± z_{1−α/2} · σ / √n\n- 95% → α = 0.05 → z_{0.975} = `qnorm(0.975)` = **1.96**\n- σ/√n is the **standard error** of the mean\nIn R: `mean(x) + c(-1, 1) * qnorm(0.975) * sigma / sqrt(length(x))`"
+    },
+    {
+     "k": "read",
+     "t": "Confidence interval for μ, σ unknown",
+     "b": "If σ is unknown, estimate it with the sample sd s and use the **t-distribution** with n − 1 degrees of freedom:\n> CI = x̄ ± t_{1−α/2, n−1} · s / √n\n- `qt(0.975, df = n - 1)`: for n = 10, qt(0.975, 9) = **2.262**\n- t-quantiles are larger than 1.96 (wider interval), because s itself is uncertain; for large n they approach 1.96.\nIn R: `mean(x) + c(-1, 1) * qt(0.975, df = n - 1) * sd(x) / sqrt(n)`, or simply `t.test(x)$conf.int`."
+    },
+    {
+     "k": "read",
+     "t": "Reading data and missing values",
+     "b": "- `weather <- read.csv(\"Data_Weather_Kleve.csv\")` reads a CSV into a data frame (check the separator: German files often need `read.csv2()` or `sep = \";\"`)\n- `str(weather)`, `head(weather)`, `summary(weather)` to inspect\n- `is.na(x)` gives TRUE where a value is missing; `sum(is.na(x))` **counts** them; `any(is.na(x))`\n- Most functions return NA if any value is NA: `sum(c(1, NA, 3))` → NA. Add **`na.rm = TRUE`**: → 4\n- Count rows meeting a condition: `sum(weather$rain == 0, na.rm = TRUE)`\n- Mean of a subset: `mean(weather$temp[weather$temp > 25], na.rm = TRUE)`\n(The column names here are examples; check yours with `names(weather)`.)"
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 3 · CI with known σ",
+     "q": "A sample of n = 16 from a normal distribution with σ = 2 has x̄ = 10.2. Find the 95% confidence interval for μ.",
+     "s": [
+      "z_{0.975} = qnorm(0.975) = 1.96.",
+      "Standard error σ/√n = 2/4 = 0.5.",
+      "Margin = 1.96 · 0.5 = 0.98.",
+      "CI = 10.2 ± 0.98 = **[9.22, 11.18]**."
+     ],
+     "a": "[9.22, 11.18]"
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 3 · CI with unknown σ",
+     "q": "n = 10 measurements, x̄ = 5.0, s = 1.5. Find the 95% confidence interval for μ.",
+     "s": [
+      "σ unknown → t with n − 1 = 9 degrees of freedom: qt(0.975, 9) = 2.262.",
+      "Standard error s/√n = 1.5/√10 = 0.474.",
+      "Margin = 2.262 · 0.474 = 1.073.",
+      "CI = 5.0 ± 1.07 = **[3.93, 6.07]**."
+     ],
+     "a": "[3.93, 6.07]"
+    },
+    {
+     "k": "try",
+     "q": "95% CI, σ = 3 known, n = 36, x̄ = 20. Upper limit?",
+     "n": 20.98,
+     "sol": "20 + 1.96 · 3/6 = 20 + 0.98 = **20.98**.",
+     "tol": 0.002
+    },
+    {
+     "k": "mc",
+     "q": "σ unknown, n = 10. Which quantile do you need for a 95% CI?",
+     "o": [
+      "`qnorm(0.95)`",
+      "`qnorm(0.975)`",
+      "`qt(0.975, df = 9)`",
+      "`qt(0.95, df = 10)`"
+     ],
+     "c": 2,
+     "w": "Two-sided 95% → 0.975; t with n − 1 = 9 degrees of freedom."
+    },
+    {
+     "k": "try",
+     "q": "`sum(c(2, NA, 5), na.rm = TRUE)`?",
+     "n": 7,
+     "sol": "NA is removed: 2 + 5 = **7**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "`mean(c(2, NA, 4))` returns…",
+     "o": [
+      "3",
+      "NA",
+      "2",
+      "an error"
+     ],
+     "c": 1,
+     "w": "Without na.rm = TRUE any NA makes the result NA."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "mc",
+     "q": "Increasing n from 25 to 100 (everything else equal) makes the CI…",
+     "o": [
+      "twice as wide",
+      "half as wide",
+      "four times narrower",
+      "unchanged"
+     ],
+     "c": 1,
+     "w": "Width ∝ 1/√n; √100/√25 = 2."
+    },
+    {
+     "k": "try",
+     "q": "Number of missing values in `c(1, NA, 3, NA)`: `sum(is.na(...))`?",
+     "n": 2,
+     "sol": "**2**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "Why is the t-interval wider than the z-interval?",
+     "o": [
+      "t is only for small numbers",
+      "s is an estimate, which adds uncertainty",
+      "t ignores n",
+      "it is not wider"
+     ],
+     "c": 1,
+     "w": "The heavier tails of t account for the estimated sd."
+    },
+    {
+     "k": "try",
+     "q": "`qt(0.975, df = 9)` (to 3 decimals)?",
+     "n": 2.262,
+     "sol": "**2.262**.",
+     "tol": 0.002
+    }
+   ],
+   "drill": [
+    {
+     "p": "CI for μ with known σ: x̄ ± z · σ / ___",
+     "a": [
+      "√n",
+      "sqrt(n)",
+      "root n"
+     ]
+    },
+    {
+     "p": "For 95%, z_{1−α/2} = ___",
+     "a": [
+      "1.96"
+     ]
+    },
+    {
+     "p": "95% z-quantile in R: qnorm(___)",
+     "a": [
+      "0.975"
+     ]
+    },
+    {
+     "p": "σ unknown → use the ___ distribution",
+     "a": [
+      "t",
+      "student t",
+      "Student's t"
+     ]
+    },
+    {
+     "p": "t-distribution degrees of freedom for a mean: n − ___",
+     "a": [
+      "1"
+     ]
+    },
+    {
+     "p": "t-quantile in R: q___(0.975, df = n - 1)",
+     "a": [
+      "t"
+     ]
+    },
+    {
+     "p": "σ/√n is the standard ___ of the mean",
+     "a": [
+      "error"
+     ]
+    },
+    {
+     "p": "Read a CSV file: read.___(\"Data_Weather_Kleve.csv\")",
+     "a": [
+      "csv"
+     ]
+    },
+    {
+     "p": "Semicolon-separated (German) CSV: read.___()",
+     "a": [
+      "csv2"
+     ]
+    },
+    {
+     "p": "Test for missing values: is.___(x)",
+     "a": [
+      "na"
+     ]
+    },
+    {
+     "p": "Ignore missing values in sum or mean: na.rm = ___",
+     "a": [
+      "TRUE",
+      "T"
+     ]
+    },
+    {
+     "p": "Count missing values: ___(is.na(x))",
+     "a": [
+      "sum"
+     ]
+    },
+    {
+     "p": "Column names of a data frame: ___(df)",
+     "a": [
+      "names",
+      "colnames"
+     ]
+    },
+    {
+     "p": "CI built in: t.test(x)$___",
+     "a": [
+      "conf.int"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Normal sample with σ = 2: n = 25, x̄ = 12.4. Lower limit of the 95% CI for μ?",
+     "n": 11.616,
+     "sol": "12.4 − 1.96 · 2/5 = 12.4 − 0.784 = **11.62**.",
+     "tol": 0.002,
+     "ref": "R Seminar 3 · CI σ known (practice numbers)"
+    },
+    {
+     "k": "try",
+     "q": "σ unknown: n = 10, x̄ = 5.0, s = 1.5. Upper limit of the 95% CI?",
+     "n": 6.073,
+     "sol": "5 + qt(0.975, 9) · 1.5/√10 = 5 + 1.073 = **6.07**.",
+     "tol": 0.002,
+     "ref": "R Seminar 3 · CI σ unknown (practice numbers)"
+    },
+    {
+     "k": "try",
+     "q": "Kleve weather: one command that counts the missing values in column rain.",
+     "a": [
+      "sum(is.na(weather$rain))"
+     ],
+     "sol": "`sum(is.na(weather$rain))`",
+     "ref": "R Seminar 3 · Read data (column name assumed)"
+    },
+    {
+     "k": "try",
+     "q": "Kleve weather: count the days without rain (rain == 0), ignoring NAs.",
+     "a": [
+      "sum(weather$rain == 0, na.rm = TRUE)",
+      "sum(weather$rain==0, na.rm=TRUE)",
+      "sum(weather$rain == 0, na.rm = T)"
+     ],
+     "sol": "`sum(weather$rain == 0, na.rm = TRUE)`",
+     "ref": "R Seminar 3 · Read data (column name assumed)"
+    },
+    {
+     "k": "try",
+     "q": "Kleve weather: mean temperature on hot days (temp > 25), ignoring NAs.",
+     "a": [
+      "mean(weather$temp[weather$temp > 25], na.rm = TRUE)",
+      "mean(weather$temp[weather$temp>25], na.rm=TRUE)"
+     ],
+     "sol": "`mean(weather$temp[weather$temp > 25], na.rm = TRUE)`",
+     "ref": "R Seminar 3 · Read data (column name and 25 °C threshold assumed)"
+    }
+   ]
+  },
+  {
+   "id": "r6",
+   "t": "Lists",
+   "src": "R Seminar 3 · Datatypes Lists, Task lists, List Experiment I (Checkpoint)",
+   "learn": [
+    {
+     "k": "read",
+     "t": "Vector, data frame, list",
+     "b": "- A **vector** combines elements of the **same type**.\n- A **data frame** stores data in rows and columns (each column one type, all columns the same length).\n- A **list** is the most flexible: it collects objects of **completely different types and lengths** (numbers, text, vectors, even other lists) in one place. Ideal for passing **parameters to models**.\n> model_parameter <- list(r = 0.2, u = 1.0, name = \"Population Model\")"
+    },
+    {
+     "k": "read",
+     "t": "Getting things out of a list",
+     "b": "- `lst$r` the element named r (its value)\n- `lst[[\"r\"]]` or `lst[[1]]` the same: double brackets give the **element itself**\n- `lst[1]` single brackets give a **smaller list** containing that element\n- `names(lst)` the element names; `length(lst)` the number of elements\n- Add an element: `lst$K <- 1000`\n> [[ ]] extracts the content, [ ] keeps it wrapped in a list."
+    },
+    {
+     "k": "read",
+     "t": "Applying a function to every element",
+     "b": "- `lapply(lst, f)` applies f to each element and returns a **list**\n- `sapply(lst, f)` does the same but **simplifies** to a vector or matrix where possible\n- Many functions do not work on a whole list: `sum(list(1:3, c(2, 4), 10))` gives an **error** (invalid 'type' (list)). Use `sum(unlist(lst))` → 22 or `sapply(lst, sum)` → 6 6 10.\n- `unlist(lst)` flattens a list into one vector."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 3 · Checkpoint: List Experiment I",
+     "q": "experiment <- list(project = \"Plant Growth Study\", temperature = c(18, 20, 22, 21, 19), replicates = 5L, successful = TRUE). Find each element's type and length with your own function.",
+     "s": [
+      "Write the function: `describe_element <- function(x) c(class = class(x), length = length(x))`",
+      "Apply it to every element: `sapply(experiment, describe_element)`",
+      "project: character, length 1. temperature: numeric, length 5.",
+      "replicates: **integer** (because of the L), length 1. successful: logical, length 1."
+     ],
+     "a": "character/1, numeric/5, integer/1, logical/1"
+    },
+    {
+     "k": "mc",
+     "q": "`model_parameter <- list(r = 0.2, u = 1.0, name = \"Population Model\")`. What prints only 0.2?",
+     "o": [
+      "`model_parameter[r]`",
+      "`model_parameter$r`",
+      "`model_parameter(r)`",
+      "`r$model_parameter`"
+     ],
+     "c": 1,
+     "w": "The dollar sign extracts the named element."
+    },
+    {
+     "k": "mc",
+     "q": "Difference between `lst[1]` and `lst[[1]]`?",
+     "o": [
+      "none",
+      "[1] returns a list with the first element, [[1]] the element itself",
+      "[[1]] returns a list",
+      "[1] is an error"
+     ],
+     "c": 1,
+     "w": "Single brackets keep the list wrapper."
+    },
+    {
+     "k": "try",
+     "q": "`length(list(1:3, c(2, 4), 10))`?",
+     "n": 3,
+     "sol": "A list of **3** elements (their own lengths don't matter).",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "`sapply(list(1:3, c(2, 4), 10), sum)` returns? (numbers separated by spaces)",
+     "a": [
+      "6 6 10"
+     ],
+     "sol": "1+2+3 = 6, 2+4 = 6, 10 → **6 6 10**."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "mc",
+     "q": "Which structure can hold a character string, a numeric vector of length 5 and a logical together?",
+     "o": [
+      "vector",
+      "matrix",
+      "list",
+      "factor"
+     ],
+     "c": 2,
+     "w": "Only lists mix types and lengths freely (a data frame needs equal-length columns)."
+    },
+    {
+     "k": "mc",
+     "q": "`sum(list(1, 2, 3))` gives…",
+     "o": [
+      "6",
+      "an error",
+      "a list",
+      "NA"
+     ],
+     "c": 1,
+     "w": "sum() does not accept a list: use sum(unlist(...))."
+    },
+    {
+     "k": "mc",
+     "q": "lapply vs sapply:",
+     "o": [
+      "lapply returns a list, sapply simplifies to a vector/matrix",
+      "both return lists",
+      "sapply only works on vectors",
+      "lapply is faster and nothing else"
+     ],
+     "c": 0,
+     "w": "s = simplify."
+    },
+    {
+     "k": "try",
+     "q": "experiment$temperature = 18, 20, 22, 21, 19. mean(experiment$temperature)?",
+     "n": 20,
+     "sol": "100/5 = **20**.",
+     "tol": 0
+    }
+   ],
+   "drill": [
+    {
+     "p": "A vector holds elements of the ___ type",
+     "a": [
+      "same"
+     ]
+    },
+    {
+     "p": "Create a list: ___(r = 0.2, u = 1.0)",
+     "a": [
+      "list"
+     ]
+    },
+    {
+     "p": "Extract element r from list lst: lst___r",
+     "a": [
+      "$"
+     ]
+    },
+    {
+     "p": "Double brackets lst[[1]] return the ___ itself",
+     "a": [
+      "element",
+      "content",
+      "object"
+     ]
+    },
+    {
+     "p": "Single brackets lst[1] return a ___",
+     "a": [
+      "list"
+     ]
+    },
+    {
+     "p": "Flatten a list into a vector: ___(lst)",
+     "a": [
+      "unlist"
+     ]
+    },
+    {
+     "p": "Apply f to each element, result is a list: ___(lst, f)",
+     "a": [
+      "lapply"
+     ]
+    },
+    {
+     "p": "Apply f to each element and simplify: ___(lst, f)",
+     "a": [
+      "sapply"
+     ]
+    },
+    {
+     "p": "Element names of a list: ___(lst)",
+     "a": [
+      "names"
+     ]
+    },
+    {
+     "p": "`class(5L)` returns \"___\"",
+     "a": [
+      "integer"
+     ]
+    },
+    {
+     "p": "Lists are ideal for passing ___ to models",
+     "a": [
+      "parameters"
+     ]
+    },
+    {
+     "p": "Data frame columns must all have the same ___",
+     "a": [
+      "length"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Task lists: create model_parameter with r = 0.2, u = 1.0 and name = \"Population Model\".",
+     "a": [
+      "model_parameter <- list(r = 0.2, u = 1.0, name = \"Population Model\")",
+      "model_parameter <- list(r=0.2, u=1, name=\"Population Model\")",
+      "model_parameter <- list(r = 0.2, u = 1, name = \"Population Model\")"
+     ],
+     "sol": "`model_parameter <- list(r = 0.2, u = 1.0, name = \"Population Model\")`",
+     "ref": "R Seminar 3 · Task lists"
+    },
+    {
+     "k": "try",
+     "q": "Task lists: print only r using the dollar sign.",
+     "a": [
+      "model_parameter$r",
+      "print(model_parameter$r)"
+     ],
+     "sol": "`model_parameter$r` → 0.2",
+     "ref": "R Seminar 3 · Task lists"
+    },
+    {
+     "k": "mc",
+     "q": "List Experiment I: class of experiment$replicates (value 5L)?",
+     "o": [
+      "numeric",
+      "integer",
+      "logical",
+      "character"
+     ],
+     "c": 1,
+     "w": "The L suffix makes it an integer.",
+     "ref": "R Seminar 3 · Checkpoint"
+    },
+    {
+     "k": "try",
+     "q": "List Experiment I: length of experiment$temperature?",
+     "n": 5,
+     "sol": "c(18, 20, 22, 21, 19) → **5**.",
+     "tol": 0,
+     "ref": "R Seminar 3 · Checkpoint"
+    },
+    {
+     "k": "try",
+     "q": "List Experiment I: write describe_element (returns class and length of x).",
+     "a": [
+      "describe_element <- function(x) c(class = class(x), length = length(x))",
+      "describe_element <- function(x) c(class(x), length(x))",
+      "describe_element <- function(x) list(class = class(x), length = length(x))",
+      "describe_element <- function(x) { c(class(x), length(x)) }"
+     ],
+     "sol": "`describe_element <- function(x) c(class = class(x), length = length(x))`",
+     "ref": "R Seminar 3 · Checkpoint"
+    },
+    {
+     "k": "try",
+     "q": "List Experiment I: apply describe_element to all elements in one call.",
+     "a": [
+      "sapply(experiment, describe_element)",
+      "lapply(experiment, describe_element)"
+     ],
+     "sol": "`sapply(experiment, describe_element)` gives a 2 × 4 table: class and length per element.",
+     "ref": "R Seminar 3 · Checkpoint"
+    }
+   ]
+  },
+  {
+   "id": "r7",
+   "t": "Logic, comparisons and conditions (if, ifelse, cut)",
+   "src": "R Seminar 4 · Logic and comparisons, Conditioning · R Seminar 5 · Recap (modulo)",
+   "learn": [
+    {
+     "k": "read",
+     "t": "Comparisons and logical operators",
+     "b": "Comparisons return TRUE or FALSE:\n|Operator|Meaning|`5 ? 3`|\n|`>` `<`|greater, smaller|TRUE, FALSE|\n|`>=` `<=`|greater or equal, smaller or equal|TRUE, FALSE|\n|`==`|equal (two = signs!)|FALSE|\n|`!=`|not equal|TRUE|\nLogical operators: `&` AND, `|` OR, `!` NOT, `xor(a, b)` exclusive or.\nBuilt from these:\n- **NAND**: `!(a & b)`\n- **Implication** a ⇒ b: `!a | b` (FALSE only when a is TRUE and b is FALSE)\n- **Equivalence** a ⇔ b: `a == b`\n`&&` and `||` compare only a **single** value (use them inside if)."
+    },
+    {
+     "k": "read",
+     "t": "if / else: one single value",
+     "b": "`if` checks **one** logical value:\n> ph <- 6.2; if (ph < 7) { print(\"acidic\") } else { print(\"neutral or basic\") }\nSeveral cases with else if, checked from top to bottom:\n> if (ph < 6.5) { klasse <- \"acidic\" } else if (ph <= 7.5) { klasse <- \"neutral\" } else { klasse <- \"basic\" }\nGiving if a whole vector is an error (R ≥ 4.2: \"the condition has length > 1\"). Modulo is a typical condition: `if (n %% 7 == 0) \"divisible by 7\" else \"not divisible by 7\"`."
+    },
+    {
+     "k": "read",
+     "t": "ifelse() and cut(): whole vectors",
+     "b": "`ifelse(test, yes, no)` works **element by element** on a whole vector:\n> ph_status <- ifelse(ph_values < 7.0, \"acidic\", \"not acidic\")\n- An NA in the input gives NA in the output.\n- Nested ifelse for three classes: `ifelse(ph < 6.5, \"acidic\", ifelse(ph <= 7.5, \"neutral\", \"basic\"))`\nFor many classes `cut()` is better:\n> cut(ph, breaks = c(-Inf, 6.5, 7.5, Inf), labels = c(\"acidic\", \"neutral\", \"basic\"), right = TRUE)\nWith right = TRUE the intervals are **(a, b]**: the upper limit belongs to the class. So 6.5 is \"acidic\" with cut, but \"neutral\" with the ifelse above (which uses < 6.5). Watch the borders!"
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 4 · truth table",
+     "q": "Build a data frame with all combinations of a and b and the columns AND, OR, NAND, implication and equivalence.",
+     "s": [
+      "`a <- c(TRUE, TRUE, FALSE, FALSE); b <- c(TRUE, FALSE, TRUE, FALSE)`",
+      "`data.frame(a, b, AND = a & b, OR = a | b, NAND = !(a & b), IMPL = !a | b, EQUIV = a == b)`",
+      "Rows: TT → T T F T T; TF → F T T **F** F; FT → F T T T F; FF → F F T T T.",
+      "Implication is FALSE only for a = TRUE, b = FALSE; equivalence is TRUE when a and b agree."
+     ],
+     "a": "See the table: implication fails only for (TRUE, FALSE)."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 4 · classify pH values",
+     "q": "ph_values <- c(5.8, 7.2, 8.1, 6.5, 7.0, NA). Classify with the nested ifelse (< 6.5 acidic, ≤ 7.5 neutral, else basic).",
+     "s": [
+      "5.8 < 6.5 → acidic.",
+      "7.2: not < 6.5, but ≤ 7.5 → neutral. 8.1 → basic.",
+      "6.5 is **not** < 6.5 → neutral. 7.0 → neutral.",
+      "NA → NA."
+     ],
+     "a": "acidic, neutral, basic, neutral, neutral, NA"
+    },
+    {
+     "k": "mc",
+     "q": "Which expression is the implication a ⇒ b?",
+     "o": [
+      "`a & !b`",
+      "`!a | b`",
+      "`a | !b`",
+      "`!(a | b)`"
+     ],
+     "c": 1,
+     "w": "a ⇒ b is false only when a is TRUE and b FALSE, which is exactly when !a | b is FALSE."
+    },
+    {
+     "k": "try",
+     "q": "`ifelse(c(5.8, 7.2, NA) < 7, \"acidic\", \"not acidic\")` returns? (separate with spaces)",
+     "a": [
+      "acidic not acidic NA"
+     ],
+     "sol": "**\"acidic\" \"not acidic\" NA**: an NA input gives NA."
+    },
+    {
+     "k": "mc",
+     "q": "`cut(6.5, breaks = c(-Inf, 6.5, 7.5, Inf), labels = c(\"acidic\", \"neutral\", \"basic\"), right = TRUE)` gives…",
+     "o": [
+      "acidic",
+      "neutral",
+      "basic",
+      "NA"
+     ],
+     "c": 0,
+     "w": "right = TRUE: (−∞, 6.5] includes 6.5, so it is acidic."
+    },
+    {
+     "k": "try",
+     "q": "`-7 %% 3` in R?",
+     "n": 2,
+     "sol": "R's modulo takes the sign of the divisor: −7 = 3·(−3) + **2**.",
+     "h": "R rounds the quotient down: −7 %/% 3 = −3.",
+     "tol": 0
+    }
+   ],
+   "quiz": [
+    {
+     "k": "mc",
+     "q": "Which tests whether n is divisible by 7?",
+     "o": [
+      "`n / 7 == 0`",
+      "`n %% 7 == 0`",
+      "`n %/% 7 == 0`",
+      "`n %% 7 = 0`"
+     ],
+     "c": 1,
+     "w": "Remainder 0 means divisible; a single = is assignment, not comparison."
+    },
+    {
+     "k": "mc",
+     "q": "`TRUE & NA` gives…",
+     "o": [
+      "TRUE",
+      "FALSE",
+      "NA",
+      "an error"
+     ],
+     "c": 2,
+     "w": "The result depends on the unknown value, so NA. (FALSE & NA is FALSE.)"
+    },
+    {
+     "k": "mc",
+     "q": "You want to label a whole vector of 1000 pH values. Use…",
+     "o": [
+      "if",
+      "ifelse or cut",
+      "while",
+      "switch with one value"
+     ],
+     "c": 1,
+     "w": "if handles only one value; ifelse/cut are vectorised."
+    },
+    {
+     "k": "try",
+     "q": "How many TRUE in `c(2, 5, 8) >= 5`?",
+     "n": 2,
+     "sol": "5 and 8 → **2**.",
+     "tol": 0
+    }
+   ],
+   "drill": [
+    {
+     "p": "Test for equality: ___",
+     "a": [
+      "=="
+     ]
+    },
+    {
+     "p": "Test for inequality: ___",
+     "a": [
+      "!="
+     ]
+    },
+    {
+     "p": "Logical AND in R: ___",
+     "a": [
+      "&",
+      "&&"
+     ]
+    },
+    {
+     "p": "Logical OR in R: ___",
+     "a": [
+      "|",
+      "||"
+     ]
+    },
+    {
+     "p": "Logical NOT in R: ___",
+     "a": [
+      "!"
+     ]
+    },
+    {
+     "p": "NAND of a and b: ___(a & b)",
+     "a": [
+      "!"
+     ]
+    },
+    {
+     "p": "Implication a ⇒ b in R: !a ___ b",
+     "a": [
+      "|"
+     ]
+    },
+    {
+     "p": "Equivalence a ⇔ b in R: a ___ b",
+     "a": [
+      "=="
+     ]
+    },
+    {
+     "p": "Exclusive or: ___(a, b)",
+     "a": [
+      "xor"
+     ]
+    },
+    {
+     "p": "`if` checks a ___ logical value",
+     "a": [
+      "single",
+      "one"
+     ]
+    },
+    {
+     "p": "Vectorised if-else: ___(test, yes, no)",
+     "a": [
+      "ifelse"
+     ]
+    },
+    {
+     "p": "Several classes from a numeric vector: ___(x, breaks = …, labels = …)",
+     "a": [
+      "cut"
+     ]
+    },
+    {
+     "p": "cut with right = TRUE: the ___ limit belongs to the class",
+     "a": [
+      "upper",
+      "right"
+     ]
+    },
+    {
+     "p": "Remainder (modulo) operator: ___",
+     "a": [
+      "%%"
+     ]
+    },
+    {
+     "p": "`10 %% 3` = ___",
+     "a": [
+      "1"
+     ]
+    },
+    {
+     "p": "`-7 %% 3` = ___",
+     "a": [
+      "2"
+     ]
+    },
+    {
+     "p": "`TRUE & NA` = ___",
+     "a": [
+      "NA"
+     ]
+    },
+    {
+     "p": "`FALSE & NA` = ___",
+     "a": [
+      "FALSE"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Recap: write a third-root function thirdroot that also works for negative x.",
+     "a": [
+      "thirdroot <- function(x) sign(x) * abs(x)^(1/3)",
+      "thirdroot <- function(x) sign(x)*abs(x)^(1/3)",
+      "thirdroot <- function(x) { sign(x) * abs(x)^(1/3) }"
+     ],
+     "sol": "`thirdroot <- function(x) sign(x) * abs(x)^(1/3)`. Base R gives `(-8)^(1/3)` = NaN, but thirdroot(−8) = −2.",
+     "ref": "R Seminar 4 · Recap Functions"
+    },
+    {
+     "k": "mc",
+     "q": "Recap: what does `(-8)^(1/3)` return in base R?",
+     "o": [
+      "-2",
+      "2",
+      "NaN",
+      "Inf"
+     ],
+     "c": 2,
+     "w": "A negative base with a non-integer exponent gives NaN.",
+     "ref": "R Seminar 4 · Recap Functions"
+    },
+    {
+     "k": "mc",
+     "q": "Recap Lists: `sum(list(1:3, c(2, 4), 10))` gives…",
+     "o": [
+      "22",
+      "6 6 10",
+      "an error: invalid 'type' (list)",
+      "NA"
+     ],
+     "c": 2,
+     "w": "Use sum(unlist(l)) = 22 or sapply(l, sum).",
+     "ref": "R Seminar 4 · Recap Lists"
+    },
+    {
+     "k": "try",
+     "q": "Truth table: the implication column for (a, b) = (TRUE, FALSE)?",
+     "a": [
+      "FALSE",
+      "F"
+     ],
+     "sol": "**FALSE**: the only case where a ⇒ b fails.",
+     "ref": "R Seminar 4 · Logic and comparisons"
+    },
+    {
+     "k": "try",
+     "q": "Soil data Kleve: classify the fertile plots (N > 50 and 6.0 ≤ pH ≤ 7.5). Write the subset command.",
+     "a": [
+      "subset(soil, N > 50 & pH >= 6.0 & pH <= 7.5)",
+      "soil[soil$N > 50 & soil$pH >= 6 & soil$pH <= 7.5, ]",
+      "subset(soil, N > 50 & pH >= 6 & pH <= 7.5)"
+     ],
+     "sol": "`subset(soil, N > 50 & pH >= 6.0 & pH <= 7.5)`",
+     "ref": "R Seminar 4 · Soil data Checkpoint (column names assumed)"
+    },
+    {
+     "k": "try",
+     "q": "Soil data Kleve: boxplot of pH grouped by location.",
+     "a": [
+      "boxplot(pH ~ location, data = soil)",
+      "boxplot(soil$pH ~ soil$location)",
+      "boxplot(pH~location, data=soil)"
+     ],
+     "sol": "`boxplot(pH ~ location, data = soil)`",
+     "ref": "R Seminar 4 · Soil data (column names assumed)"
+    },
+    {
+     "k": "try",
+     "q": "Recap Seminar 5: n is given. Return \"divisible by 7\" or \"not divisible by 7\" (one if/else line).",
+     "a": [
+      "if (n %% 7 == 0) \"divisible by 7\" else \"not divisible by 7\"",
+      "ifelse(n %% 7 == 0, \"divisible by 7\", \"not divisible by 7\")",
+      "if (n%%7==0) \"divisible by 7\" else \"not divisible by 7\""
+     ],
+     "sol": "`if (n %% 7 == 0) \"divisible by 7\" else \"not divisible by 7\"`",
+     "ref": "R Seminar 5 · Recap Conditioning"
+    }
+   ]
+  },
+  {
+   "id": "r8",
+   "t": "Loops: for, while, next and break",
+   "src": "R Seminar 4–5 · Loops I–III, Collatz checkpoint, geometric series demo",
+   "learn": [
+    {
+     "k": "read",
+     "t": "The for loop",
+     "b": "> for (variable in vector) { … }\nThe { } block runs **once for each element** of the vector:\n- `for (i in 1:5) { print(i^2) }` prints 1 4 9 16 25\n- Over text: `for (d in c(\"Nitrogen\", \"Phosphorus\", \"Sodium\")) cat(\"fertilizer:\", d, \"\\n\")`\n- Use `seq_along(x)` for the positions 1, 2, …, length(x) (safe even when x is empty)\n- To change a vector inside a loop, index it: `for (i in seq_along(od)) od[i] <- od[i] * 1.2`"
+    },
+    {
+     "k": "read",
+     "t": "next and break",
+     "b": "- `next` quits the **current** run and goes on with the next element\n- `break` **exits** the whole loop\nSeminar example:\n> measured <- c(0.3, NA, 0.9, 1.4, 0.8, 2.1)\n> for (i in seq_along(measured)) { if (is.na(measured[i])) next; if (measured[i] > 1.0) { cat(\"First value > 1.0 at position\", i); break } }\nThe NA at position 2 is skipped; the loop stops at position **4** (1.4), so 2.1 is never checked."
+    },
+    {
+     "k": "read",
+     "t": "The while loop",
+     "b": "> while (condition) { … }\nRuns **as long as** the condition is TRUE. Something must change inside the loop, otherwise it runs forever (stop with the red Stop button or Esc).\nSeminar: 1000 bacteria, doubling every 30 min. When are there at least 10^{6}?\n> cells <- 1000; generations <- 0; while (cells < 1e6) { cells <- cells * 2; generations <- generations + 1 }\nResult: **10 generations = 5 hours**, 1 024 000 cells (2^{10} = 1024).\nUse while when you do not know the number of runs in advance; use for when you do."
+    },
+    {
+     "k": "read",
+     "t": "Loop or vector?",
+     "b": "R is vectorised: `od * 1.2` does the same as the loop, faster and shorter.\nSeminar 5 demo, the geometric series Σ q^{i}:\n- Naive loop: computes q^{i} from scratch in every step (expensive).\n- Efficient loop: `term <- term * q` reuses the previous term and keeps only two numbers in memory (fits in the fast CPU cache).\n- No loop: `sum(q^(1:n))` is short, but first stores all n terms in RAM.\nCheck: Σ_{i=1}^{n} q^{i} = q(1 − q^{n})/(1 − q). For q = 0.5, n = 10: **0.99902**."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 5 · Checkpoint: the Collatz sequence",
+     "q": "Even k → k/2, odd k → 3k + 1, until 1. Write a function returning k, the sequence and its length. Apply it to k = 6.",
+     "s": [
+      "`collatz <- function(k) { s <- k; while (k != 1) { k <- if (k %% 2 == 0) k / 2 else 3 * k + 1; s <- c(s, k) }; list(k = s[1], seq = s, length = length(s)) }`",
+      "k = 6: 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1.",
+      "The sequence has **9** elements (8 steps).",
+      "Whether it always reaches 1 is unproven since 1937 (the Collatz conjecture)."
+     ],
+     "a": "6 3 10 5 16 8 4 2 1, length 9"
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 5 · skip contaminated wells",
+     "q": "well_data <- c(12.7, 14.2, \"Contaminated\", 11.8, 13.1, 16.0, \"Contaminated\", 12.2). Average the clean samples with a loop.",
+     "s": [
+      "Mixing numbers and text made the whole vector **character**, so convert with as.numeric().",
+      "`s <- 0; n <- 0; for (w in well_data) { if (w == \"Contaminated\") next; s <- s + as.numeric(w); n <- n + 1 }`",
+      "Clean values: 12.7, 14.2, 11.8, 13.1, 16.0, 12.2 → sum 80.0, n = 6.",
+      "Mean = 80/6 = **13.33**."
+     ],
+     "a": "13.33"
+    },
+    {
+     "k": "try",
+     "q": "How many lines does `for (i in 1:5) print(i^2)` print?",
+     "n": 5,
+     "sol": "One per element of 1:5 → **5** lines (1, 4, 9, 16, 25).",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "`s <- 0; k <- 0; while (s <= 20) { k <- k + 1; s <- s + k }`. Final k?",
+     "n": 6,
+     "sol": "s: 1, 3, 6, 10, 15, 21 → stops when s = 21 > 20, with **k = 6**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "Which keyword skips to the next loop run?",
+     "o": [
+      "break",
+      "next",
+      "continue",
+      "skip"
+     ],
+     "c": 1,
+     "w": "R uses next (other languages use continue)."
+    },
+    {
+     "k": "try",
+     "q": "Length of the Collatz sequence of 5 (5, 16, 8, 4, 2, 1)?",
+     "n": 6,
+     "sol": "**6** elements.",
+     "tol": 0
+    }
+   ],
+   "quiz": [
+    {
+     "k": "mc",
+     "q": "A while loop never stops. The most likely cause?",
+     "o": [
+      "the condition never becomes FALSE because nothing changes inside",
+      "a missing next",
+      "for was needed",
+      "print is missing"
+     ],
+     "c": 0,
+     "w": "The loop state must change so the condition can become FALSE."
+    },
+    {
+     "k": "try",
+     "q": "`i <- 0; for (k in 1:10) if (k %% 3 == 0) i <- i + k`. Final i?",
+     "n": 18,
+     "sol": "3 + 6 + 9 = **18**.",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "Collatz: length of the sequence for k = 7?",
+     "n": 17,
+     "sol": "7 22 11 34 17 52 26 13 40 20 10 5 16 8 4 2 1 → **17**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "Fastest way in R to add 20% to every OD value?",
+     "o": [
+      "a for loop",
+      "a while loop",
+      "`od * 1.2`",
+      "a recursive function"
+     ],
+     "c": 2,
+     "w": "Vectorised arithmetic."
+    }
+   ],
+   "drill": [
+    {
+     "p": "Loop over each element: ___ (i in x) { … }",
+     "a": [
+      "for"
+     ]
+    },
+    {
+     "p": "Loop as long as a condition holds: ___ (cond) { … }",
+     "a": [
+      "while"
+     ]
+    },
+    {
+     "p": "Skip to the next loop run: ___",
+     "a": [
+      "next"
+     ]
+    },
+    {
+     "p": "Exit a loop completely: ___",
+     "a": [
+      "break"
+     ]
+    },
+    {
+     "p": "Safe positions 1…length(x): seq____(x)",
+     "a": [
+      "along"
+     ],
+     "x": "seq_along(x)"
+    },
+    {
+     "p": "A while loop needs the ___ to change inside, or it never ends",
+     "a": [
+      "state",
+      "condition",
+      "variable"
+     ]
+    },
+    {
+     "p": "Stop a runaway loop in RStudio: press ___",
+     "a": [
+      "Esc",
+      "Escape"
+     ]
+    },
+    {
+     "p": "1000 cells doubling every 30 min reach 10^{6} after ___ generations",
+     "a": [
+      "10"
+     ]
+    },
+    {
+     "p": "…which takes ___ hours",
+     "a": [
+      "5"
+     ]
+    },
+    {
+     "p": "Collatz rule for odd k: ___ k + 1",
+     "a": [
+      "3"
+     ]
+    },
+    {
+     "p": "Collatz rule for even k: k / ___",
+     "a": [
+      "2"
+     ]
+    },
+    {
+     "p": "Convert text to numbers: as.___(x)",
+     "a": [
+      "numeric"
+     ]
+    },
+    {
+     "p": "Print text and values: ___(\"value:\", x, \"\\n\")",
+     "a": [
+      "cat"
+     ]
+    },
+    {
+     "p": "Geometric sum without a loop: sum(q^(1:___))",
+     "a": [
+      "n"
+     ]
+    },
+    {
+     "p": "Σ_{i=1}^{n} q^{i} = q(1 − q^{n}) / (1 − ___)",
+     "a": [
+      "q"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "for loops task: OD values 0.45, 0.62, 0.88, 1.10, 0.31, 0.95, each grown by 20%. Result? (separate with spaces)",
+     "a": [
+      "0.54 0.744 1.056 1.32 0.372 1.14",
+      "0.540 0.744 1.056 1.320 0.372 1.140"
+     ],
+     "sol": "0.540 0.744 1.056 1.320 0.372 1.140. Loop: `for (i in seq_along(od)) od[i] <- od[i] * 1.2`, or simply `od * 1.2`.",
+     "ref": "R Seminar 5 · for loops, your task"
+    },
+    {
+     "k": "try",
+     "q": "next task: mean of the clean wells in well_data?",
+     "n": 13.333,
+     "sol": "Sum 80.0 over 6 clean wells → **13.33**.",
+     "tol": 0.002,
+     "ref": "R Seminar 5 · next, your task"
+    },
+    {
+     "k": "mc",
+     "q": "next task: why is as.numeric() needed?",
+     "o": [
+      "the values are integers",
+      "the \"Contaminated\" strings made the whole vector character",
+      "as.numeric removes NAs",
+      "to round the values"
+     ],
+     "c": 1,
+     "w": "c() coerces everything to the most general type, character.",
+     "ref": "R Seminar 5 · next, your task"
+    },
+    {
+     "k": "try",
+     "q": "next/break demo: position of the first value above 1.0 in c(0.3, NA, 0.9, 1.4, 0.8, 2.1)?",
+     "n": 4,
+     "sol": "NA skipped, 1.4 at position **4** triggers break.",
+     "tol": 0,
+     "ref": "R Seminar 4–5 · next and break"
+    },
+    {
+     "k": "try",
+     "q": "while demo: generations until 1000 doubling cells reach 1 000 000?",
+     "n": 10,
+     "sol": "2^{10} · 1000 = 1 024 000 → **10** generations (5 h).",
+     "tol": 0,
+     "ref": "R Seminar 4–5 · while"
+    },
+    {
+     "k": "try",
+     "q": "Collatz checkpoint: length of the sequence for k = 27?",
+     "n": 112,
+     "sol": "27 needs 111 steps (peak 9232) → **112** elements.",
+     "tol": 0,
+     "ref": "R Seminar 5 · Collatz (k = 27 as practice; use your matriculation number too)"
+    },
+    {
+     "k": "try",
+     "q": "Geometric series demo: Σ_{i=1}^{10} 0.5^{i}?",
+     "n": 0.99902,
+     "sol": "0.5(1 − 0.5^{10})/(1 − 0.5) = **0.99902**.",
+     "tol": 0.0001,
+     "ref": "R Seminar 5 · geometric series (practice numbers)"
+    }
+   ]
+  },
+  {
+   "id": "r9",
+   "t": "Linear algebra with vectors in R",
+   "src": "Handout 1. Calculating with Vectors (sections 1.1–1.7)",
+   "learn": [
+    {
+     "k": "read",
+     "t": "Arrays, row and column vectors",
+     "b": "`v <- c(1, 2, 3)` is an **array**: it prints as a row but behaves like a column vector in most calculations. It has a length but no rows or columns.\n- Row vector: `matrix(v, nrow = 1)`, a 1 × 3 matrix\n- Column vector: `matrix(v, ncol = 1)`, a 3 × 1 matrix\n- `length()` gives the number of components (the **dimension** of the vector): 3 for all three\n- `dim()` gives rows and columns: **NULL** for the array, 1 3 for the row and 3 1 for the column vector"
+    },
+    {
+     "k": "read",
+     "t": "Transpose, length (norm), scalar multiple, sum",
+     "b": "- `t()` transposes: row ↔ column. `t(v)` of an array gives a **row** vector; `t(t(v))` a column vector.\n- Magnitude (geometric length): `norm(v, type = \"2\")` → √14 = 3.741657 (works for arrays, row and column vectors). Equivalent: `sqrt(sum(v^2))`.\n- `2 * v` → 2 4 6; `v + v` → 2 4 6\n- In R an array can be added to a row or a column vector; R treats it as whichever fits. (In maths you can only add vectors of the same kind.)"
+    },
+    {
+     "k": "read",
+     "t": "Dot product and cross product",
+     "b": "`*` multiplies **component-wise**, so the dot product is\n> `sum(v * w)`, or `v %*% w` for two arrays (gives a 1 × 1 matrix)\nFor v = (1, 2, 3), w = (2, 3, 4): 2 + 6 + 12 = **20**.\n- `%*%` with matrix vectors works only as **row %*% column** (→ the dot product).\n- Package **pracma**: `dot(v, w)` (any mix of array/row/column) and `cross(v, w)` for the cross product.\n> cross(c(1, 2, 3), c(2, 3, 4)) = (−1, 2, −1)\nInstall once with `install.packages(\"pracma\")`, then load in every session with `library(pracma)`."
+    },
+    {
+     "k": "ex",
+     "t": "Handout 1 · the dot product three ways",
+     "q": "v = (1, 2, 3), w = (2, 3, 4). Compute v · w with sum, %*% and pracma.",
+     "s": [
+      "Component-wise product: v * w = 2 6 12; `sum(v * w)` = **20**.",
+      "`v %*% w`: both arrays, R treats it as row × column → a 1 × 1 matrix containing 20.",
+      "`library(pracma); dot(v, w)` → 20.",
+      "Careful: `matrix(v, nrow = 1) %*% matrix(v, ncol = 1)` = v · v = **14**, not v · w."
+     ],
+     "a": "20"
+    },
+    {
+     "k": "ex",
+     "t": "Handout 1 · cross product",
+     "q": "Compute v × w for v = (1, 2, 3), w = (2, 3, 4) and check that it is perpendicular to v.",
+     "s": [
+      "v × w = (v_{2}w_{3} − v_{3}w_{2}, v_{3}w_{1} − v_{1}w_{3}, v_{1}w_{2} − v_{2}w_{1}).",
+      "= (2·4 − 3·3, 3·2 − 1·4, 1·3 − 2·2) = **(−1, 2, −1)**.",
+      "Check: v · (v × w) = −1 + 4 − 3 = 0 ✓. In R: `sum(v * cross(v, w))`."
+     ],
+     "a": "(−1, 2, −1)"
+    },
+    {
+     "k": "try",
+     "q": "`norm(c(3, 4), type = \"2\")`?",
+     "n": 5,
+     "sol": "√(9 + 16) = **5**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "`dim(c(1, 2, 3))` returns…",
+     "o": [
+      "3",
+      "1 3",
+      "3 1",
+      "NULL"
+     ],
+     "c": 3,
+     "w": "An array has no rows and columns; use length() for its size."
+    },
+    {
+     "k": "try",
+     "q": "`cross(c(2, 1, 2), c(-1, 2, 1))` returns? Give it as (x,y,z).",
+     "a": [
+      "(-3,-4,5)"
+     ],
+     "sol": "(1·1 − 2·2, 2·(−1) − 2·1, 2·2 − 1·(−1)) = **(−3, −4, 5)**."
+    },
+    {
+     "k": "mc",
+     "q": "Which gives the dot product of arrays v and w?",
+     "o": [
+      "`v * w`",
+      "`sum(v * w)`",
+      "`v %*% t(w)` always",
+      "`cross(v, w)`"
+     ],
+     "c": 1,
+     "w": "v * w is only the component-wise product; summing it gives the dot product."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "try",
+     "q": "v = (1, 2, 3): `sum(v * v)`?",
+     "n": 14,
+     "sol": "1 + 4 + 9 = **14**.",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "`dim(t(c(1, 2, 3)))`? (two numbers separated by a space)",
+     "a": [
+      "1 3"
+     ],
+     "sol": "t() of an array gives a row vector: **1 3**."
+    },
+    {
+     "k": "mc",
+     "q": "Which package provides dot() and cross()?",
+     "o": [
+      "MASS",
+      "pracma",
+      "expm",
+      "rgl"
+     ],
+     "c": 1,
+     "w": "pracma = practical numerical math functions."
+    },
+    {
+     "k": "mc",
+     "q": "`install.packages(\"pracma\")` vs `library(pracma)`:",
+     "o": [
+      "the same thing",
+      "install once; library loads it in each session",
+      "library installs, install loads",
+      "both every time"
+     ],
+     "c": 1,
+     "w": "Install once, load per session."
+    }
+   ],
+   "drill": [
+    {
+     "p": "Number of components of a vector: ___(v)",
+     "a": [
+      "length"
+     ]
+    },
+    {
+     "p": "`dim()` of a plain array c(1, 2, 3) is ___",
+     "a": [
+      "NULL"
+     ]
+    },
+    {
+     "p": "Row vector from v: matrix(v, ___ = 1)",
+     "a": [
+      "nrow"
+     ]
+    },
+    {
+     "p": "Column vector from v: matrix(v, ___ = 1)",
+     "a": [
+      "ncol"
+     ]
+    },
+    {
+     "p": "Transpose: ___(A)",
+     "a": [
+      "t"
+     ]
+    },
+    {
+     "p": "Magnitude of v: norm(v, type = \"___\")",
+     "a": [
+      "2"
+     ]
+    },
+    {
+     "p": "`norm(c(1, 2, 3), type = \"2\")` = √___",
+     "a": [
+      "14"
+     ]
+    },
+    {
+     "p": "`*` between two vectors multiplies ___",
+     "a": [
+      "component-wise",
+      "componentwise",
+      "element-wise",
+      "elementwise"
+     ]
+    },
+    {
+     "p": "Dot product with base R: ___(v * w)",
+     "a": [
+      "sum"
+     ]
+    },
+    {
+     "p": "Matrix product operator: ___",
+     "a": [
+      "%*%"
+     ]
+    },
+    {
+     "p": "Package with dot() and cross(): ___",
+     "a": [
+      "pracma"
+     ]
+    },
+    {
+     "p": "Cross product in pracma: ___(v, w)",
+     "a": [
+      "cross"
+     ]
+    },
+    {
+     "p": "Install a package (once): install.___(\"pracma\")",
+     "a": [
+      "packages"
+     ]
+    },
+    {
+     "p": "Load a package (each session): ___(pracma)",
+     "a": [
+      "library"
+     ]
+    },
+    {
+     "p": "(1, 2, 3) · (2, 3, 4) = ___",
+     "a": [
+      "20"
+     ]
+    },
+    {
+     "p": "(1, 2, 3) × (2, 3, 4) = (−1, ___, −1)",
+     "a": [
+      "2"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Handout 1: norm of array_v = c(1, 2, 3) (6 significant digits)?",
+     "n": 3.74166,
+     "sol": "√14 = **3.741657**.",
+     "tol": 0.0005,
+     "ref": "Handout 1 · 1.4"
+    },
+    {
+     "k": "try",
+     "q": "Handout 1: `row_vector_v %*% column_vector_v` for v = (1, 2, 3)?",
+     "n": 14,
+     "sol": "Row × column = v · v = **14**.",
+     "tol": 0,
+     "ref": "Handout 1 · 1.6"
+    },
+    {
+     "k": "try",
+     "q": "Handout 1: `cross(row_vector_v, row_vector_v)`? Give it as (x,y,z).",
+     "a": [
+      "(0,0,0)"
+     ],
+     "sol": "A vector crossed with itself is the zero vector **(0, 0, 0)**.",
+     "ref": "Handout 1 · 1.7"
+    },
+    {
+     "k": "try",
+     "q": "Handout 1: `dim(column_vector_v)`? (two numbers separated by a space)",
+     "a": [
+      "3 1"
+     ],
+     "sol": "**3 1**: 3 rows, 1 column.",
+     "ref": "Handout 1 · 1.2"
+    }
+   ]
+  },
+  {
+   "id": "r10",
+   "t": "Matrices in R: build, multiply, solve, apply",
+   "src": "R Seminar 6 · Matrices · R Seminar 7 · Exercises Matrices I–III · Handout 2. Calculating with Matrices",
+   "learn": [
+    {
+     "k": "read",
+     "t": "Building matrices",
+     "b": "- `matrix(c(1, 2, 3, 4), nrow = 2, byrow = TRUE)` → [1 2; 3 4]\n- Without byrow, R fills **column by column**: `matrix(1:4, nrow = 2)` → [1 3; 2 4]\n- `rbind(a, b, c)` binds vectors as **rows**; `cbind(a, b, c)` as **columns**\n- `diag(3)` the 3 × 3 **identity**; `diag(c(1, 2, 3))` a diagonal matrix\n- `matrix(5, nrow = 3, ncol = 4)` all entries 5\n- Size: `dim(A)`, `nrow(A)`, `ncol(A)`; `length(A)` = number of **all entries**"
+    },
+    {
+     "k": "read",
+     "t": "Indexing and adding rows/columns",
+     "b": "For A = [1 2; 3 4]:\n- `A[1, 2]` → 2 (row 1, column 2)\n- `A[2, ]` → 3 4 (row 2); `A[, 1]` → 1 3 (column 1)\n- `rbind(A, c(5, 6))` adds a row; `cbind(A, c(9, 9))` adds a column"
+    },
+    {
+     "k": "read",
+     "t": "Operations: element-wise vs matrix product",
+     "b": "A = [1 2; 3 4], B = matrix(1:4, nrow = 2) = [1 3; 2 4]:\n|Code|Meaning|Result|\n|`A + B`|element-wise sum|[2 5; 5 8]|\n|`A * B`|**element-wise** product (not the maths product!)|[1 6; 6 16]|\n|`A %*% B`|matrix product (row × column)|[5 11; 11 25]|\n|`t(A)`|transpose|[1 3; 2 4]|\n|`2 + A`|adds 2 to every entry (not allowed in maths)|[3 4; 5 6]|\n`A %*% B` needs ncol(A) = nrow(B); in general `A %*% B` ≠ `B %*% A`. Matrix powers: `A %^% 5` from package **expm** (`A^2` only squares each entry!). Transpose rule: `t(A %*% B)` = `t(B) %*% t(A)`."
+    },
+    {
+     "k": "read",
+     "t": "Determinant, inverse, rank, linear systems",
+     "b": "- `det(A)`: for [1 2; 3 4] → −2. Tiny results like 6.66e−16 are **numerical zero** (e.g. det of matrix(1:9, 3, byrow = TRUE)).\n- `solve(A)` the inverse; `A %*% solve(A)` gives the identity\n- Alternatives: `inv(A)` (package matlib); `fractions()` (package MASS) prints entries as fractions\n- Rank: `qr(A)$rank` or `rankMatrix(A)[1]` (package Matrix)\n- Solve Ax = b: **`solve(A, b)`** (array), or `solve(A) %*% b` (column vector). solve(A, b) is faster and more accurate."
+    },
+    {
+     "k": "read",
+     "t": "apply(): a function per row or column",
+     "b": "> apply(M, 1, f) works on each row; apply(M, 2, f) on each column\n- `M <- matrix(1:12, nrow = 3)` → rows (1 4 7 10), (2 5 8 11), (3 6 9 12)\n- `apply(M, 1, sum)` → 22 26 30; `apply(M, 2, mean)` → 2 5 8 11\n- Shortcuts: `rowSums`, `colSums`, `rowMeans`, `colMeans`\n- `apply(M, 2, function(x) x^2)` = `M^2` (vectorised, faster)\nSeminar 7 III: `M1 <- matrix(rexp(10000, rate = 0.1), nrow = 200)` (200 × 50 lifetimes, mean 10, variance 100). The 200 row means of 50 values each are approximately **normal** with mean 10 and sd √(100/50) = 1.41 (central limit theorem)."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 7 · Exercises Matrices I: solve a system",
+     "q": "Solve x_{1} + x_{2} = 100 and 2x_{1} + 12x_{2} = 95 in R.",
+     "s": [
+      "Coefficient matrix: `A <- matrix(c(1, 1, 2, 12), nrow = 2, byrow = TRUE)`; `b <- c(100, 95)`.",
+      "det(A) = 1·12 − 1·2 = 10 ≠ 0, so there is exactly one solution.",
+      "`solve(A, b)` → 110.5 −10.5 (same as `solve(A) %*% b`).",
+      "Check: 110.5 − 10.5 = 100 ✓; 221 − 126 = 95 ✓."
+     ],
+     "a": "x₁ = 110.5, x₂ = −10.5"
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 6 · A %*% B by hand",
+     "q": "A = [1 2; 3 4], B = matrix(1:4, nrow = 2). Compute A %*% B.",
+     "s": [
+      "B is filled column-wise: B = [1 3; 2 4].",
+      "Row 1 of A (1, 2) with column 1 of B (1, 2): 1 + 4 = 5; with column 2 (3, 4): 3 + 8 = 11.",
+      "Row 2 (3, 4): 3 + 8 = 11; 9 + 16 = 25.",
+      "`A %*% B` = **[5 11; 11 25]**, while `A * B` = [1 6; 6 16]."
+     ],
+     "a": "[5 11; 11 25]"
+    },
+    {
+     "k": "try",
+     "q": "A <- matrix(c(1, 2, 3, 4), 2, byrow = TRUE). `det(A)`?",
+     "n": -2,
+     "sol": "1·4 − 2·3 = **−2**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "`matrix(1:6, nrow = 2)` has first row…",
+     "o": [
+      "1 2 3",
+      "1 3 5",
+      "1 4",
+      "2 4 6"
+     ],
+     "c": 1,
+     "w": "Filled column-wise: columns (1,2), (3,4), (5,6) → first row 1 3 5."
+    },
+    {
+     "k": "try",
+     "q": "`apply(matrix(1:12, nrow = 3), 1, sum)`? (separate with spaces)",
+     "a": [
+      "22 26 30"
+     ],
+     "sol": "Rows (1,4,7,10), (2,5,8,11), (3,6,9,12) → **22 26 30**."
+    },
+    {
+     "k": "mc",
+     "q": "Which computes the matrix square A·A?",
+     "o": [
+      "`A^2`",
+      "`A * A`",
+      "`A %*% A`",
+      "`sqrt(A)`"
+     ],
+     "c": 2,
+     "w": "`^` and `*` work entry by entry; `%*%` is the matrix product (or `A %^% 2` with expm)."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "try",
+     "q": "Same A = [1 2; 3 4]. Entry [2, 1] of solve(A)?",
+     "n": 1.5,
+     "sol": "A^{−1} = (1/−2)[4 −2; −3 1] = [−2 1; 1.5 −0.5] → **1.5**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "`det(matrix(1:9, nrow = 3, byrow = TRUE))` prints 6.661338e-16. Meaning?",
+     "o": [
+      "the matrix is invertible",
+      "the determinant is really 0 (rounding error)",
+      "R is broken",
+      "the rank is 3"
+     ],
+     "c": 1,
+     "w": "Rows are linearly dependent (rank 2); the tiny value is a floating-point artefact."
+    },
+    {
+     "k": "try",
+     "q": "`dim(t(matrix(1:12, nrow = 3)))`? (two numbers)",
+     "a": [
+      "4 3"
+     ],
+     "sol": "3 × 4 transposed → **4 3**."
+    },
+    {
+     "k": "mc",
+     "q": "Which gives the rank of A in base R?",
+     "o": [
+      "`rank(A)`",
+      "`qr(A)$rank`",
+      "`det(A)`",
+      "`dim(A)[1]`"
+     ],
+     "c": 1,
+     "w": "rank() ranks the values; the matrix rank comes from the QR decomposition."
+    },
+    {
+     "k": "try",
+     "q": "N = matrix(c(2, 1, 2, 2, 1, 0, 1, 2, 1), nrow = 3). `det(N)`?",
+     "n": 6,
+     "sol": "N = [2 2 1; 1 1 2; 2 0 1] → **6**.",
+     "tol": 0
+    }
+   ],
+   "drill": [
+    {
+     "p": "Build a matrix row by row: matrix(…, nrow = 2, ___ = TRUE)",
+     "a": [
+      "byrow"
+     ]
+    },
+    {
+     "p": "By default matrix() fills ___ by column",
+     "a": [
+      "column",
+      "columns"
+     ],
+     "x": "Without byrow = TRUE, matrix(1:4, 2) is [1 3; 2 4]."
+    },
+    {
+     "p": "Bind vectors as rows: ___(a, b)",
+     "a": [
+      "rbind"
+     ]
+    },
+    {
+     "p": "Bind vectors as columns: ___(a, b)",
+     "a": [
+      "cbind"
+     ]
+    },
+    {
+     "p": "3 × 3 identity matrix: ___(3)",
+     "a": [
+      "diag"
+     ]
+    },
+    {
+     "p": "Matrix product in R: A ___ B",
+     "a": [
+      "%*%"
+     ]
+    },
+    {
+     "p": "`A * B` in R multiplies ___",
+     "a": [
+      "element-wise",
+      "elementwise",
+      "entry by entry",
+      "component-wise",
+      "componentwise"
+     ]
+    },
+    {
+     "p": "Matrix power from package expm: A ___ 5",
+     "a": [
+      "%^%"
+     ]
+    },
+    {
+     "p": "Inverse matrix: ___(A)",
+     "a": [
+      "solve"
+     ]
+    },
+    {
+     "p": "Solve Ax = b: solve(A, ___)",
+     "a": [
+      "b"
+     ]
+    },
+    {
+     "p": "Rank in base R: qr(A)$___",
+     "a": [
+      "rank"
+     ]
+    },
+    {
+     "p": "Determinant: ___(A)",
+     "a": [
+      "det"
+     ]
+    },
+    {
+     "p": "Show the inverse as fractions (package MASS): ___(solve(A))",
+     "a": [
+      "fractions"
+     ]
+    },
+    {
+     "p": "Number of all entries of a matrix: ___(A)",
+     "a": [
+      "length"
+     ]
+    },
+    {
+     "p": "Function on each row: apply(M, ___, f)",
+     "a": [
+      "1"
+     ]
+    },
+    {
+     "p": "Function on each column: apply(M, ___, f)",
+     "a": [
+      "2"
+     ]
+    },
+    {
+     "p": "Row means shortcut: ___(M)",
+     "a": [
+      "rowMeans"
+     ]
+    },
+    {
+     "p": "`t(A %*% B)` = `t(B) %*%` ___",
+     "a": [
+      "t(A)",
+      "tA"
+     ]
+    },
+    {
+     "p": "`A[2, ]` returns the 2nd ___",
+     "a": [
+      "row"
+     ]
+    },
+    {
+     "p": "Mean of rexp(…, rate = 0.1) lifetimes: ___",
+     "a": [
+      "10"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Seminar 6 · Transpose task: (M1 %*% M2) transposed equals… (R code)",
+     "a": [
+      "t(M2) %*% t(M1)",
+      "t(M2)%*%t(M1)"
+     ],
+     "sol": "`t(M2) %*% t(M1)`: the order reverses. Check with `all.equal(t(M1 %*% M2), t(M2) %*% t(M1))`.",
+     "ref": "R Seminar 6 · Checkpoint"
+    },
+    {
+     "k": "mc",
+     "q": "Seminar 6: which command checks that two matrices are equal (up to rounding)?",
+     "o": [
+      "`A = B`",
+      "`all.equal(A, B)`",
+      "`identical(A + B)`",
+      "`A %in% B` only"
+     ],
+     "c": 1,
+     "w": "all.equal() allows tiny floating-point differences; A == B compares entry by entry.",
+     "ref": "R Seminar 6 · Checkpoint"
+    },
+    {
+     "k": "try",
+     "q": "Seminar 7 I: create the 3 × 3 identity matrix.",
+     "a": [
+      "diag(3)"
+     ],
+     "sol": "`diag(3)`",
+     "ref": "R Seminar 7 · Exercises Matrices I"
+    },
+    {
+     "k": "try",
+     "q": "Seminar 7 I: x₁ of the system x₁ + x₂ = 100, 2x₁ + 12x₂ = 95?",
+     "n": 110.5,
+     "sol": "`solve(A, b)` → **110.5**.",
+     "tol": 0,
+     "ref": "R Seminar 7 · Exercises Matrices I"
+    },
+    {
+     "k": "try",
+     "q": "Seminar 7 I: x₂ of the same system?",
+     "n": -10.5,
+     "sol": "**−10.5**.",
+     "tol": 0,
+     "ref": "R Seminar 7 · Exercises Matrices I"
+    },
+    {
+     "k": "try",
+     "q": "Seminar 7 II: apply(M, 2, mean) for M = matrix(1:12, nrow = 3)? (separate with spaces)",
+     "a": [
+      "2 5 8 11"
+     ],
+     "sol": "Column means of (1,2,3), (4,5,6), (7,8,9), (10,11,12) → **2 5 8 11**.",
+     "ref": "R Seminar 7 · Exercises Matrices II"
+    },
+    {
+     "k": "try",
+     "q": "Seminar 7 III: standard deviation of the 200 row means (each a mean of 50 exponential lifetimes with variance 100)?",
+     "n": 1.414,
+     "sol": "√(100/50) = **1.414**, the sd used in the red dnorm curve.",
+     "tol": 0.005,
+     "ref": "R Seminar 7 · Exercises Matrices III"
+    },
+    {
+     "k": "try",
+     "q": "Handout 2: second entry of solve(matrix_N, c(1, 2, 3)) for N = [2 2 1; 1 1 2; 2 0 1]?",
+     "n": -1,
+     "sol": "solve gives 1 −1 1 → **−1**.",
+     "tol": 0,
+     "ref": "Handout 2 · 2.10"
+    },
+    {
+     "k": "try",
+     "q": "Handout 2: entry [1, 2] of matrix_M %*% matrix_N (M = matrix(1:9, 3, byrow = TRUE))?",
+     "n": 4,
+     "sol": "Row (1, 2, 3) · column (2, 1, 0) = 2 + 2 + 0 = **4**.",
+     "tol": 0,
+     "ref": "Handout 2 · 2.5"
+    }
+   ]
+  },
+  {
+   "id": "r11",
+   "t": "Plotting in base R: plot, curves, panels, histograms, error bars",
+   "src": "R Seminar 7 · Plotting in base R by example (1–5) · Checkpoint",
+   "learn": [
+    {
+     "k": "read",
+     "t": "The recipe: plot(), then add layers",
+     "b": "Start a plot with `plot()`, then **add** layers on top:\n> x <- seq(0, 2 * pi, length.out = 200)\n> plot(x, sin(x), type = \"l\", col = \"steelblue\", lwd = 2, xlab = \"x /rad\", ylab = \"f(x)\", main = \"Sine and cosine\", ylim = c(-1.2, 1.2))\nLayers: `lines()` another curve, `points()` single points, `abline(h = 0)` / `abline(v = …)` / `abline(a, b)` straight lines, `text()` labels, `grid()`, `legend(\"topright\", …)`.\n> Only plot() (and hist, curve, boxplot…) opens a new plot; lines/points/abline/legend draw on the existing one."
+    },
+    {
+     "k": "read",
+     "t": "The most used arguments",
+     "b": "|Argument|Controls|Example|\n|`type`|\"p\" points, \"l\" lines, \"b\" both, \"n\" nothing|`type = \"l\"`|\n|`col`|colour|`col = \"firebrick\"`|\n|`lwd`|line width|`lwd = 2`|\n|`lty`|line type: 1 solid, 2 dashed, 3 dotted|`lty = 2`|\n|`pch`|point symbol (16/19 filled circle)|`pch = 19`|\n|`cex`|size factor for symbols/text|`cex = 1.5`|\n|`xlim`, `ylim`|axis ranges|`ylim = c(0, 1500)`|\n|`xlab`, `ylab`, `main`|axis labels, title| |\n`curve(x^2 - 3 * x + 2, from = -1, to = 4)` plots a function given as an expression in x (add = TRUE puts it on the current plot)."
+    },
+    {
+     "k": "read",
+     "t": "Several panels",
+     "b": "`par(mfrow = c(1, 2))` splits the device into **1 row, 2 columns**; the next plots fill it row by row. `mar = c(4, 4, 3, 1)` sets the margins (bottom, left, top, right).\nSeminar example, growth models with N_{0} = 10, K = 1000, r = 0.4:\n- exponential: N(t) = N_{0} e^{rt}\n- logistic: N(t) = K / (1 + ((K − N_{0})/N_{0}) e^{−rt})\n- `abline(h = K, lty = 3)` marks the capacity K as a dotted line.\nAt t = 10: exponential 546 cells, logistic 355 cells. Exponential growth has no limit; logistic levels off at K."
+    },
+    {
+     "k": "read",
+     "t": "Histograms and error bars",
+     "b": "- `hist(x, breaks = 11, freq = FALSE)`: freq = FALSE shows **densities** (area 1), so a density curve can be laid on top with `curve(dnorm(x, mean = 10, sd = sqrt(2)), add = TRUE)`\n- `hist(sample(M1, 200))`: 200 random entries of the matrix (exponential shape)\n- `hist(apply(M1, 1, mean))`: 200 row means (bell shape, central limit theorem)\nError bars (package **DescTools**): `ErrBars(from = m - sem, to = m + sem, pos = t)`\n> SEM = sd / √n; in R: apply(g1, 1, sd) / sqrt(ncol(g1))\nSet `ylim = range(c(m - sem, m + sem))` first so the bars fit."
+    },
+    {
+     "k": "read",
+     "t": "Saving a plot to a file",
+     "b": "1. Open a file device: `png(\"lifetimes.png\", width = 1600, height = 1000, res = 200)` or `pdf(\"lifetimes.pdf\", width = 8, height = 5)` (vector graphic, sizes in inches)\n2. Draw the plot (plot, lines, ErrBars, legend …)\n3. Close the device with **`dev.off()`**: only then is the file written.\nForgetting dev.off() leaves an empty or broken file and sends later plots into it."
+    },
+    {
+     "k": "ex",
+     "t": "Seminar 7 · sine and cosine on one plot",
+     "q": "Plot sin and cos on [0, 2π] with a legend and mark where they are equal.",
+     "s": [
+      "`x <- seq(0, 2 * pi, length.out = 200)`",
+      "`plot(x, sin(x), type = \"l\", col = \"steelblue\", lwd = 2, ylim = c(-1.2, 1.2))` opens the plot.",
+      "`lines(x, cos(x), col = \"firebrick\", lwd = 2, lty = 2)` adds the dashed cosine.",
+      "`abline(h = 0, col = \"grey50\"); grid()`",
+      "`legend(\"topright\", legend = c(\"sin(x)\", \"cos(x)\"), col = c(\"steelblue\", \"firebrick\"), lwd = 2, lty = c(1, 2))`",
+      "sin = cos at x = π/4 and 5π/4: `points(c(pi/4, 5*pi/4), sin(c(pi/4, 5*pi/4)), pch = 19)`."
+     ],
+     "a": "Two curves, legend, intersection points at π/4 and 5π/4."
+    },
+    {
+     "k": "mc",
+     "q": "You call `lines(x, cos(x))` before any plot(). What happens?",
+     "o": [
+      "a new plot opens",
+      "an error: plot.new has not been called yet",
+      "nothing is drawn but no error",
+      "cos is plotted as points"
+     ],
+     "c": 1,
+     "w": "lines() only adds to an existing plot."
+    },
+    {
+     "k": "mc",
+     "q": "`lty = 2` draws a…",
+     "o": [
+      "thick line",
+      "dashed line",
+      "red line",
+      "line of points"
+     ],
+     "c": 1,
+     "w": "lty 1 = solid, 2 = dashed, 3 = dotted."
+    },
+    {
+     "k": "try",
+     "q": "Logistic model, N₀ = 10, K = 1000, r = 0.4. N(10) (cells, whole number)?",
+     "n": 355,
+     "sol": "1000 / (1 + 99 e^{−4}) = 1000/2.813 = **355**.",
+     "tol": 0.005
+    },
+    {
+     "k": "mc",
+     "q": "`par(mfrow = c(2, 3))` gives…",
+     "o": [
+      "2 plots",
+      "3 plots",
+      "a 2-row, 3-column grid of 6 plots",
+      "a 3-row, 2-column grid"
+     ],
+     "c": 2,
+     "w": "mfrow = c(rows, columns)."
+    }
+   ],
+   "quiz": [
+    {
+     "k": "try",
+     "q": "Exponential model N(t) = 10 e^{0.4t}. N(10) (whole number)?",
+     "n": 546,
+     "sol": "10 e^{4} = **546**.",
+     "tol": 0.005
+    },
+    {
+     "k": "mc",
+     "q": "Which line makes the PNG file actually appear on disk?",
+     "o": [
+      "`png(\"f.png\")`",
+      "`plot(x)`",
+      "`dev.off()`",
+      "`save(\"f.png\")`"
+     ],
+     "c": 2,
+     "w": "The file is completed when the device is closed."
+    },
+    {
+     "k": "mc",
+     "q": "`hist(x, freq = FALSE)` shows on the y-axis…",
+     "o": [
+      "counts",
+      "densities",
+      "percentages of 100",
+      "cumulative counts"
+     ],
+     "c": 1,
+     "w": "freq = FALSE scales the bars to area 1 (density), so a pdf curve can be overlaid."
+    },
+    {
+     "k": "try",
+     "q": "SEM of a group with sd = 2 and n = 16?",
+     "n": 0.5,
+     "sol": "2/√16 = **0.5**.",
+     "tol": 0
+    },
+    {
+     "k": "mc",
+     "q": "Which adds a curve to the existing plot?",
+     "o": [
+      "`curve(dnorm(x), add = TRUE)`",
+      "`curve(dnorm(x), new = TRUE)`",
+      "`plot(dnorm)`",
+      "`hist(dnorm(x))`"
+     ],
+     "c": 0,
+     "w": "add = TRUE draws on the current plot."
+    }
+   ],
+   "drill": [
+    {
+     "p": "Plot type for lines: type = \"___\"",
+     "a": [
+      "l"
+     ]
+    },
+    {
+     "p": "Plot type for points and lines: type = \"___\"",
+     "a": [
+      "b"
+     ]
+    },
+    {
+     "p": "Plot type that draws nothing (empty frame): type = \"___\"",
+     "a": [
+      "n"
+     ]
+    },
+    {
+     "p": "Line width argument: ___",
+     "a": [
+      "lwd"
+     ]
+    },
+    {
+     "p": "Line type argument: ___",
+     "a": [
+      "lty"
+     ]
+    },
+    {
+     "p": "Point symbol argument: ___",
+     "a": [
+      "pch"
+     ]
+    },
+    {
+     "p": "Size factor for symbols and text: ___",
+     "a": [
+      "cex"
+     ]
+    },
+    {
+     "p": "Add a curve to an existing plot: ___(x, y)",
+     "a": [
+      "lines"
+     ]
+    },
+    {
+     "p": "Add points: ___(x, y)",
+     "a": [
+      "points"
+     ]
+    },
+    {
+     "p": "Horizontal line at y = 0: abline(___ = 0)",
+     "a": [
+      "h"
+     ]
+    },
+    {
+     "p": "Vertical line at x = 2: abline(___ = 2)",
+     "a": [
+      "v"
+     ]
+    },
+    {
+     "p": "Plot a function given as an expression: ___(x^2, from = -1, to = 4)",
+     "a": [
+      "curve"
+     ]
+    },
+    {
+     "p": "Two plots side by side: par(mfrow = c(1, ___))",
+     "a": [
+      "2"
+     ]
+    },
+    {
+     "p": "Plot margins: par(___ = c(4, 4, 3, 1))",
+     "a": [
+      "mar"
+     ]
+    },
+    {
+     "p": "Histogram with densities: hist(x, freq = ___)",
+     "a": [
+      "FALSE",
+      "F"
+     ]
+    },
+    {
+     "p": "Error bars from package DescTools: ___(from, to, pos)",
+     "a": [
+      "ErrBars"
+     ]
+    },
+    {
+     "p": "SEM = sd / ___",
+     "a": [
+      "√n",
+      "sqrt(n)"
+     ]
+    },
+    {
+     "p": "Open a PNG file device: ___(\"plot.png\")",
+     "a": [
+      "png"
+     ]
+    },
+    {
+     "p": "Close the file device: ___()",
+     "a": [
+      "dev.off"
+     ]
+    },
+    {
+     "p": "Logistic growth levels off at the capacity ___",
+     "a": [
+      "K"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Checkpoint: row means of M1 in one call.",
+     "a": [
+      "m <- rowMeans(M1)",
+      "m <- apply(M1, 1, mean)",
+      "rowMeans(M1)",
+      "apply(M1, 1, mean)"
+     ],
+     "sol": "`m <- rowMeans(M1)` (or apply(M1, 1, mean)).",
+     "ref": "R Seminar 7 · Checkpoint"
+    },
+    {
+     "k": "try",
+     "q": "Checkpoint: SEM of each row of M1 (50 values per row).",
+     "a": [
+      "s <- apply(M1, 1, sd) / sqrt(ncol(M1))",
+      "apply(M1, 1, sd) / sqrt(ncol(M1))",
+      "s <- apply(M1, 1, sd)/sqrt(50)",
+      "apply(M1, 1, sd)/sqrt(50)"
+     ],
+     "sol": "`s <- apply(M1, 1, sd) / sqrt(ncol(M1))`",
+     "ref": "R Seminar 7 · Checkpoint"
+    },
+    {
+     "k": "mc",
+     "q": "Checkpoint: the slide uses `x <- seq_along(M1)` for 200 row means. Problem?",
+     "o": [
+      "none",
+      "seq_along(M1) has 10000 positions, but there are only 200 means: use seq_along(m)",
+      "seq_along only works on lists",
+      "it should be 1:50"
+     ],
+     "c": 1,
+     "w": "M1 has 10000 entries; plot(x, m) needs x and m of equal length, so x <- seq_along(m).",
+     "ref": "R Seminar 7 · Checkpoint (slide slip)"
+    },
+    {
+     "k": "try",
+     "q": "Checkpoint: the line that writes the file after plotting.",
+     "a": [
+      "dev.off()"
+     ],
+     "sol": "`dev.off()`",
+     "ref": "R Seminar 7 · Checkpoint"
+    },
+    {
+     "k": "try",
+     "q": "Seminar 7 · 1: at which x in [0, π] is sin(x) = cos(x)? (radians, 3 decimals)",
+     "n": 0.785,
+     "sol": "π/4 = **0.785**.",
+     "tol": 0.002,
+     "ref": "R Seminar 7 · Plotting 1 (special points)"
+    },
+    {
+     "k": "try",
+     "q": "Seminar 7 · curve example: where does x² − 3x + 2 cross the x-axis? Give the larger root.",
+     "n": 2,
+     "sol": "(x − 1)(x − 2) = 0 → x = 1 and **x = 2**.",
+     "tol": 0,
+     "ref": "R Seminar 7 · Plotting shortcut"
+    }
+   ]
+  },
+  {
+   "id": "r12",
+   "t": "Plotting vectors, lines and planes (2D and 3D)",
+   "src": "Handout 3. Plotting Vectors and Lines in 2D · Handout 4. Plotting Vectors, Lines and Planes in 3D",
+   "learn": [
+    {
+     "k": "read",
+     "t": "A clean 2D coordinate system",
+     "b": "> plot(1, type = \"n\", xlim = c(-2.5, 10.5), ylim = c(-6.5, 6.5), asp = 1, xaxs = \"i\", yaxs = \"i\")\n- `type = \"n\"`: empty frame (nothing plotted)\n- **`asp = 1`**: aspect ratio 1, so a unit on x equals a unit on y (right angles look right)\n- `xaxs = \"i\"`: the frame ends exactly at the limits (default adds 4%)\n- `xaxt = \"n\"` / `yaxt = \"n\"`: no ticks; add your own with `axis(2, at = …)`, `axis(1, at = …, pos = 0)` for axes through the origin\n- Grid lines: `abline(v = seq(-2, 10, 1), col = \"lightgray\", lty = \"dotted\")`\n- `text(x, y, \"label\", cex = 1.5, srt = 90)` (srt rotates the text in degrees)"
+    },
+    {
+     "k": "read",
+     "t": "Lines and vectors in 2D",
+     "b": "- Explicit line y = mx + b: **`abline(b, m)`**: intercept first, slope second\n- Vector as an arrow: `arrows(x0, y0, x1, y1)` from start to end point; `arrows(4, 2, 1, 3)` draws a − b from the tip of b to the tip of a\n- **Parameter form** x(t) = r·t + b:\n> parameterform_line <- function(t) { direction_vector * t + support_vector }\n> sapply(t_values, parameterform_line) gives a 2 × n matrix (one column per t); t() of it gives a table with columns x and y for lines()\n- **Implicit form** n_{1}x + n_{2}y − d = 0 (Hessian normal form n·x = d with |n| = 1, d = distance from the origin): compute z = `outer(x, y, f)` on a grid and draw `contour(x, y, z, levels = 0)`."
+    },
+    {
+     "k": "read",
+     "t": "3D with plotly",
+     "b": "Package **plotly**:\n- Vector: put start and end point in a data frame and draw `plot_ly(…, type = 'scatter3d', mode = 'lines')`\n- Arrowhead: `add_trace(type = 'cone', x, y, z (tip position), u, v, w (direction), anchor = 'tip')`\n- Pieces are chained with the pipe `%>%`\n- Line: compute points for `t <- seq(-2, 2, length.out = 100)` in a data frame and plot them as lines\n- Explicit plane z = f(x, y): grid `x_grid`, `y_grid`, then `z_matrix <- outer(x_grid, y_grid, function(x, y) 2*x + 3*y)` and `add_surface()`\n- Parameter form of a plane b + s·u + t·v: build all (s, t) pairs with **`expand.grid(s = …, t = …)`**, compute x, y, z and reshape to matrices"
+    },
+    {
+     "k": "read",
+     "t": "3D with rgl (shorter)",
+     "b": "Package **rgl** (`options(rgl.printRglwidget = TRUE)` to show it in RStudio/R Markdown):\n|Command|Draws|\n|`plot3d(…, type = \"n\")`|empty 3D coordinate system|\n|`arrow3d(p0, p1)`|arrow from point p0 to p1|\n|`lines3d(x, y, z)`|line through the points|\n|`surface3d(x, y, z_matrix)`|surface z = f(x, y)|\n|`persp3d(X, Y, Z)`|surface from coordinate matrices (parameter form)|\n|`planes3d(a, b, c, d)`|plane **ax + by + cz + d = 0**|\n|`segments3d()`, `text3d()`, `axes3d()`|segment, label, axes|"
+    },
+    {
+     "k": "ex",
+     "t": "Handout 3 · Hessian normal form of x + 2y − 12 = 0",
+     "q": "Find the unit normal vector n and the distance d of the origin to the line x + 2y − 12 = 0.",
+     "s": [
+      "Normal vector (1, 2), length √5.",
+      "Unit normal n = (1, 2)/√5 = (0.447, 0.894).",
+      "Divide the equation by √5: (x + 2y)/√5 = 12/√5, so **d = 12/√5 = 5.37**.",
+      "Foot point of the perpendicular: d·n = (12/5, 24/5) = (2.4, 4.8), which the handout draws with segments(0, 0, 12/5, 24/5)."
+     ],
+     "a": "n = (1, 2)/√5, d = 12/√5 ≈ 5.37"
+    },
+    {
+     "k": "ex",
+     "t": "Handout 4 · plane x + 2y + 3z − 8 = 0 in rgl",
+     "q": "Draw the plane and the distance from the origin.",
+     "s": [
+      "`planes3d(1, 2, 3, -8, col = \"red\", alpha = 0.6)`: a = 1, b = 2, c = 3, d = −8.",
+      "Normal vector (1, 2, 3), length √14.",
+      "Distance from the origin: 8/√14 = **2.14**.",
+      "Foot point: (8/14)(1, 2, 3), drawn with segments3d(x = c(0, 8/14), y = c(0, 16/14), z = c(0, 24/14))."
+     ],
+     "a": "distance 8/√14 ≈ 2.14"
+    },
+    {
+     "k": "mc",
+     "q": "`abline(6, -0.5)` draws…",
+     "o": [
+      "y = 6x − 0.5",
+      "y = −0.5x + 6",
+      "x = 6, y = −0.5",
+      "a vector from (6, −0.5)"
+     ],
+     "c": 1,
+     "w": "abline(a, b): intercept a, slope b."
+    },
+    {
+     "k": "mc",
+     "q": "Why set `asp = 1` when drawing vectors?",
+     "o": [
+      "to make the plot square",
+      "so x and y units are equally long and angles are not distorted",
+      "to hide the axes",
+      "to set the arrow size"
+     ],
+     "c": 1,
+     "w": "Otherwise perpendicular vectors may not look perpendicular."
+    },
+    {
+     "k": "try",
+     "q": "Distance of the origin to the line 3x + 4y − 10 = 0?",
+     "n": 2,
+     "sol": "|−10| / √(9 + 16) = 10/5 = **2**.",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "rgl command for the plane 2x − y + z − 4 = 0?",
+     "a": [
+      "planes3d(2, -1, 1, -4)",
+      "planes3d(2,-1,1,-4)"
+     ],
+     "sol": "`planes3d(2, -1, 1, -4)`"
+    }
+   ],
+   "quiz": [
+    {
+     "k": "try",
+     "q": "How many rows does expand.grid(s = 1:30, t = 1:30) have?",
+     "n": 900,
+     "sol": "Every combination: 30 · 30 = **900**.",
+     "tol": 0
+    },
+    {
+     "k": "try",
+     "q": "`dim(sapply(seq(-3, 5, by = 0.1), function(t) c(1, -0.5) * t + c(2, 5)))`? (two numbers)",
+     "a": [
+      "2 81"
+     ],
+     "sol": "81 t-values, 2 coordinates each → **2 81**.",
+     "h": "How many values are in seq(-3, 5, by = 0.1)?"
+    },
+    {
+     "k": "mc",
+     "q": "Which builds a matrix of f(x, y) for all grid combinations?",
+     "o": [
+      "`sapply(x, y)`",
+      "`outer(x, y, f)`",
+      "`expand(x, y)`",
+      "`x %*% y`"
+     ],
+     "c": 1,
+     "w": "outer applies f to every pair."
+    },
+    {
+     "k": "mc",
+     "q": "Which package draws a 3D arrow with arrow3d()?",
+     "o": [
+      "plotly",
+      "rgl",
+      "pracma",
+      "DescTools"
+     ],
+     "c": 1,
+     "w": "rgl = R 3D graphics library."
+    },
+    {
+     "k": "try",
+     "q": "Position vector x(t = 2) of the line x(t) = (1, −0.5)·t + (2, 5)? Give it as (x,y).",
+     "a": [
+      "(4,4)"
+     ],
+     "sol": "(2 + 2, 5 − 1) = **(4, 4)**."
+    }
+   ],
+   "drill": [
+    {
+     "p": "Empty plot frame: plot(1, type = \"___\")",
+     "a": [
+      "n"
+     ]
+    },
+    {
+     "p": "Equal units on both axes: ___ = 1",
+     "a": [
+      "asp"
+     ]
+    },
+    {
+     "p": "Frame ends exactly at the limits: xaxs = \"___\"",
+     "a": [
+      "i"
+     ]
+    },
+    {
+     "p": "Line y = mx + b in base R: abline(___, m)",
+     "a": [
+      "b"
+     ]
+    },
+    {
+     "p": "Draw a 2D vector: ___(x0, y0, x1, y1)",
+     "a": [
+      "arrows"
+     ]
+    },
+    {
+     "p": "Apply a function to each t-value: ___(t_values, f)",
+     "a": [
+      "sapply"
+     ]
+    },
+    {
+     "p": "Values of f on a whole grid: ___(x, y, f)",
+     "a": [
+      "outer"
+     ]
+    },
+    {
+     "p": "Draw the zero line of an implicit function: ___(x, y, z, levels = 0)",
+     "a": [
+      "contour"
+     ]
+    },
+    {
+     "p": "Hessian normal form: n · x = ___",
+     "a": [
+      "d"
+     ]
+    },
+    {
+     "p": "In the Hessian normal form, n is a ___ vector",
+     "a": [
+      "unit",
+      "normal unit"
+     ]
+    },
+    {
+     "p": "Rotate text in base R: text(…, ___ = 90)",
+     "a": [
+      "srt"
+     ]
+    },
+    {
+     "p": "All combinations of s and t: ___(s = …, t = …)",
+     "a": [
+      "expand.grid"
+     ]
+    },
+    {
+     "p": "3D scatter/lines in plotly: type = '___'",
+     "a": [
+      "scatter3d"
+     ]
+    },
+    {
+     "p": "Arrowhead in plotly: add_trace(type = '___')",
+     "a": [
+      "cone"
+     ]
+    },
+    {
+     "p": "Pipe used to chain plotly layers: ___",
+     "a": [
+      "%>%"
+     ]
+    },
+    {
+     "p": "Arrow in rgl: ___(p0, p1)",
+     "a": [
+      "arrow3d"
+     ]
+    },
+    {
+     "p": "Line through points in rgl: ___(x, y, z)",
+     "a": [
+      "lines3d"
+     ]
+    },
+    {
+     "p": "Plane ax + by + cz + d = 0 in rgl: ___(a, b, c, d)",
+     "a": [
+      "planes3d"
+     ]
+    },
+    {
+     "p": "Distance of the origin to x + 2y + 3z − 8 = 0: 8/√___",
+     "a": [
+      "14"
+     ]
+    },
+    {
+     "p": "Distance of the origin to x + 2y − 12 = 0: 12/√___",
+     "a": [
+      "5"
+     ]
+    }
+   ],
+   "exe": [
+    {
+     "k": "try",
+     "q": "Handout 3 · 3.5: distance d of the origin to x + 2y − 12 = 0 (2 decimals)?",
+     "n": 5.37,
+     "sol": "12/√5 = **5.37**.",
+     "tol": 0.002,
+     "ref": "Handout 3 · 3.5"
+    },
+    {
+     "k": "try",
+     "q": "Handout 3 · 3.5: the unit normal vector n? Give it as (x,y) with 3 decimals.",
+     "a": [
+      "(0.447,0.894)"
+     ],
+     "sol": "(1, 2)/√5 = **(0.447, 0.894)**.",
+     "ref": "Handout 3 · 3.5"
+    },
+    {
+     "k": "try",
+     "q": "Handout 3 · 3.3: draw the line y = −0.5x + 6 (m = −0.5, b = 6).",
+     "a": [
+      "abline(6, -0.5)",
+      "abline(b, m)",
+      "abline(a = 6, b = -0.5)"
+     ],
+     "sol": "`abline(6, -0.5)`: intercept first.",
+     "ref": "Handout 3 · 3.3"
+    },
+    {
+     "k": "try",
+     "q": "Handout 4 · 4.1: a × b for a = (2, 1, 2), b = (−1, 2, 1)? Give it as (x,y,z).",
+     "a": [
+      "(-3,-4,5)"
+     ],
+     "sol": "**(−3, −4, 5)**, the red vector axb in the handout.",
+     "ref": "Handout 4 · 4.1"
+    },
+    {
+     "k": "try",
+     "q": "Handout 4 · 4.5: distance from the origin to x + 2y + 3z − 8 = 0 (3 decimals)?",
+     "n": 2.138,
+     "sol": "8/√14 = **2.138**.",
+     "tol": 0.002,
+     "ref": "Handout 4 · 4.5"
+    },
+    {
+     "k": "try",
+     "q": "Handout 4 · 4.3: z-value of the plane z = 2x + 3y at (x, y) = (−10, 10)?",
+     "n": 10,
+     "sol": "−20 + 30 = **10**.",
+     "tol": 0,
+     "ref": "Handout 4 · 4.3"
+    },
+    {
+     "k": "try",
+     "q": "Handout 4 · 4.2: the line x = 3 + 3t, y = 2 + t, z = 2 + 2t. Its direction vector? (x,y,z)",
+     "a": [
+      "(3,1,2)"
+     ],
+     "sol": "The coefficients of t: **(3, 1, 2)**; support vector (3, 2, 2).",
+     "ref": "Handout 4 · 4.2"
+    }
+   ]
+  }
+ ]
+}
