@@ -192,7 +192,7 @@ let P={v:1,u:0,exams:{},t:{},d:{},days:{}};
 try{const s=localStorage.getItem(LS);if(s)P=Object.assign(P,JSON.parse(s))}catch(e){}
 let db=null,docRef=null,syncState=window.claude?'This device only':'Saved on this phone · use Export now and then as a backup',saving=false,dirty=false,saveT=null,cloudReady=false;
 function touch(){P.u=Date.now();const k=today();P.days[k]=(P.days[k]||0)+1;persist()}
-function persist(){try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}dirty=true;clearTimeout(saveT);saveT=setTimeout(pushRemote,1500)}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}schedSync();dirty=true;clearTimeout(saveT);saveT=setTimeout(pushRemote,1500)}
 /* Merge two progress copies (added 2026-12-11). Answers are never lost: per drill item the further-along
    record wins, per topic the further step wins and first-try results/tests are united, answer counts per day
    take the maximum. Settings (exams, load, missed flags, plans) come from the copy changed last. */
@@ -211,6 +211,72 @@ function mergeP(a,b){a=a||{};b=b||{};const newer=(b.u||0)>=(a.u||0)?b:a,older=ne
   return out}
 async function pushRemote(){if(!docRef||!cloudReady||saving||!dirty)return;saving=true;dirty=false;try{await docRef.set(JSON.parse(JSON.stringify(P)));setSync('Synced across your devices')}catch(e){if(e&&(e.code==='invalid_argument'||e.code==='revoked')){docRef=null;saving=false;setSync('Saved on this device (ask the owner for Contributor access to sync)');return}setSync(e&&e.code==='quota_exceeded'?'Cloud storage full — saved on this device':'Saved on this device; cloud sync will retry');dirty=true}saving=false;if(dirty){clearTimeout(saveT);saveT=setTimeout(pushRemote,3000)}}
 function setSync(t){syncState=t;const el=$('#syncline');if(el)el.textContent=t}
+
+/* ---------- device sync (standalone app only, added 2026-12-11) ----------
+   Your progress is kept online under a private sync code, so a phone and a tablet stay in step.
+   - Sending (push) happens 20 s after you stop answering, and when you leave the app.
+   - Receiving (pull) only happens at safe moments: when the app opens and on the dashboard or review
+     page, never in the middle of a lesson or drill, so an answer in progress can't be overwritten.
+   - Both sides merge with mergeP, the same rules as Import, so nothing is ever lost. */
+const SYNC_URL='https://exam-sync.exam-sync.workers.dev';
+const SYNC_KEY='examMode.sync';
+const SYNC_ABC='abcdefghijkmnpqrstuvwxyz23456789';
+let syncCode='';try{syncCode=(JSON.parse(localStorage.getItem(SYNC_KEY)||'{}').code)||''}catch(e){}
+let syncT=null,syncAt=0,pulledAt=0,syncBusy=false;
+const syncOn=()=>!window.claude&&!!syncCode&&!SYNC_URL.startsWith('__');
+const normCode=c=>String(c||'').toLowerCase().replace(/[^a-z2-9]/g,'');
+const showCode=c=>c.match(/.{1,4}/g).join('-');
+function newCode(){const b=crypto.getRandomValues(new Uint8Array(24));return [...b].map(x=>SYNC_ABC[x%32]).join('')}
+function syncLine(){if(!syncOn())return;const ago=syncAt?Math.round((Date.now()-syncAt)/60000):null;setSync(!navigator.onLine?'Offline · will sync when back online':ago===null?'Device sync on':'Synced with your devices'+(ago<1?' just now':' '+ago+' min ago'))}
+async function syncReq(method,body,keepalive){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),method==='GET'?5000:15000);
+  try{const r=await fetch(SYNC_URL+'/progress',{method,headers:{'content-type':'application/json','x-sync-code':syncCode},body,signal:ctl.signal,keepalive:!!keepalive&&(body||'').length<60000,cache:'no-store'});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('status '+r.status));return j}finally{clearTimeout(tm)}}
+function schedSync(){if(!syncOn())return;clearTimeout(syncT);syncT=setTimeout(()=>pushSync(),20000)}
+async function pushSync(keepalive){if(!syncOn()||!navigator.onLine||syncBusy)return;syncBusy=true;
+  try{await syncReq('PUT',JSON.stringify(P),keepalive);syncAt=Date.now();syncLine()}catch(e){setSync('Sync will retry: '+e.message);clearTimeout(syncT);syncT=setTimeout(()=>pushSync(),60000)}finally{syncBusy=false}}
+/* returns true if the other device had progress this one didn't */
+async function pullSync(){if(!syncOn()||!navigator.onLine){syncLine();return false}
+  try{const j=await syncReq('GET');pulledAt=Date.now();syncAt=Date.now();
+    const before=JSON.stringify(P);if(j.progress){P=mergeP(P,j.progress);try{localStorage.setItem(LS,JSON.stringify(P))}catch(e){}}
+    const changed=JSON.stringify(P)!==before;
+    if(!j.progress||JSON.stringify(P)!==JSON.stringify(j.progress))schedSync();
+    syncLine();return changed}catch(e){setSync('Sync will retry: '+e.message);return false}}
+document.addEventListener('visibilitychange',()=>{if(!syncOn())return;
+  if(document.hidden){clearTimeout(syncT);pushSync(true)}
+  else{const h=(location.hash||'#dashboard').slice(1);if(h==='dashboard')route()}});
+addEventListener('online',()=>{if(syncOn())pushSync()});
+function openSync(){const box=document.createElement('div');box.setAttribute('role','dialog');box.setAttribute('aria-label','Sync devices');box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px';
+  const draw=()=>{box.innerHTML=syncOn()?`<div class="panel" style="max-width:560px;width:100%;max-height:90vh;overflow:auto"><h2>Sync devices</h2>
+    <p class="small mute">This device is linked. On your other device, open <b>Sync devices › Link with a code</b> and type this code. Keep it private: anyone with it can see and change your progress.</p>
+    <p class="num" style="font-size:clamp(20px,5vw,28px);letter-spacing:.04em;margin:14px 0;user-select:all">${esc(showCode(syncCode))}</p>
+    <div class="row" style="gap:8px"><button class="btn sub" id="scopy">Copy code</button><button class="btn ghost" id="snow">Sync now</button><span class="small mute" id="smsg" role="status"></span></div>
+    <p class="small mute" style="margin-top:16px">Changes reach the other device within about a minute. Progress is pulled in when the app opens and on the dashboard, never in the middle of a drill.</p>
+    <div class="row" style="gap:8px;margin-top:14px;justify-content:space-between"><button class="btn ghost" id="soff">Turn off on this device</button><button class="btn" id="sclose">Close</button></div></div>`
+  :`<div class="panel" style="max-width:560px;width:100%;max-height:90vh;overflow:auto"><h2>Sync devices</h2>
+    <p class="small mute">Keep your phone and tablet in step automatically. Your progress is stored online under a private code; no account or name needed.</p>
+    <h3 style="margin-top:16px">First device</h3><p class="small mute" style="margin:4px 0 8px">Start sync here and get a code.</p><button class="btn sub" id="sstart">Start sync on this device</button>
+    <h3 style="margin-top:20px">Other devices</h3><p class="small mute" style="margin:4px 0 8px">Type the code shown on your first device. The progress on both devices is combined; nothing is lost.</p>
+    <div class="row" style="gap:8px"><input id="sin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx-xxxx-xxxx" aria-label="Sync code" style="flex:1 1 240px;min-height:46px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:16px"><button class="btn sub" id="slink">Link with a code</button></div>
+    <p class="small mute" id="smsg" role="status" style="min-height:1.4em;margin-top:8px"></p>
+    <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn ghost" id="sclose">Close</button></div></div>`;
+    const msg=t=>box.querySelector('#smsg').textContent=t;
+    box.querySelector('#sclose').onclick=close;
+    if(syncOn()){
+      box.querySelector('#scopy').onclick=async()=>{try{await navigator.clipboard.writeText(showCode(syncCode));msg('Copied.')}catch(e){msg('Select the code and copy it.')}};
+      box.querySelector('#snow').onclick=async()=>{msg('Syncing…');await pushSync();const ch=await pullSync();msg(ch?'Updated with progress from your other device.':'Up to date.');if(ch)route()};
+      box.querySelector('#soff').onclick=()=>{syncCode='';try{localStorage.removeItem(SYNC_KEY)}catch(e){}setSync('Saved on this phone · use Export now and then as a backup');draw()};
+    }else{
+      const go=async(code,fresh)=>{if(!navigator.onLine){msg('You need internet to set up sync.');return}
+        const prev=syncCode;syncCode=code;msg(fresh?'Starting…':'Linking…');
+        try{const j=await syncReq('GET');if(!fresh&&!j.progress){syncCode=prev;msg('No progress found for that code. Check it on your first device.');return}
+          if(j.progress)P=mergeP(P,j.progress);P.u=Date.now();try{localStorage.setItem(LS,JSON.stringify(P));localStorage.setItem(SYNC_KEY,JSON.stringify({code}))}catch(e){}
+          await pushSync();if(!syncAt)throw new Error('could not save');pulledAt=Date.now();draw();route()}
+        catch(e){syncCode=prev;msg('Could not reach the sync server ('+e.message+'). Try again in a moment.')}};
+      box.querySelector('#sstart').onclick=()=>go(newCode(),true);
+      box.querySelector('#slink').onclick=()=>{const c=normCode(box.querySelector('#sin').value);if(c.length!==24){msg('The code has 24 letters and numbers.');return}go(c,false)};
+    }};
+  const close=()=>box.remove();
+  document.body.appendChild(box);box.addEventListener('click',e=>{if(e.target===box)close()});draw()}
 const T=id=>P.t[id]||(P.t[id]={c:{},tests:[],step:0});
 const D=id=>P.d[id]||(P.d[id]={c:0,b:0,due:0,w:0});
 
@@ -357,12 +423,12 @@ async function dashboard(){
     <div class="panel"><h2>Confidence by subject</h2><p class="small mute" style="margin:6px 0 10px">Built from first-try answers in lessons, Education-Perfect-style drills (3 correct in a row of attempts, a miss resets) and test scores. Mastered drill items fade if you skip their review.</p>
       ${M.subjects.map(m=>{const s=S[m.id];const c=s?subjConf(s):0;return `<a class="subrow" href="#${esc(m.id)}" style="--c:${esc(m.color)}"><b>${esc(m.short||m.name)}</b><span class="bar"><i style="width:${c}%"></i></span><span class="pct">${s?c+'%':'—'}</span></a>`}).join('')}
       ${weak.length?`<h3 style="margin-top:20px">Weakest topics you've started</h3><ul class="weak">${weak.map(w=>`<li><a href="#${esc(w.s.id)}" data-tid="${esc(w.t.id)}" data-mode="drill" style="--c:${esc(w.s.color)}"><span>${esc(w.s.short)} · ${esc(w.t.t)}</span><span class="pct">${w.c}%</span></a></li>`).join('')}</ul>`:''}
-      <div class="row" style="margin-top:18px;justify-content:space-between"><span class="sync" id="syncline">${esc(syncState)}</span><span class="row" style="gap:8px"><button class="btn ghost" id="xport">Export / import progress</button><button class="btn ghost" id="dates">Exam dates and weekly load</button></span></div>
+      <div class="row" style="margin-top:18px;justify-content:space-between"><span class="sync" id="syncline">${esc(syncState)}</span><span class="row" style="gap:8px">${window.claude?'':'<button class="btn ghost" id="syncb">Sync devices</button>'}<button class="btn ghost" id="xport">Export / import progress</button><button class="btn ghost" id="dates">Exam dates and weekly load</button></span></div>
     </div>
   </div>
   <p class="small mute" style="margin-top:18px">${esc(M.updateNote||'')}</p></section>`;
   bindJump();
-  $('#dates').onclick=openDates;$('#xport').onclick=openXport;
+  $('#dates').onclick=openDates;$('#xport').onclick=openXport;if($('#syncb'))$('#syncb').onclick=openSync;syncLine();
 }
 function bindJump(){document.querySelectorAll('[data-tid]').forEach(a=>{if(!a.dataset.tid)return;a.addEventListener('click',()=>{pending={tid:a.dataset.tid,mode:a.dataset.mode||'learn'}})})}
 let pending=null;
@@ -547,6 +613,7 @@ async function reviewPage(){
 async function route(){CTX.topic=null;CTX.subj=null;CTX.step=null;CTX.attempt=null;
   const h=(location.hash||'#dashboard').slice(1);
   const id=M.subjects.some(s=>s.id===h)?h:(h==='review'?'review':'dashboard');
+  if(syncOn()&&(id==='dashboard'||id==='review')&&Date.now()-pulledAt>10000)await pullSync();
   renderNav(id);
   try{if(id==='dashboard')await dashboard();else if(id==='review')await reviewPage();else await subjectPage(id)}
   catch(e){$('#app').innerHTML=`<div class="wrap band"><h2>Something didn't load</h2><p class="mute">${esc(e.message)}</p></div>`}
@@ -611,6 +678,7 @@ if(!window.claude){
 /* ---------- boot ---------- */
 (async()=>{
   try{M=await loadJSON('content/manifest.json')}catch(e){$('#app').innerHTML='<div class="wrap band"><h2>Could not load the course list.</h2></div>';return}
+  if(syncOn()){const h=(location.hash||'#dashboard').slice(1);if(h!=='dashboard'&&h!=='review')await pullSync()}
   await route();
   // cloud sync (cross-device)
   try{

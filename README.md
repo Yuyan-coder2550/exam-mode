@@ -1,7 +1,7 @@
 # Exam Mode WS 26/27
 
 Exam prep app: lessons, drills, tests and spaced review per subject, with a daily study plan.
-Installable web app (PWA). Progress is saved on the device only; use **Export / import progress** to back it up or move it.
+Installable web app (PWA). Progress is saved on the device; **Sync devices** keeps several devices in step through a small Cloudflare Worker (kept outside this repo, `C:\Users\k1529\ExamMode-sync`), using a private sync code. **Export / import progress** makes backups.
 
 - `index.html`: the app
 - `content/`: lessons per subject (`manifest.json` lists the subjects, exam dates and events)
