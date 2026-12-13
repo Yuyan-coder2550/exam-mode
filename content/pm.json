@@ -1,0 +1,249 @@
+{
+"id":"pm","name":"International Project Management","short":"Proj. Mgmt","color":"#5f6b7a",
+"examInfo":"Part 1 (Prof. Friedrich): to pass, your group develops and presents a project plan (intermediate presentation of the project structure, final presentation in January). Part 2 is Cross Cultural Competence. The topics below are the tools you need for the plan and any written questions.",
+"topics":[
+{"id":"pm1","t":"Projects, processes and the project life cycle","src":"Lectures 1–2",
+"learn":[
+{"k":"read","t":"What a project is","b":"> A **project** is a **temporary endeavour undertaken to create a unique product or service**.\nA project is any series of activities and tasks that:\n- have a **specific objective** to be completed within certain specifications\n- have **defined start and end dates**\n- have **funding limits** (if applicable)\n- **consume resources** (money, people, equipment)\nExamples: experiments at CERN, the Channel Tunnel, launching Windows 8, planning a football World Cup, setting up a lecture.\nHistory: Eiffel tower (construction manager responsible) → Manhattan and Apollo (systemic, holistic planning) → scientific project management → computerised PM systems → today's large-scale projects (Stuttgart 21)."},
+{"k":"read","t":"Process vs project","b":"|Process|Project|\n|**ongoing, day-to-day** activities producing goods and services|takes place **outside** the normal, process-oriented world|\n|uses **existing** systems, properties and capabilities|**unique**, separate from routine work|\n|typically **repetitive**|**continually evolving**|\n**General project characteristics**: ad-hoc with a clear **life cycle**; building blocks of organisational **strategy**; produce new and improved products/services/processes; a strategy for **managing change**; **cross functional and organisational boundaries**; classic management functions apply (planning, organising, motivating, directing, controlling); success = **customer requirements met within technical, cost and schedule objectives**; **terminated** once the objectives are reached."},
+{"k":"mc","q":"Which of these is a project rather than a process?","o":["Running the weekly media preparation in a lab","Monthly payroll","Setting up a new single-use fermentation process for a vaccine","Daily cleaning of the fermenters"],"c":2,"w":"Unique, temporary, with a defined end."},
+{"k":"read","t":"Why projects matter, and how often they fail","b":"Projects matter because of: **shortened product life cycles**, **narrow product launch windows**, **increasingly complex and technical products**, **global markets**, and an economic period of **low inflation**.\nFailure is common: software/hardware projects fail at a **65%** rate; over half of IT projects become **runaways**; only **30%** of technology projects succeed; only **2.5%** of global businesses reach 100% project success; ~42% of 1,200 Iraq reconstruction projects were terminated. → Good project management matters."},
+{"k":"read","t":"Life cycle stages and the management cycle","b":"**Project life cycle stages** (effort, in man-hours, peaks during execution):\n|Stage|What happens|\n|**Conceptualisation**|initial goal and technical specifications|\n|**Planning**|detailed specifications, schedules, schematics, plans|\n|**Execution**|the actual work|\n|**Termination**|transfer to the customer, resources reassigned, close-out|\n**Project management** = a system of **procedures, practices, technologies and know-how** providing the **planning, organising, staffing, directing and controlling** needed to manage a project successfully (the total of executive duties for processing a project).\nManagement **cycle**: **initiating → planning → executing → closing**, with **controlling** running alongside.\nPM elements: **planning** (aims, strategies, time frame, budget), **organisation** (jobs, qualifications, structures, responsibilities), **personnel** (filling jobs, capacity building), **leadership** (delegating, coordinating, instructions, representing the project), **control** (evaluating results, reporting, corrections)."},
+{"k":"mc","q":"In which life-cycle stage are detailed schedules and schematics developed?","o":["Conceptualisation","Planning","Execution","Termination"],"c":1,"w":"Planning."},
+{"k":"mc","q":"A complex project needs coordination of multiple people, resources, tasks (some must precede others), decision points and phased spending. What does this illustrate?","o":["Why projects are simple","Why project management is needed","Why processes are repetitive","Why projects never end"],"c":1,"w":"Coordinating all of this is the project manager's job."}
+],
+"quiz":[
+{"k":"mc","q":"Which is NOT a defining feature of a project?","o":["Defined start and end dates","A unique outcome","Repetitive, ongoing operation","Consumption of resources"],"c":2,"w":"Repetitive operation describes a process."},
+{"k":"mc","q":"The correct order of the project life cycle stages is…","o":["planning, conceptualisation, execution, termination","conceptualisation, planning, execution, termination","execution, planning, conceptualisation, termination","conceptualisation, execution, planning, termination"],"c":1,"w":"Concept → plan → execute → terminate."},
+{"k":"mc","q":"Which runs alongside executing in the management cycle?","o":["Closing","Controlling","Conceptualising","Procuring"],"c":1,"w":"Initiating, planning, executing, controlling, closing."}
+],
+"drill":[
+{"p":"A project is a ___ endeavour to create a unique product or service.","a":["temporary"]},
+{"p":"A project has defined start and ___ dates.","a":["end"]},
+{"p":"Ongoing, repetitive day-to-day work is a ___.","a":["process"]},
+{"p":"Project stage 1: ___.","a":["conceptualization","conceptualisation"]},
+{"p":"Project stage 2: ___.","a":["planning"]},
+{"p":"Project stage 3: ___.","a":["execution"]},
+{"p":"Project stage 4: ___.","a":["termination"]},
+{"p":"Management cycle: initiating, planning, executing, ___.","a":["closing"]},
+{"p":"Software/hardware projects fail at a rate of about ___%.","a":["65"]},
+{"p":"Only about ___% of technology-based projects succeed.","a":["30"]},
+{"p":"Projects matter because product life cycles are getting ___.","a":["shorter"]},
+{"p":"PM provides planning, organising, staffing, directing and ___.","a":["controlling"]}
+],
+"exe":[
+{"k":"mc","q":"Question 1.10: What is the difference between a project and a process?","o":["Projects are cheaper","A process is ongoing and repetitive using existing systems; a project is temporary, unique and evolving","Processes have an end date","There is no difference"],"c":1,"w":"From the process vs project table.","ref":"Lecture 2 · Question 1.10"}
+]},
+
+{"id":"pm2","t":"Triple constraint and organisational structures","src":"Lectures 3–4",
+"learn":[
+{"k":"read","t":"Time, cost, quality/scope","b":"The project's **frame conditions** are **time**, **cost** and **quality/scope**. They are **interconnected**: change one and the others move.\n> Manage these, or they will manage you!"},
+{"k":"read","t":"Organisational structure: three key elements","b":"As a company grows (one-person business → 10-person plumber → 500-person pharma company), **some structure helps**.\nOrganisational structure consists of:\n- **formal reporting relationships**: number of hierarchy levels, **span of control**\n- **groupings**: individuals into departments, departments into the organisation\n- **systems** for effective **communication, coordination and integration** across departments"},
+{"k":"read","t":"Functional, project and matrix organisations","b":"- **Functional**: people doing similar activities grouped in departments (R&D, production, sales…).\n- **Project**: people in **project teams on temporary assignments**; the project manager has full authority.\n- **Matrix**: a **dual hierarchy** in which functions and projects have **equal prominence**.\n|Structure|Strengths|Weaknesses|\n|**Functional**|firm's design maintained; in-depth knowledge; standard career paths; members stay connected to their function|**functional siloing**; lack of customer focus; projects take longer; projects may be sub-optimised|\n|**Project**|PM has **sole authority**; better communication; effective decisions; creates PM experts; rapid response|expensive to set up and maintain; loyalty to the project, not the firm; no pool of specific knowledge; workers unassigned at project end|\n|**Matrix**|suits **dynamic** environments; equal emphasis on project and functional efficiency; coordination across units; maximises scarce resources|**two bosses**; resources must be negotiated; workers caught between project and functional demands|"},
+{"k":"mc","q":"A lab technician reports to both the head of analytics and a project manager, and often has to choose whose task comes first. Which structure is this?","o":["Functional","Project","Matrix","Traditional"],"c":2,"w":"Dual hierarchy → two bosses."},
+{"k":"mc","q":"The 'silo effect' is a typical weakness of which structure?","o":["Functional","Project","Matrix","None"],"c":0,"w":"Departments work in isolation."},
+{"k":"mc","q":"Which is a weakness of a pure project organisation?","o":["Two bosses","Workers may have no assignment when the project ends","Lack of authority for the PM","Functional siloing"],"c":1,"w":"Plus high cost and loyalty to the project instead of the firm."}
+],
+"quiz":[
+{"k":"mc","q":"Which structure gives the project manager sole authority?","o":["Functional","Project","Matrix","Weak matrix"],"c":1,"w":"Project organisation."},
+{"k":"mc","q":"Which structure suits dynamic environments and maximises scarce resources?","o":["Functional","Project","Matrix","None"],"c":2,"w":"Matrix strengths."},
+{"k":"mc","q":"Span of control belongs to which element of organisational structure?","o":["Formal reporting relationships","Grouping of departments","Communication systems","Budget"],"c":0,"w":"Number of levels and span of control."}
+],
+"drill":[
+{"p":"The triple constraint: time, cost and ___.","a":["quality","scope","quality/scope"]},
+{"p":"Number of people reporting to one manager: span of ___.","a":["control"]},
+{"p":"People with similar activities grouped in departments: ___ organisation.","a":["functional"]},
+{"p":"Temporary project teams with a PM in sole authority: ___ organisation.","a":["project"]},
+{"p":"Dual hierarchy of functions and projects: ___ organisation.","a":["matrix"]},
+{"p":"Typical weakness of functional structures: functional ___.","a":["siloing","silos"]},
+{"p":"Typical weakness of matrix structures: two ___.","a":["bosses"]},
+{"p":"Functional structures foster in-___ knowledge.","a":["depth"]},
+{"p":"Project structures risk loyalty to the project rather than the ___.","a":["firm","company"]}
+],
+"exe":[
+{"k":"mc","q":"Class task: Name a major problem for a project manager in a functional organisation.","o":["Too much authority","Team members stay tied to their functional department and projects may take longer","No in-depth knowledge","No career paths"],"c":1,"w":"From the functional strengths/weaknesses table.","ref":"Lecture 3 · task on functional organisations"}
+]},
+
+{"id":"pm3","t":"The project manager: leadership, skills and common mistakes","src":"Lecture 4",
+"learn":[
+{"k":"read","t":"The project manager is a leader","b":"> **Leadership**: \"the ability to inspire confidence and support among the people who are needed to achieve organizational goals.\"\nProject management is **leader-intensive**. PMs act as **mini-CEOs**, managing \"hard\" technical details and \"soft\" people issues. They **acquire resources**, **motivate and build teams**, **have a vision and fight fires**, and **communicate**."},
+{"k":"read","t":"Skills of a project manager","b":"|Skill|Key elements|\n|**Communication**|listening, persuading|\n|**Organisational**|planning, goal-setting, analysing|\n|**Team building**|empathy, motivation|\n|**Leadership**|set examples, energy, vision (big picture), delegate, positive, decisive|\n|**Coping**|flexibility, creativity, patience, persistence|\n|**Technological**|experience, project knowledge|"},
+{"k":"mc","q":"Staying calm, flexible and persistent when a key supplier drops out uses which skill?","o":["Communication","Coping","Technological","Organisational"],"c":1,"w":"Coping skills: flexibility, creativity, patience, persistence."},
+{"k":"read","t":"Common mistakes (why projects fail)","b":"Failure to:\n- align **project and organisational objectives**\n- manage **stakeholder expectations**\n- gain agreement on **goals and success criteria (milestones)** from key stakeholders\n- develop a **realistic schedule** and gain **acceptance** of it\n- clearly decide and communicate **responsibility**\n- use **change control** procedures\n- communicate **consistently** with key stakeholders\n- **execute** the project plan\n- tackle **key risks early**; identify risks proactively and plan for them\n- aggressively pursue **issue resolution**\n- define and manage **requirements**\n- **lead and manage the team** sufficiently"},
+{"k":"mc","q":"The customer keeps adding wishes and the team just builds them in, without any formal decision. Which common mistake is this?","o":["Failure to use change control procedures","Failure to develop a WBS font","Too much communication","Leadership by example"],"c":0,"w":"Uncontrolled changes = scope creep; change control prevents it."}
+],
+"quiz":[
+{"k":"mc","q":"Listening and persuading are part of which skill?","o":["Communication","Coping","Team building","Technological"],"c":0,"w":"Communication skills."},
+{"k":"mc","q":"Which is a common project mistake?","o":["Tackling key risks early","Failing to manage stakeholder expectations","Getting agreement on milestones","Documenting assumptions"],"c":1,"w":"The others are good practice."}
+],
+"drill":[
+{"p":"Leadership: the ability to inspire confidence and ___.","a":["support"]},
+{"p":"Project managers act as mini-___.","a":["ceos","ceo"]},
+{"p":"PMs manage hard technical details and soft ___ issues.","a":["people"]},
+{"p":"Listening and persuading: ___ skills.","a":["communication"]},
+{"p":"Empathy and motivation: team ___ skills.","a":["building"]},
+{"p":"Flexibility, creativity, patience, persistence: ___ skills.","a":["coping"]},
+{"p":"Planning, goal-setting, analysing: ___ skills.","a":["organizational","organisational"]},
+{"p":"A common mistake: failure to use ___ control procedures.","a":["change"]},
+{"p":"A common mistake: failure to tackle key ___ early.","a":["risks"]},
+{"p":"A common mistake: failure to manage stakeholder ___.","a":["expectations"]}
+]},
+
+{"id":"pm4","t":"Project definition: document, SMAART goals, priority matrix","src":"Lectures 4–5",
+"learn":[
+{"k":"read","t":"Don't start before the project is defined","b":"Example: management asks for \"a single-use fermentation process for our TB live vaccine (BCG, *Mycobacterium bovis*)\", currently grown in 300 L steel batches over 10 days. If you start now, the project **will fail** (\"how the CEO explained it / how you understood it / what was required\").\n**First action: ask for more information.** Even then you only know the CEO's wishes (the **purpose**), not yet the project.\nRule of thumb: **planning ≈ 20% of total project time**.\nFirst steps: develop the **project definition**, identify **key stakeholders**, write a **project definition document** (also: project brief, **project charter**, **scope statement**) with them, and get their **approval**."},
+{"k":"read","t":"Elements of the project definition document","b":"- **Purpose**: the *why*: problem to solve, business value, priority, organisational objective\n- **Goals and objectives**: the *what*: targeted outcome derived from the purpose\n- **Success criteria**: verifiable measures of success (may include time)\n- **Context and dependencies**: other projects, departments, external contractors\n- **Scope**: boundaries, **deliverables**, **milestones** (high-level breakdown)\n- **Out of scope**: what will clearly **not** be done\n- **Assumptions and (technical) requirements**: what is taken as true / needed\n- **Constraints**: factors that limit options\n- **Risks**: events that could hurt the success criteria\n- **Stakeholders**: everyone involved and their role\n- **Recommended approach**: strategies, methods, technologies and why\n- Additional: preliminary cost/schedule/resource estimates, alternatives, policies, references\n> **50% of planning problems** come from **unclear scope and goals** (Gobeli et al., 1,400 PMs)."},
+{"k":"read","t":"SMAART goals and purpose vs scope","b":"**SMAART** (best of two definitions): **S**pecific, **M**easurable, **A**chievable, **A**greed-to, **R**ealistic, **T**ime-based.\n**Purpose vs scope** example:\n- Purpose/goal: \"Build a house for a family within one year and a budget of €300,000.\"\n- Scope: plan house + garden (architect, construction company, plan with client) → build (raw building, interior) → arrange garden → hand over.\n- **Out of scope**: swimming pool, garage."},
+{"k":"mc","q":"\"Improve our lab\" fails as a SMAART goal mainly because it is not…","o":["Specific, measurable or time-based","Agreed-to only","Rewarding","Expensive"],"c":0,"w":"Better: \"Cut average sample turnaround from 10 to 6 days by 30 June.\""},
+{"k":"read","t":"Trade-offs and the project priority matrix","b":"Real projects deviate from the plan (extra customer requests, adding staff to speed up). Is the PM allowed to? The **project priority matrix** decides in advance how to balance **time, performance (scope/quality) and cost**:\n- **Constrain**: the original parameter is **fixed**\n- **Enhance/optimise**: improve it if possible (e.g. reduce cost, accelerate)\n- **Accept**: negative deviations are **tolerable** (e.g. longer time, higher budget)\nTypically one parameter per row.\nCaution: **more resources ≠ always less time** (DeMarco, *The Deadline*)."},
+{"k":"ex","t":"Fill a priority matrix","q":"Two projects: (1) a freshmen party in 8 weeks with a €350 budget; (2) developing the next-generation iPad.","s":["**Party**: the date cannot move → **time = constrain**. The budget is fixed at €350 (sponsors optional) → **cost = constrain**. What can give? The programme → **performance = accept**.","**iPad**: being first to market at the launch date matters → **time = constrain**. Performance must beat competitors → **performance = enhance**. Development costs can rise → **cost = accept**."],"a":"Party: time + cost constrained, performance accepted · iPad: time constrained, performance enhanced, cost accepted"},
+{"k":"mc","q":"In a priority matrix, 'accept' for cost means…","o":["the budget is fixed","costs should be cut wherever possible","budget overruns are tolerable","cost is not tracked"],"c":2,"w":"Accept = negative deviation tolerated."}
+],
+"quiz":[
+{"k":"mc","q":"Which document is also called project charter or scope statement?","o":["WBS","Project definition document","Gantt chart","RASIC"],"c":1,"w":"Also 'project brief'."},
+{"k":"mc","q":"Roughly what share of planning problems relate to unclear scope and goals?","o":["10%","25%","50%","90%"],"c":2,"w":"Gobeli et al."},
+{"k":"mc","q":"Listing 'garage' and 'swimming pool' as excluded belongs to…","o":["purpose","out of scope","constraints","success criteria"],"c":1,"w":"Out of scope specification."},
+{"k":"mc","q":"As a rule of thumb, planning should take about…","o":["5% of project time","20% of project time","50% of project time","80% of project time"],"c":1,"w":"Around 20%."}
+],
+"drill":[
+{"p":"Planning should take about ___% of total project time.","a":["20"]},
+{"p":"The project definition document is also called project brief, project charter or ___ statement.","a":["scope"]},
+{"p":"The 'why' of the project: its ___.","a":["purpose"]},
+{"p":"Clearly listing what will not be done: out of ___.","a":["scope"]},
+{"p":"Factors limiting the available options: ___.","a":["constraints"]},
+{"p":"Events that could negatively affect success criteria: ___.","a":["risks"]},
+{"p":"Everyone involved in the project and their role: ___.","a":["stakeholders"]},
+{"p":"SMAART: Specific, Measurable, Achievable, Agreed-to, Realistic, ___-based.","a":["time"]},
+{"p":"About ___% of planning problems come from unclear scope and goals.","a":["50"]},
+{"p":"Priority matrix: a fixed parameter is ___.","a":["constrained","constrain"]},
+{"p":"Priority matrix: a parameter to improve is ___.","a":["enhanced","enhance","optimized","optimised"]},
+{"p":"Priority matrix: tolerable deviation = ___.","a":["accept","accepted"]},
+{"p":"Priority matrix parameters: time, performance and ___.","a":["cost"]}
+],
+"exe":[
+{"k":"mc","q":"Example 2-3 (freshmen party, 8 weeks, €350 + optional sponsors): which belongs in the project definition as a CONSTRAINT?","o":["The party should be fun","The €350 budget","Inviting the dean","Hiring a DJ"],"c":1,"w":"The budget limits the options. 'Fun' is a purpose/success idea; DJ is scope.","ref":"Lecture 5 · Example 2-3"},
+{"k":"mc","q":"BCG vaccine example: management asks for a single-use fermentation process. What is your FIRST action as project manager?","o":["Order single-use bags","Ask for more information and clarify requirements with stakeholders","Write the Gantt chart","Hire staff"],"c":1,"w":"Then develop the project definition document and get approval.","ref":"Lecture 4 · TB vaccine example"}
+]},
+
+{"id":"pm5","t":"The project plan and the RASIC matrix","src":"Lecture 6",
+"learn":[
+{"k":"read","t":"What a project plan is","b":"> The **project plan** is an **all-encompassing document** that provides the basis for project **execution and control**.\nIt communicates **what** work will be done, **who** does it and is responsible, **when**, and **how** the project is managed, monitored and controlled. It is a **living document** and must be **approved by all major stakeholders**.\n> **Project definition = what** the project will do. **Project planning = how** it will get done.\nPrinciples: planning takes several iterations; **a project plan is NOT an MS Project file or a WBS**; the planning team must control at least one success factor (scope, time, cost, performance); planning enables **proactive** management; involve the people who do the work. Build it from separate components that can be reviewed and updated independently. As PM you **manage** the planning; the plan is developed **in the team**."},
+{"k":"read","t":"17 steps to build a project plan","b":"- 1 Validate the project definition\n- 2 Determine what needs to be done (deliverables, **WBS**)\n- 3 Determine acceptance criteria\n- 4 Determine resource needs (people, facilities, tools, with timing) → resource management plan\n- 5 Acquire resources\n- 6 Estimate work\n- 7 Develop the schedule (milestones, Gantt chart)\n- 8 Update roles and responsibilities (**responsibility chart**, **RASIC**)\n- 9 Update project organisation\n- 10 Determine costs and budget\n- 11 Determine the control system (change control plan)\n- 12 Plan for project information (configuration management)\n- 13 Plan for **issues**\n- 14 Plan for quality\n- 15 Plan for communications\n- 16 Plan for team management (if the team doesn't work, the project **will** fail)\n- 17 Plan for procurement / external resources"},
+{"k":"read","t":"Issue, risk, defect","b":"|Term|Meaning|\n|**Issue**|something that **has happened**: changed circumstances, an assumption proves wrong, political conflicts, team problems, a risk event occurs|\n|**Risk**|a **potential** issue|\n|**Defect**|an issue **resulting from the project management procedures** themselves|"},
+{"k":"read","t":"RASIC responsibility matrix","b":"A **responsibility assignment matrix**: tasks in rows, people/roles in columns, a letter in each cell:\n|Letter|Role|\n|**R**|Responsible: does / owns the work|\n|**A**|Approve: signs off|\n|**S**|Support: helps|\n|**I**|Inform: must be kept informed|\n|**C**|Consult: gives input before decisions|\nEach task should have one clear **R**."},
+{"k":"mc","q":"The head of department must sign off the final project plan. In the RASIC matrix that cell gets…","o":["R","A","S","I"],"c":1,"w":"A = Approve."},
+{"k":"mc","q":"A key supplier has just gone bankrupt. For your project this is…","o":["a risk","an issue","a defect","a milestone"],"c":1,"w":"It has happened (a risk event occurred) → issue."}
+],
+"quiz":[
+{"k":"mc","q":"'Project definition = what; project planning = …'","o":["why","how","who","when"],"c":1,"w":"How the project will get it done."},
+{"k":"mc","q":"Which statement is correct?","o":["The project plan is the MS Project file","The project plan is the WBS","The project plan is an all-encompassing document for execution and control","The project plan never changes"],"c":2,"w":"It is a living, approved document."},
+{"k":"mc","q":"In RASIC, 'C' means…","o":["Control","Consult","Complete","Contract"],"c":1,"w":"Consult."}
+],
+"drill":[
+{"p":"The project plan is the basis for project execution and ___.","a":["control"]},
+{"p":"The project plan is a ___ document.","a":["living"]},
+{"p":"Project definition = what; project planning = ___.","a":["how"]},
+{"p":"The project plan is NOT an MS Project file or a ___.","a":["wbs"]},
+{"p":"RASIC: R = ___.","a":["responsible"]},
+{"p":"RASIC: A = ___.","a":["approve"]},
+{"p":"RASIC: S = ___.","a":["support"]},
+{"p":"RASIC: I = ___.","a":["inform"]},
+{"p":"RASIC: C = ___.","a":["consult"]},
+{"p":"A potential issue is a ___.","a":["risk"]},
+{"p":"An issue resulting from PM procedures is a ___.","a":["defect"]},
+{"p":"If the ___ doesn't work, the project will fail.","a":["team"]}
+]},
+
+{"id":"pm6","t":"Work Breakdown Structure (WBS)","src":"Lectures 6–7",
+"learn":[
+{"k":"read","t":"What a WBS is and why it matters","b":"> A **WBS** is a **logical breakdown and representation of all the work** required by the project, including interim deliverables.\nForms: **graphical** (mind map, e.g. **Freeplane**; good for building it in the team and showing the top 3–5 levels) and **outline** (best for details for cost and schedule).\n'Secret weapon': How do you manage a large, complex project? **You don't. You manage small chunks of work.**\nThe WBS is the **most important tool of the project manager**: manage the pieces; better work definition (all and only the necessary work → fewer changes); better estimates and plans; easier control and clear responsibilities; shared scope understanding and stakeholder buy-in; links work to schedule, budget and resources; team members see how their work fits; better risk analysis; more stakeholder confidence."},
+{"k":"read","t":"Building a WBS","b":"**Get started**: is there a template? What are the major deliverables (from the project definition)? Approach, life cycle, phases? What does 'the end' look like?\n**Decompose**: can this element be broken into subcomponents? How exactly will it be produced? How is quality ensured? Can cost and duration be estimated at this level?\n**Guidelines**:\n- define elements at least **one level lower** than reported to top management\n- **all** work/deliverables explicitly included; **deliverable-focused**; refined as work progresses; logical **top-down** decomposition\n- lowest level = **work package**: effort and cost can be estimated reliably\n- **unique identifiers** (coding scheme shows the hierarchy)\n- each element = **one deliverable**, has **only one parent**; upper levels = major deliverables or phases\n- include **project management** work and **integration** work, plus subcontracted deliverables"},
+{"k":"read","t":"When to stop, and WBS vs schedule vs plan","b":"Stop when each lowest item can be **estimated, scheduled, budgeted and assigned** to a responsible party.\n**Rule of thumb for work packages**: **8/80** (two-week reporting periods) or **4/40** (one-week periods): **not less than 8 (4) hours and not more than 80 (40) hours** per work package.\nDecompose further if the item cannot be done within one reporting period, has its own specific risks, involves more than one responsible group or more than one deliverable, contains a time gap, or has inconsistent resource needs.\n|Term|Meaning|\n|Project plan|all-encompassing document for execution and control|\n|Project schedule|when the work is done and by whom|\n|Work plan|generic term, usually means the schedule|\n|WBS|hierarchical representation of the work|\n> A WBS is **neither** the schedule **nor** the project plan. Don't let scheduling software tempt you into a 'project plan in 5 minutes'."},
+{"k":"mc","q":"With two-week reporting periods, which work package size follows the rule of thumb?","o":["2 hours","40 hours","120 hours","300 hours"],"c":1,"w":"8/80 rule: between 8 and 80 hours."},
+{"k":"mc","q":"Which is a WBS guideline?","o":["Each element can have several parents","Project management tasks are left out","Each element has only one parent","Only the top level needs IDs"],"c":2,"w":"One parent per element; include PM tasks; unique identifiers."}
+],
+"quiz":[
+{"k":"mc","q":"The lowest level of a WBS is the…","o":["milestone","work package","deliverable phase","Gantt bar"],"c":1,"w":"Used later for schedule and cost development."},
+{"k":"mc","q":"Which form of WBS is best for capturing details for cost and schedule?","o":["Mind map","Outline","Network diagram","Pie chart"],"c":1,"w":"Graphical for team building and top levels; outline for detail."},
+{"k":"mc","q":"'How do you manage a large, complex project?'","o":["With more meetings","You don't; you manage small chunks of work","By hiring more people","With MS Project only"],"c":1,"w":"The WBS idea."}
+],
+"drill":[
+{"p":"WBS = Work ___ Structure.","a":["breakdown"]},
+{"p":"The lowest level of a WBS is the work ___.","a":["package"]},
+{"p":"The WBS is the most important ___ of the project manager.","a":["tool"]},
+{"p":"A WBS should be ___-focused.","a":["deliverable"]},
+{"p":"Each WBS element has only one ___.","a":["parent"]},
+{"p":"Work package rule for two-week periods: ___ (hours).","a":["8/80","8-80"]},
+{"p":"Work package rule for one-week periods: ___ (hours).","a":["4/40","4-40"]},
+{"p":"Mind-mapping freeware used in class: ___.","a":["freeplane"]},
+{"p":"A WBS is neither the schedule nor the project ___.","a":["plan"]},
+{"p":"WBS elements should be defined at least one level ___ than reported to top management.","a":["lower"]},
+{"p":"The WBS must also include project ___ tasks.","a":["management"]}
+],
+"exe":[
+{"k":"mc","q":"Exercise (student-body poster): Which is a correct first-level WBS breakdown?","o":["Buy printer ink; call Anna; Monday","Content, design, printing, presentation of the poster","A list of team members","The poster deadline only"],"c":1,"w":"Upper levels = major deliverables or phases, decomposed top-down.","ref":"Lecture 6 · WBS exercise"}
+]},
+
+{"id":"pm7","t":"Estimating the work","src":"Lecture 7",
+"learn":[
+{"k":"read","t":"Why estimates go wrong","b":"The real problem: estimating **as accurately as possible** and managing the **risk** in the estimate. The **WBS is the foundation** of schedule and cost estimation.\nEstimates often fail because of: improper work definition, the **wrong people estimating**, poor communication, the wrong technique, **lack of contingency** (risk not accounted for), (senior) management decisions."},
+{"k":"read","t":"Estimating techniques","b":"|Technique|Key idea|\n|**Analogous (top-down)**|historical information from similar past projects; early planning|\n|**Bottom-up**|estimate every lowest-level work package; **highest accuracy**, best for finding risks, most time-consuming|\n|**Effort distribution**|phase percentages (e.g. initiation 10%, planning 20%, elaboration 20%, construction 40%, deploy 20%)|\n|**Heuristic**|experts' rules of thumb; also **Delphi technique**, expert judgement|\n|**Parametric**|historical data + statistical relationships (e.g. time per line of code)|\n|**Phased**|detailed bottom-up for the next phase, top-down for later ones; **best for high-risk projects**|\nMethods: **expert judgement** (subject matter experts, SMEs), **historical information** (project files best, team memory worst), **risk factors**, **team (consensus) estimating** (several SMEs independently), **PERT**."},
+{"k":"read","t":"PERT and accuracy levels","b":"**PERT** (Program Evaluation and Review Technique) uses three estimates per activity, **optimistic (O)**, **most likely (M)** and **pessimistic (P)**, combined into a weighted average:\n> **E = (O + 4M + P) / 6**\nGood for large or high-risk projects; excellent for risk management, but time-consuming.\nEstimate the work **at least three times**:\n|Level|Accuracy range|Used during|\n|Order of magnitude|−25% to +75%|initiating (defining)|\n|Budget|−10% to +25%|planning|\n|Definitive|−5% to +10%|planning|"},
+{"k":"ex","t":"PERT estimate","q":"Optimising a culture medium: optimistic 4 days, most likely 6 days, pessimistic 14 days. PERT estimate?","s":["E = (O + 4M + P) / 6","= (4 + 4 × 6 + 14) / 6 = (4 + 24 + 14) / 6 = 42 / 6","= **7 days**: longer than 'most likely', because the pessimistic tail pulls it up."],"a":"7 days"},
+{"k":"try","q":"PERT: O = 2 weeks, M = 5 weeks, P = 14 weeks. Expected duration in weeks?","n":6,"tol":0.001,"u":"weeks","sol":"(2 + 20 + 14)/6 = 36/6 = **6 weeks**."},
+{"k":"try","q":"An order-of-magnitude estimate says 100 days. What is the upper end of its accuracy range, in days?","n":175,"tol":0,"u":"days","sol":"+75% → **175 days** (range 75–175 days)."}
+],
+"quiz":[
+{"k":"mc","q":"Which technique gives the highest accuracy but takes the most time?","o":["Analogous","Bottom-up","Heuristic","Effort distribution"],"c":1,"w":"Estimate every work package."},
+{"k":"mc","q":"Which technique is best for high-risk projects?","o":["Phased estimating","Analogous","Heuristic","None"],"c":0,"w":"Re-estimates phase by phase."},
+{"k":"try","q":"PERT: O = 3, M = 6, P = 15 days. Estimate in days?","n":7,"tol":0.001,"sol":"(3 + 24 + 15)/6 = **7 days**."},
+{"k":"mc","q":"The accuracy range of a 'definitive' estimate is…","o":["−25% to +75%","−10% to +25%","−5% to +10%","exactly 0%"],"c":2,"w":"Definitive, planning phase."}
+],
+"drill":[
+{"p":"The foundation of schedule and cost estimates is the ___.","a":["wbs"]},
+{"p":"Estimating from similar past projects: ___ (top-down) estimating.","a":["analogous"]},
+{"p":"Estimating every work package: ___ estimating.","a":["bottom-up","bottom up","bottomup"]},
+{"p":"Rule-of-thumb expert estimating is also called the ___ technique.","a":["delphi"]},
+{"p":"Historical data + statistical relationships: ___ estimating.","a":["parametric"]},
+{"p":"Best technique for high-risk projects: ___ estimating.","a":["phased"]},
+{"p":"PERT = Program Evaluation and ___ Technique.","a":["review"]},
+{"p":"PERT estimate E = (O + 4M + P) / ___","a":["6","six"]},
+{"p":"In PERT, M is the most ___ estimate.","a":["likely"]},
+{"p":"Order-of-magnitude accuracy: −25% to +___%.","a":["75"]},
+{"p":"Budget estimate accuracy: −10% to +___%.","a":["25"]},
+{"p":"Definitive estimate accuracy: −5% to +___%.","a":["10"]},
+{"p":"Work should be estimated at least ___ times.","a":["3","three"]},
+{"p":"SME = subject matter ___.","a":["expert"]}
+]},
+
+{"id":"pm8","t":"Scheduling: critical path, shortening and presenting","src":"Lecture 7",
+"learn":[
+{"k":"read","t":"What the schedule is","b":"> \"The schedule merges all work tasks, their **relationships**, estimated **durations** and assigned **resources** onto a **calendar**.\"\nIt reflects the WBS, resource plan, estimates, milestones, RASIC, QM, risk, communication, procurement and training plans, which is why the full schedule is often (wrongly) called 'the project plan'.\nGoals: **complete**, **realistic**, **accepted**, **formal**.\nKey inputs: **WBS**, **effort estimates**, **resources**, **risk responses** (contingency buffer)."},
+{"k":"read","t":"Seven steps and sequencing tips","b":"- 1 determine **task relationships** (network diagram)\n- 2 develop the **preliminary schedule** (each task: name, effort, predecessors, resources; locate the **critical path**)\n- 3 **reality check**: **resource levelling** (fix over-allocations) and calendars (holidays, weekends, hours/day, part-time)\n- 4 **shorten** the schedule via the critical path\n- 5 add the **contingency buffer** (risk response)\n- 6 **walk through** with team, a quality reviewer and stakeholders (interactive session)\n- 7 **finalise** and get formal acceptance\nTips: work visually in the team; for each task ask what comes first, what runs in parallel, what is external. **Avoid entering fixed start/end dates** for tasks; use a milestone task or deadline attribute instead."},
+{"k":"read","t":"The critical path","b":"The **critical path** is the **longest path** through the network of dependent tasks. It determines the **earliest completion date**: any slippage on it **delays the whole project**. Tasks off the path have **slack (float)**.\nDo 'what-if' analysis (does a small delay create a new critical path?) and **document all assumptions**, especially for critical-path tasks."},
+{"k":"ex","t":"Find the critical path","q":"Tasks: A (3 d), B (5 d, after A), C (2 d, after A), D (4 d, after C), E (2 d, after B and D). Project duration and critical path?","s":["Path A → B → E: 3 + 5 + 2 = **10 days**.","Path A → C → D → E: 3 + 2 + 4 + 2 = **11 days**.","Longest = **11 days** → critical path **A–C–D–E**.","B has 1 day of slack: it can slip 1 day without delaying the project."],"a":"11 days, critical path A–C–D–E"},
+{"k":"try","q":"Tasks: A (4 d), B (6 d, after A), C (3 d, after A), D (5 d, after C), E (1 d, after B and D). Total project duration in days?","n":13,"tol":0,"u":"days","h":"Compare A–B–E and A–C–D–E.","sol":"A–B–E = 11; A–C–D–E = 4 + 3 + 5 + 1 = **13 days** (critical path)."},
+{"k":"read","t":"Shortening and presenting the schedule","b":"|Technique|What it is|Key issue|\n|**Crashing**|add resources to **critical-path** activities only|some tasks can't go faster; overhead; costs rise|\n|**Fast tracking**|do critical-path activities **in parallel**|**high risk**, more rework|\n|**Process improvements**|new processes, technologies, machinery|new risks; not always available|\n|**Limited overtime**|more hours per day/week|only works short-term; morale and quality suffer|\n**Presenting**:\n|Method|Strength|\n|**Milestone chart**|key decision/completion points and external dependencies|\n|**Gantt chart**|bar chart of the WBS levels; easy to read, shows progress; usually **no interdependencies**|\n|**Timeline summary**|critical path + milestones; great for executives|\n|**Network diagram**|nodes and arrows; shows **project logic** and the **critical path**|\n|**Modified WBS**|WBS with status per node|"},
+{"k":"mc","q":"Starting the downstream-processing design before the fermentation design is finished, to save time, is…","o":["crashing","fast tracking","resource levelling","limited overtime"],"c":1,"w":"Parallel critical-path work: high risk of rework."},
+{"k":"mc","q":"Which presentation best shows the critical path and project logic?","o":["Milestone chart","Gantt chart","Network diagram","Pie chart"],"c":2,"w":"Nodes and arrows."}
+],
+"quiz":[
+{"k":"mc","q":"Adding two more technicians to a critical-path task is…","o":["fast tracking","crashing","process improvement","resource levelling"],"c":1,"w":"Adding resources to critical-path activities."},
+{"k":"mc","q":"A delay on a task NOT on the critical path, smaller than its slack…","o":["always delays the project","does not delay the project","creates a new WBS","removes the critical path"],"c":1,"w":"Slack absorbs it (but check whether a new critical path appears)."},
+{"k":"mc","q":"Which is NOT a goal of schedule development?","o":["Complete","Realistic","Accepted","Secret"],"c":3,"w":"Complete, realistic, accepted, formal."},
+{"k":"try","q":"Path 1: 2 + 6 + 3 days. Path 2: 2 + 4 + 4 + 3 days. Both share start and end. Project duration in days?","n":13,"tol":0,"sol":"Path 1 = 11, path 2 = **13** → 13 days."}
+],
+"drill":[
+{"p":"The longest path through the task network: the ___ path.","a":["critical"]},
+{"p":"Time a non-critical task can slip without delaying the project: ___.","a":["slack","float"]},
+{"p":"Adding resources to critical-path activities: ___.","a":["crashing"]},
+{"p":"Doing critical-path activities in parallel: fast ___.","a":["tracking"]},
+{"p":"Fixing resource over-allocations: resource ___.","a":["leveling","levelling"]},
+{"p":"Extra time added for risk: a contingency ___.","a":["buffer"]},
+{"p":"Bar chart showing the WBS levels over time: ___ chart.","a":["gantt"]},
+{"p":"Nodes-and-arrows view of project logic: network ___.","a":["diagram"]},
+{"p":"Schedule goals: complete, realistic, accepted and ___.","a":["formal"]},
+{"p":"Avoid entering fixed ___ dates for tasks.","a":["start","start and end","start/end"]},
+{"p":"A Gantt chart usually does not show task ___.","a":["interdependencies","dependencies"]}
+]}
+]}

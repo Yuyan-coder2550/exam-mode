@@ -1,0 +1,1230 @@
+{
+"id": "law",
+"name": "Basics of Law",
+"short": "Law",
+"color": "#b5850b",
+"examInfo": "written classroom test at the end of term, shared with Basic Economic Sciences (120 min in total for the module). Only the course materials are examined; no mock exam is offered. 12, 19 and 26 Jan are revision classes; no class on 5 Jan.",
+"topics": [
+{
+"id": "l1",
+"t": "What a contract is and German contract law",
+"src": "Slides 4–10 · Contracts I",
+"learn": [
+{
+"k": "read",
+"t": "A contract is a legally binding agreement",
+"b": "> A **contract** is a **legally binding agreement**.\n**Form**: the basic rule (exceptions apply) is that a contract does **not** need to be in writing. A **verbal contract** (a 'handshake') is sufficient; no document is required.\nSo why do businesses mostly write contracts down? For two reasons:\n- **clarity** of the contents, and\n- **evidence** (proof of what was agreed).\nA contract also needs **no other formal requirements**:\n- no **witnesses** (\"certified by Mr Peter Mann on 15/05/2026\")\n- no specific **title** (\"Sales Contract\")\n- no **numbering** (\"A-1 / 2026\")\n- no **registration** with a public body (\"submitted to the court in Kleve\")"
+},
+{
+"k": "mc",
+"q": "Anna agrees by phone to sell her used microscope to Ben for €300. Nothing is written down. Is there a contract?",
+"o": [
+"No, a contract must be in writing",
+"Yes, a verbal agreement is sufficient as a basic rule",
+"Only if a witness was present",
+"Only once it is registered with a court"
+],
+"c": 1,
+"w": "The basic rule: no written form is needed. A 'handshake' agreement is a valid contract. Writing it down only helps with clarity and evidence."
+},
+{
+"k": "read",
+"t": "Where German contract law is written",
+"b": "- **BGB** = *Bürgerliches Gesetzbuch* = **German Civil Code**: the main German statute on contract law (English version at gesetze-im-internet.de).\n- **HGB** = *Handelsgesetzbuch* = **German Commercial Code**, plus other statutes on specific matters (insurance contracts, ownership of certain types of real estate…).\n- The BGB alone has about **2,500 sections** (§ 1 – § 2,385), many with several paragraphs. Not all are contract law (also inheritance, divorce…).\n- Statutes use **broad, general terms** (\"reasonable\", \"fair\") and often do not address practical matters. **German courts** (= German jurisdiction) make statutory rules **specific in the individual cases** they decide."
+},
+{
+"k": "read",
+"t": "Freedom of contract",
+"b": "> **Freedom of contract** has two primary elements: the parties are free to decide **(i) whether or not** to conclude a contract, and **(ii) the contents** of the contract.\nOn (ii), three rules decide which rule wins:\n|Situation|What applies|\n|Contract deviates from **flexible** statutory law|the **contract** takes precedence|\n|Contract tries to deviate from **mandatory** statutory law|not allowed: the **statute** wins|\n|A matter the contract does not address|**statutory law** fills the gap|"
+},
+{
+"k": "ex",
+"t": "Which rule decides?",
+"q": "A supplier and a lab agree in writing that the supplier may deliver within 30 days. The contract says nothing about where delivery takes place. A clause also tries to set aside a **mandatory** consumer-protection rule.",
+"s": [
+"**Delivery time (30 days)**: the parties agreed on it. If statute has a different, **flexible** default, the contract **takes precedence** (freedom of contract, element ii).",
+"**Place of delivery**: the contract is silent, so **statutory law** (the BGB default rule) governs this matter.",
+"**Clause against mandatory law**: no derogation from mandatory statutory law is possible, so the statute still applies."
+],
+"a": "contract wins over flexible law; statute fills gaps; mandatory law cannot be contracted away"
+},
+{
+"k": "mc",
+"q": "Which statement about the BGB is correct?",
+"o": [
+"It only covers contract law",
+"It has about 2,500 sections, not all on contract law",
+"It is the German Commercial Code",
+"It defines every practical detail, so courts are not needed"
+],
+"c": 1,
+"w": "The BGB (German Civil Code) has ~2,500 sections and also covers e.g. inheritance and divorce. Its broad terms are made specific by the courts."
+},
+{
+"k": "mc",
+"q": "Freedom of contract means the parties may freely decide…",
+"o": [
+"only the price",
+"whether to contract at all and what the contract contains",
+"to ignore any statute they dislike",
+"which court will register the contract"
+],
+"c": 1,
+"w": "Two elements: whether to conclude a contract, and its contents (within mandatory law)."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Why do businesses usually put contracts in writing, even though it is not required?",
+"o": [
+"Because the law demands it for every contract",
+"For clarity of the contents and for evidence",
+"Because verbal contracts expire after a year",
+"To register them with the court"
+],
+"c": 1,
+"w": "Clarity and evidence are the two reasons from the slides."
+},
+{
+"k": "mc",
+"q": "A contract term conflicts with a mandatory statutory rule. What applies?",
+"o": [
+"The contract term",
+"The mandatory statutory rule",
+"Whichever party signed first",
+"The term, if both parties agreed"
+],
+"c": 1,
+"w": "No derogation from mandatory statutory law."
+},
+{
+"k": "mc",
+"q": "What does HGB stand for?",
+"o": [
+"German Civil Code",
+"German Commercial Code",
+"German Patent Act",
+"German Constitution"
+],
+"c": 1,
+"w": "Handelsgesetzbuch = Commercial Code."
+}
+],
+"drill": [
+{
+"p": "A contract is a legally ___ agreement.",
+"a": [
+"binding"
+]
+},
+{
+"p": "Basic rule: a contract does not need to be in ___.",
+"a": [
+"writing"
+]
+},
+{
+"p": "A verbal contract, e.g. a ___, is sufficient.",
+"a": [
+"handshake"
+]
+},
+{
+"p": "Businesses write contracts down for clarity and for ___.",
+"a": [
+"evidence",
+"proof"
+]
+},
+{
+"p": "BGB = Bürgerliches Gesetzbuch = German ___ Code.",
+"a": [
+"civil"
+]
+},
+{
+"p": "HGB = Handelsgesetzbuch = German ___ Code.",
+"a": [
+"commercial"
+]
+},
+{
+"p": "The BGB has about ___ sections.",
+"a": [
+"2500",
+"2,500"
+]
+},
+{
+"p": "Broad statutory terms are made specific by the German ___.",
+"a": [
+"courts",
+"court"
+]
+},
+{
+"p": "Freedom of contract: freedom to decide whether to contract and its ___.",
+"a": [
+"contents",
+"content"
+]
+},
+{
+"p": "A contract may derogate from ___ statutory law; the contract then takes precedence.",
+"a": [
+"flexible"
+]
+},
+{
+"p": "No derogation is allowed from ___ statutory law.",
+"a": [
+"mandatory"
+]
+},
+{
+"p": "Matters not governed by the contract are governed by ___ law.",
+"a": [
+"statutory"
+]
+},
+{
+"p": "A contract needs no witnesses, no title, no numbering and no ___ with a public entity.",
+"a": [
+"registration"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Practice case: Lea buys a used centrifuge from a colleague in a hallway conversation, without any document, witness or contract number. Later the colleague says: \"Without a signed 'Sales Contract' there is no deal.\" Is he right?",
+"o": [
+"Yes, a title like 'Sales Contract' is required",
+"Yes, a witness would have been needed",
+"No, the verbal agreement is a valid contract",
+"No, but only because it was a university colleague"
+],
+"c": 2,
+"w": "No form, title, witness or numbering is needed under the basic rule.",
+"ref": "Practice case (slides 5–6)"
+},
+{
+"k": "mc",
+"q": "Practice case: Two companies agree on a delivery contract but forget to agree on interest for late payment. What governs late-payment interest?",
+"o": [
+"Nothing: the contract is void",
+"Statutory law (e.g. the BGB)",
+"The party with the better lawyer decides",
+"The court registry"
+],
+"c": 1,
+"w": "Matters not governed by the contract are governed by statutory law.",
+"ref": "Practice case (slide 10)"
+}
+]
+},
+{
+"id": "l2",
+"t": "Negotiated contracts and standard terms (AGB)",
+"src": "Slides 11–15 · Contracts II",
+"learn": [
+{
+"k": "read",
+"t": "Negotiated contracts",
+"b": "Negotiations are a **process**, and their legal background is **freedom of contract**.\nWhich contracts are typically negotiated?\n- contracts involving a **'considerable' amount of money**, and\n- contracts **outside the day-to-day business** activities of a company."
+},
+{
+"k": "read",
+"t": "Standard form contracts = AGB",
+"b": "**Standard forms** = **general terms and conditions** = *Allgemeine Geschäftsbedingungen* (**AGB**).\nThey are usually the **'small print'** of a contract that:\n- has been **unilaterally prepared by one party** (not discussed or negotiated),\n- sets out **detailed rules for the entire contract**, and\n- is **designed for repeated use**.\nA company **may or may not** use AGB. Contracts **without AGB are perfectly valid**."
+},
+{
+"k": "read",
+"t": "AGB only apply if validly incorporated",
+"b": "Publishing AGB on a website does **not** make them apply automatically to the company's contracts.\n> Standard terms must be **validly incorporated** into a contract. This requires that, **before the contract is concluded**, the other party has the **opportunity to read** the terms **and accepts** them."
+},
+{
+"k": "mc",
+"q": "A lab supplier has AGB on its website but never mentions them when Max orders by phone. Do the AGB apply to Max's contract?",
+"o": [
+"Yes, publishing them online is enough",
+"No, Max had no opportunity to read and accept them before concluding the contract",
+"Yes, AGB always apply to business contracts",
+"Only if Max later visits the website"
+],
+"c": 1,
+"w": "Incorporation needs the opportunity to read + acceptance **before** the contract is concluded."
+},
+{
+"k": "read",
+"t": "Content control: §§ 307–309 BGB",
+"b": "Not every clause may go into standard terms. Provisions in AGB may **not unfairly disadvantage the other party** (many examples in **secs. 307–309 BGB**), even though AGB otherwise may derogate from flexible statutory law.\n- If an AGB clause unfairly disadvantages the other party, **that clause is invalid**, but the **rest of the AGB and the contract as a whole remain valid**.\n- Secs. 307–309 BGB (**'content control'**) are **mandatory law** that restricts freedom of contract.\n**Invalid as standard terms** (examples): the party dictating the AGB\n- may **rescind (cancel)** the contract;\n- is the seller and **excludes the buyer's warranty claims**;\n- may **claim damages without demonstrating its financial loss** if the other party breaches;\n- reserves the **unilateral right to raise the price or change the specifications** of the sold object.\n> The same clauses **could be valid** if they were **individually negotiated and agreed** and typed into the contract (outside AGB)."
+},
+{
+"k": "ex",
+"t": "Check an AGB clause",
+"q": "A reagent seller's AGB say: \"The seller may increase the agreed price at any time.\" The buyer read and accepted the AGB before ordering. Is the price clause valid? What happens to the rest of the contract?",
+"s": [
+"**Incorporation**: the buyer could read the AGB and accepted them before concluding the contract, so the AGB are part of the contract.",
+"**Content control** (§§ 307–309 BGB): a unilateral right to increase the price unfairly disadvantages the buyer → this clause is **invalid**.",
+"**Consequence**: only this clause falls away; the other AGB provisions and the contract **remain valid**.",
+"**Variation**: had the parties individually negotiated a price-adjustment clause and typed it into the contract, it **could be valid**."
+],
+"a": "clause invalid, rest of the contract valid"
+},
+{
+"k": "mc",
+"q": "An invalid clause is found in a company's AGB. What is the consequence?",
+"o": [
+"The whole contract is void",
+"All of the AGB are void",
+"Only that clause is invalid; the rest remains valid",
+"The clause becomes valid after one year"
+],
+"c": 2,
+"w": "Invalid clause falls away; other AGB provisions and the contract stay valid."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Which feature is NOT typical of AGB?",
+"o": [
+"Unilaterally prepared by one party",
+"Designed for repeated use",
+"Individually negotiated line by line",
+"Detailed rules for the entire contract"
+],
+"c": 2,
+"w": "AGB are not negotiated; negotiated clauses are individual agreements."
+},
+{
+"k": "mc",
+"q": "Which clause is typical of an INVALID standard term?",
+"o": [
+"Delivery within 14 days",
+"Payment by bank transfer",
+"The seller excludes the buyer's warranty claims",
+"German law applies"
+],
+"c": 2,
+"w": "Excluding the buyer's warranty claims unfairly disadvantages the buyer."
+},
+{
+"k": "mc",
+"q": "Secs. 307–309 BGB are…",
+"o": [
+"flexible law the parties can exclude",
+"mandatory 'content control' rules that restrict freedom of contract",
+"rules on patents",
+"rules on registering contracts"
+],
+"c": 1,
+"w": "They are mandatory law."
+}
+],
+"drill": [
+{
+"p": "AGB = Allgemeine ___.",
+"a": [
+"geschäftsbedingungen",
+"geschaftsbedingungen",
+"geschaeftsbedingungen"
+]
+},
+{
+"p": "AGB are also called standard forms or general terms and ___.",
+"a": [
+"conditions"
+]
+},
+{
+"p": "AGB are prepared ___ by one party.",
+"a": [
+"unilaterally"
+]
+},
+{
+"p": "AGB are designed for ___ use.",
+"a": [
+"repeated"
+]
+},
+{
+"p": "Contracts without AGB are perfectly ___.",
+"a": [
+"valid"
+]
+},
+{
+"p": "AGB must be validly ___ into a contract to apply.",
+"a": [
+"incorporated"
+]
+},
+{
+"p": "Incorporation: the other party has the opportunity to read the terms and ___ them.",
+"a": [
+"accepts",
+"accept"
+]
+},
+{
+"p": "Incorporation must happen ___ the conclusion of the contract.",
+"a": [
+"before"
+]
+},
+{
+"p": "AGB clauses may not unfairly ___ the other party.",
+"a": [
+"disadvantage"
+]
+},
+{
+"p": "Content control is found in secs. ___ BGB.",
+"a": [
+"307-309",
+"307–309",
+"307 to 309"
+]
+},
+{
+"p": "An unfair AGB clause is invalid, but the rest of the contract remains ___.",
+"a": [
+"valid"
+]
+},
+{
+"p": "Contracts involving a considerable amount of money are typically ___.",
+"a": [
+"negotiated"
+]
+},
+{
+"p": "The same clause can be valid if it was individually ___ and agreed.",
+"a": [
+"negotiated"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Practice case: A sequencing company's AGB state that the company may claim a flat €5,000 in damages for any breach by the customer, without showing any loss. The customer accepted the AGB online before ordering. Valid?",
+"o": [
+"Valid: the customer accepted the AGB",
+"Invalid clause: damages without demonstrating financial loss unfairly disadvantage the customer",
+"Invalid contract as a whole",
+"Valid only for business customers"
+],
+"c": 1,
+"w": "This exact example is on slide 15. The clause is invalid; the contract stays valid.",
+"ref": "Practice case (slide 15)"
+},
+{
+"k": "mc",
+"q": "Practice case: After long negotiations, two companies type into their supply contract that the buyer has no warranty claims, in return for a 40% discount. Is the exclusion valid?",
+"o": [
+"No, warranty exclusions are always invalid",
+"It could be valid, because it was individually negotiated and agreed outside AGB",
+"No, discounts are never allowed",
+"Only if registered with a court"
+],
+"c": 1,
+"w": "Slide 15 note: such clauses could be valid if individually negotiated and agreed.",
+"ref": "Practice case (slides 11, 15)"
+}
+]
+},
+{
+"id": "l3",
+"t": "German patent law and utility models",
+"src": "Reading assignment 7.2 · German Patent Law",
+"learn": [
+{
+"k": "read",
+"t": "What a patent is",
+"b": "A **patent** is an **intellectual property right (IPR)**. (Another important IP right: **trademarks**, i.e. product names such as \"BMW\".)\n- It protects a **technical invention**: devices, machines, manufacturing processes, chemical compositions, technical improvements.\n- The **patent holder** has the **exclusive right** to use the invention for **up to 20 years** and can stop others from using it.\n- Legal basis in Germany: **German Patent Act** (*Patentgesetz*, **PatG**).\n- A patent exists only once **granted** by the competent patent office, after the inventor **files a patent application**.\n- Why it matters: companies that invest heavily in **R&D** can protect costly research results from competitors and secure a **competitive advantage**."
+},
+{
+"k": "read",
+"t": "Procedure at the DPMA",
+"b": "- National patents are granted by the **German Patent and Trade Mark Office** (*Deutsches Patent- und Markenamt*, **DPMA**) in **Munich**.\n- Inventors often use a **patent attorney** (technical/scientific background + legal qualifications).\n- Steps: **file the application** (with a technical description) → file a **request for examination** → the DPMA examines patentability → **grant and publication** (or rejection).\n- After publication anyone may file an **opposition within 9 months** (e.g. lack of novelty or inventive step). The patent is then **maintained**, **maintained in amended form** (narrower scope) or **revoked**.\n- **Fees**: filing **€40** electronic / **€60** paper; examination up to **€350**; **annual renewal fees from year 3**, rising to about **€2,000** in year 20. Patent attorney costs can be much higher.\n- Maximum term: **20 years from the filing date**, kept alive by paying renewal fees on time."
+},
+{
+"k": "read",
+"t": "The three requirements for a patent",
+"b": "|Requirement|Meaning|Example from the text|\n|**Novelty**|not part of the **prior art** (publicly known before the filing date)|–|\n|**Inventive step**|**not obvious** to a person skilled in the field, given the prior art|replacing a coffee machine's plastic tank with a glass tank: obvious → **no** inventive step|\n|**Industrial applicability**|can be **made or used in some kind of industry**: technically feasible, practical. It does **not** need to be profitable.|an idea for wireless long-distance power with no technical concept → **not** applicable|"
+},
+{
+"k": "mc",
+"q": "A start-up wants to patent a pipette that is identical to existing ones but coloured green. Which requirement fails most clearly?",
+"o": [
+"Industrial applicability",
+"Inventive step (and novelty)",
+"Payment of the filing fee",
+"Opposition period"
+],
+"c": 1,
+"w": "A trivial, obvious change to known technology lacks an inventive step (like the glass water tank example)."
+},
+{
+"k": "read",
+"t": "Utility model (Gebrauchsmuster): the 'petty patent'",
+"b": "A **utility model** also protects technical inventions with the same three requirements (novelty, inventive step, industrial applicability). Differences:\n|Patent|Utility model|\n|DPMA **examines** the requirements|**no comprehensive examination** before registration → fast and cheap, but higher risk it later turns out invalid|\n|protects products **and processes**|**cannot protect processes**|\n|max **20 years**|max **10 years**|\n|for fundamental or complex innovations|interesting for **simpler technical devices**|\nExamples: a folding bicycle stand with a better locking mechanism, a bottle opener with a new lever, a quick-release garden-hose connector.\n**Germany in numbers**: 59,260 patent applications at the DPMA in 2024, 40,064 of them from applicants based in Germany."
+},
+{
+"k": "ex",
+"t": "Patent or utility model?",
+"q": "A bioengineering student invents (a) a new fermentation **process** that doubles yield, and (b) a simple clip that holds petri dishes together. Which protection fits each?",
+"s": [
+"(a) is a **process**. Utility models **cannot protect processes**, so only a **patent** works (it is also a fundamental, technically complex innovation).",
+"(b) is a **simple technical device**. A **utility model** is an interesting option: registered quickly and cheaply, up to **10 years**, without full examination (accepting the risk that it is later found invalid)."
+],
+"a": "(a) patent; (b) utility model is a good option"
+},
+{
+"k": "try",
+"q": "A German patent application was filed on 1 March 2027. Assuming all renewal fees are paid, in which year does the patent expire at the latest?",
+"n": 2047,
+"tol": 0,
+"h": "Maximum term is counted from the filing date.",
+"sol": "20 years from the filing date: **2047** (1 March 2047)."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Within what period after publication can anyone file an opposition against a German patent?",
+"o": [
+"3 months",
+"6 months",
+"9 months",
+"20 years"
+],
+"c": 2,
+"w": "Nine months."
+},
+{
+"k": "mc",
+"q": "Which is NOT a requirement for a patent?",
+"o": [
+"Novelty",
+"Inventive step",
+"Industrial applicability",
+"Commercial profitability"
+],
+"c": 3,
+"w": "Industrial applicability does not require profitability."
+},
+{
+"k": "mc",
+"q": "Where is the DPMA based?",
+"o": [
+"Berlin",
+"Munich",
+"Geneva",
+"Kleve"
+],
+"c": 1,
+"w": "Munich (so is the EPO)."
+},
+{
+"k": "mc",
+"q": "From which year of the patent term are annual renewal fees due?",
+"o": [
+"Year 1",
+"Year 3",
+"Year 10",
+"Only in year 20"
+],
+"c": 1,
+"w": "From the third year, rising to about €2,000 in year 20."
+}
+],
+"drill": [
+{
+"p": "A patent is an intellectual ___ right.",
+"a": [
+"property"
+]
+},
+{
+"p": "A patent protects a ___ invention.",
+"a": [
+"technical"
+]
+},
+{
+"p": "Maximum term of a German patent: ___ years.",
+"a": [
+"20"
+]
+},
+{
+"p": "The 20 years run from the ___ date.",
+"a": [
+"filing"
+]
+},
+{
+"p": "German Patent Act = Patentgesetz = ___.",
+"a": [
+"patg"
+]
+},
+{
+"p": "German patents are granted by the ___ in Munich.",
+"a": [
+"dpma"
+]
+},
+{
+"p": "DPMA = German Patent and ___ Office.",
+"a": [
+"trade mark",
+"trademark"
+]
+},
+{
+"p": "Patent requirement 1: ___.",
+"a": [
+"novelty"
+]
+},
+{
+"p": "Patent requirement 2: inventive ___.",
+"a": [
+"step"
+]
+},
+{
+"p": "Patent requirement 3: industrial ___.",
+"a": [
+"applicability"
+]
+},
+{
+"p": "Knowledge publicly known before the filing date is the prior ___.",
+"a": [
+"art"
+]
+},
+{
+"p": "An invention must not be ___ to a person skilled in the field.",
+"a": [
+"obvious"
+]
+},
+{
+"p": "Opposition can be filed within ___ months of publication.",
+"a": [
+"9",
+"nine"
+]
+},
+{
+"p": "Electronic filing fee at the DPMA: €___.",
+"a": [
+"40"
+]
+},
+{
+"p": "Examination fee: up to €___.",
+"a": [
+"350"
+]
+},
+{
+"p": "Annual renewal fees start in year ___.",
+"a": [
+"3",
+"three"
+]
+},
+{
+"p": "A utility model is called Gebrauchsmuster or a 'petty ___'.",
+"a": [
+"patent"
+]
+},
+{
+"p": "Utility models cannot protect ___.",
+"a": [
+"processes"
+]
+},
+{
+"p": "Maximum term of a utility model: ___ years.",
+"a": [
+"10",
+"ten"
+]
+},
+{
+"p": "Before registering a utility model, the DPMA does not carry out a comprehensive ___.",
+"a": [
+"examination"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Practice case: A company files a patent for a new enzyme production method. Two years later a competitor shows that the exact method was presented at a public conference before the filing date. Which requirement was missing?",
+"o": [
+"Industrial applicability",
+"Novelty",
+"Inventive step only",
+"Opposition"
+],
+"c": 1,
+"w": "It was already part of the prior art before the filing date → no novelty.",
+"ref": "Practice case (7.2, section 2)"
+},
+{
+"k": "mc",
+"q": "Practice case: The patent above was already granted and published 5 months ago. What can the competitor do at the DPMA?",
+"o": [
+"Nothing, granted patents are final",
+"File an opposition, since 9 months have not yet passed",
+"Register a utility model to cancel it",
+"Ask the EPO to delete it"
+],
+"c": 1,
+"w": "Opposition within 9 months of publication; the patent may be maintained, amended or revoked.",
+"ref": "Practice case (7.2, section 2)"
+},
+{
+"k": "mc",
+"q": "Practice case: A founder wants to protect a cheap, simple hose connector quickly and does not want to wait for an examination. Best option?",
+"o": [
+"Patent",
+"Utility model",
+"Trademark",
+"No protection is possible"
+],
+"c": 1,
+"w": "Utility model: fast, low cost, no full examination, up to 10 years; suits simple devices.",
+"ref": "Practice case (7.2, section 3)"
+},
+{
+"k": "mc",
+"q": "Q. 2: \"DPMA\" is what?",
+"o": [
+"The European Patent Office",
+"The German Patent and Trade Mark Office in Munich",
+"A patent attorney association",
+"The German Patent Act"
+],
+"c": 1,
+"w": "Deutsches Patent- und Markenamt.",
+"ref": "Review question Q. 2 (slide 20)"
+},
+{
+"k": "mc",
+"q": "Q. 3: A German company wants a patent in Germany. What will it most likely practically do?",
+"o": [
+"File the application itself without help",
+"Engage a patent attorney who files the application with the DPMA",
+"Register it at the local court",
+"Apply to WIPO only"
+],
+"c": 1,
+"w": "Inventors frequently engage a patent attorney (technical + legal qualifications).",
+"ref": "Review question Q. 3 (slide 21)"
+},
+{
+"k": "mc",
+"q": "Q. 4: How is a patent attorney hired?",
+"o": [
+"By being appointed by the DPMA",
+"By concluding a contract with the attorney (which needs no particular form)",
+"Automatically with the application",
+"Through the EPO"
+],
+"c": 1,
+"w": "Links to Part I: a contract is a legally binding agreement; basic rule, no written form needed.",
+"ref": "Review question Q. 4 (slide 22) · answer derived from Part I"
+},
+{
+"k": "mc",
+"q": "Q. 5: Name the three essential requirements for a patent.",
+"o": [
+"Novelty, inventive step, industrial applicability",
+"Novelty, profitability, registration",
+"Usefulness, beauty, price",
+"Filing fee, attorney, opposition"
+],
+"c": 0,
+"w": "The three requirements examined by the DPMA.",
+"ref": "Review question Q. 5 (slide 23)"
+},
+{
+"k": "mc",
+"q": "Q. 6: What does \"prior art\" mean?",
+"o": [
+"Old paintings",
+"Knowledge, products or technologies already publicly known before the filing date",
+"The patent attorney's previous cases",
+"The first page of an application"
+],
+"c": 1,
+"w": "An invention that is part of the prior art lacks novelty.",
+"ref": "Review question Q. 6 (slide 24)"
+},
+{
+"k": "mc",
+"q": "Q. 7: What does the DPMA primarily do after receiving an application (and a request for examination)?",
+"o": [
+"Grant the patent immediately",
+"Examine whether the invention is patentable (novelty, inventive step, industrial applicability)",
+"Publish it as a utility model",
+"Forward it to WIPO"
+],
+"c": 1,
+"w": "Then grant and publish, or reject.",
+"ref": "Review question Q. 7 (slide 25)"
+},
+{
+"k": "mc",
+"q": "Q. 8: How long does a German patent normally protect an invention?",
+"o": [
+"10 years",
+"Up to 20 years from the filing date",
+"20 years from grant",
+"Forever"
+],
+"c": 1,
+"w": "Maximum 20 years, counted from filing.",
+"ref": "Review question Q. 8 (slide 26)"
+},
+{
+"k": "mc",
+"q": "Q. 9: Just after the grant, a manager says: \"From now on we can hold this patent for 20 years.\" Comment.",
+"o": [
+"Correct",
+"Wrong: the 20 years run from the FILING date, renewal fees must be paid every year from year 3, and an opposition within 9 months could still narrow or revoke it",
+"Wrong: patents last 10 years",
+"Correct, as long as nobody copies it"
+],
+"c": 1,
+"w": "Filing date, renewal fees, opposition.",
+"ref": "Review question Q. 9 (slide 27)"
+},
+{
+"k": "mc",
+"q": "Q. 10: How does a utility model differ from a patent?",
+"o": [
+"It needs no inventive step",
+"No comprehensive examination before registration, cannot protect processes, max 10 years",
+"It lasts longer",
+"It is granted by the EPO"
+],
+"c": 1,
+"w": "Same three requirements, but not examined up front.",
+"ref": "Review question Q. 10 (slide 28)"
+},
+{
+"k": "mc",
+"q": "Q. 11: Why might a company choose a utility model instead of a patent?",
+"o": [
+"Because it protects processes",
+"It is registered quickly and cheaply; good for simpler technical devices",
+"It lasts 20 years",
+"It is valid worldwide"
+],
+"c": 1,
+"w": "Speed and cost, accepting a higher risk of later invalidity.",
+"ref": "Review question Q. 11 (slide 29)"
+},
+{
+"k": "mc",
+"q": "Q. 12: A lab container's heavy metal lid is replaced by a lighter plastic lid made of a well-known material. Patentable?",
+"o": [
+"Yes, it is new",
+"No: it is an obvious modification with known materials, so there is no inventive step",
+"Yes, if it is profitable",
+"Only in the EU"
+],
+"c": 1,
+"w": "Same logic as the glass coffee-tank example.",
+"ref": "Review question Q. 12 (slide 30)"
+},
+{
+"k": "mc",
+"q": "Q. 13: Same lid: can a utility model be applied for?",
+"o": [
+"No, applications are not possible",
+"An application can be filed and registered (no full examination), but it would not meet the inventive-step requirement, so it risks being found invalid later",
+"Yes, utility models need no inventive step",
+"Only for processes"
+],
+"c": 1,
+"w": "Requirements are the same; only the up-front examination is missing.",
+"ref": "Review question Q. 13 (slide 31)"
+},
+{
+"k": "mc",
+"q": "Q. 14: An idea for a biotech process that 'produces unlimited amounts of a valuable protein from oak tree trunks', with no technical concept. Patentable?",
+"o": [
+"Yes, it is novel",
+"No: without a technically workable concept it lacks industrial applicability",
+"Yes, because biotech is industrial",
+"Only as a utility model"
+],
+"c": 1,
+"w": "Like the wireless-electricity example: a mere idea, not a feasible invention.",
+"ref": "Review question Q. 14 (slide 32)"
+}
+]
+},
+{
+"id": "l4",
+"t": "International patent law: EPO, Unitary Patent, PCT",
+"src": "Reading assignment 7.2 · International Patent Law + slides 16–18",
+"learn": [
+{
+"k": "read",
+"t": "Territoriality",
+"b": "> **Principle of territoriality**: a patent is generally valid **only in the country or countries for which it was granted**.\nA German (DPMA) patent protects only in **Germany**. A company in France, the USA or China may use the technology there unless a corresponding right exists there. So a German company that wants protection abroad must **apply in those countries in good time**, mainly via the **European** procedure and the international **PCT** procedure."
+},
+{
+"k": "read",
+"t": "European Patent Office: classic European patent",
+"b": "- **EPO** (European Patent Office), also in **Munich**, works under the **European Patent Convention (EPC)**.\n- The EPO is **not an EU agency**; its members include non-EU European countries.\n- One European application → the EPO examines **novelty, inventive step, industrial applicability** → grants a **European patent**.\n- Then **validation** in each country where protection is wanted: translations, national fees, formalities. Once validated it works like a **national patent**; maintenance follows **national requirements**.\n- 2024: **199,264** European applications; German applicants ≈ **12.6%** (~25,000), **second** after the USA."
+},
+{
+"k": "read",
+"t": "Unitary Patent (since June 2023)",
+"b": "- Same EPO procedure first; the **difference is the territorial effect**.\n- **Uniform protection in currently 18 participating EU Member States**, with **no separate validation**, and renewal fees **paid centrally to the EPO**.\n- 2024: unitary effect requested for **28,124** granted European patents.\n- Why might a German company still choose a German patent only? If it exploits the invention **only on the German market** or its main competitors are in Germany, a German patent may be enough, and it avoids the **considerably higher costs** of a Unitary Patent."
+},
+{
+"k": "read",
+"t": "The PCT (Patent Cooperation Treaty)",
+"b": "- Administered by **WIPO** (World Intellectual Property Organization), in **Geneva**, a **specialised agency of the United Nations**. **159 contracting states**.\n- **One international application** (at a national office or WIPO) instead of separate applications in every country at the start.\n- An **international searching authority** searches the prior art → **international search report** + **written opinion** (preliminary assessment of patentability).\n- Within time limits, enter the **national phases**: pay national fees, submit translations; **national offices examine and decide** under their own law.\n> The PCT does **not** grant a worldwide patent: it is a uniform **filing procedure**.\n- Big advantage: **time** to assess market potential in each country before paying the substantial national costs. Useful when protection is wanted e.g. in the USA, China, Japan, South Korea."
+},
+{
+"k": "ex",
+"t": "Choose the route",
+"q": "A Kleve biotech start-up wants protection in Germany, France, Italy (all in the Unitary Patent system), plus later maybe the USA and Japan. Which routes fit?",
+"s": [
+"Several EU countries at once → **European patent via the EPO**, and request **unitary effect**: uniform protection in the participating EU states, no separate validations, central renewal fees.",
+"USA and Japan are outside the European system and the decision is not final yet → file a **PCT** application to keep options open: one filing, a search report and written opinion, then decide on **national phases** later.",
+"Remember **territoriality**: without these filings, competitors abroad may use the invention freely."
+],
+"a": "EPO + Unitary Patent for the EU states; PCT to keep USA/Japan open"
+},
+{
+"k": "mc",
+"q": "Which statement about the PCT is correct?",
+"o": [
+"It grants a worldwide patent",
+"It is run by the EPO",
+"It is a single international filing procedure; national offices still decide on grant",
+"It only covers EU states"
+],
+"c": 2,
+"w": "The PCT does not grant patents; it facilitates national grants."
+},
+{
+"k": "mc",
+"q": "Which statement about the EPO is correct?",
+"o": [
+"It is an EU agency in Brussels",
+"It is not an EU agency and includes non-EU members; it is in Munich",
+"It is part of WIPO",
+"It grants only German patents"
+],
+"c": 1,
+"w": "EPO works under the EPC, Munich, not an EU body."
+},
+{
+"k": "read",
+"t": "How to study a reading assignment (Prof. Wilde's advice)",
+"b": "- Print the reading assignment.\n- First reading: **do not mark anything** ('study with empty hands').\n- Only start marking on the **third** reading, and **sparingly**: key terms only.\n- Normal pace for a first reading of a legal text: about **4–6 pages per hour**. Later readings get faster.\n> The drills in this topic do the job of the 'key terms' for you: once you have read the text three times, drill them."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "A European patent has been granted. What must happen before it takes effect in, e.g., Switzerland?",
+"o": [
+"Nothing",
+"Validation in that country (translations, fees, formalities)",
+"A new PCT filing",
+"Unitary effect"
+],
+"c": 1,
+"w": "Classic European patents must be validated nationally."
+},
+{
+"k": "mc",
+"q": "In how many EU Member States does the Unitary Patent currently give protection?",
+"o": [
+"5",
+"18",
+"27",
+"159"
+],
+"c": 1,
+"w": "18 participating EU states (159 is the number of PCT contracting states)."
+},
+{
+"k": "mc",
+"q": "WIPO is…",
+"o": [
+"an EU agency in Munich",
+"a specialised agency of the United Nations in Geneva",
+"the German patent office",
+"a patent attorney association"
+],
+"c": 1,
+"w": "WIPO administers the PCT."
+},
+{
+"k": "mc",
+"q": "Which country was the largest source of European patent applications in 2024?",
+"o": [
+"Germany",
+"USA",
+"China",
+"France"
+],
+"c": 1,
+"w": "USA first, Germany second (~12.6%)."
+}
+],
+"drill": [
+{
+"p": "A patent is valid only in the countries for which it was granted: the principle of ___.",
+"a": [
+"territoriality"
+]
+},
+{
+"p": "EPO = European Patent ___.",
+"a": [
+"office"
+]
+},
+{
+"p": "The EPO works under the European Patent ___ (EPC).",
+"a": [
+"convention"
+]
+},
+{
+"p": "The EPO is based in ___.",
+"a": [
+"munich",
+"münchen",
+"muenchen"
+]
+},
+{
+"p": "The EPO is not an agency of the ___.",
+"a": [
+"eu",
+"european union"
+]
+},
+{
+"p": "After grant, a classic European patent needs ___ in each country.",
+"a": [
+"validation"
+]
+},
+{
+"p": "The Unitary Patent has been available since June ___.",
+"a": [
+"2023"
+]
+},
+{
+"p": "The Unitary Patent covers currently ___ EU Member States.",
+"a": [
+"18"
+]
+},
+{
+"p": "Unitary Patent renewal fees are paid centrally to the ___.",
+"a": [
+"epo"
+]
+},
+{
+"p": "PCT = Patent ___ Treaty.",
+"a": [
+"cooperation"
+]
+},
+{
+"p": "The PCT is administered by ___.",
+"a": [
+"wipo"
+]
+},
+{
+"p": "WIPO is based in ___.",
+"a": [
+"geneva",
+"genf"
+]
+},
+{
+"p": "WIPO is a specialised agency of the ___.",
+"a": [
+"united nations",
+"un"
+]
+},
+{
+"p": "The PCT has ___ contracting states.",
+"a": [
+"159"
+]
+},
+{
+"p": "Under the PCT the applicant receives an international search ___ and a written opinion.",
+"a": [
+"report"
+]
+},
+{
+"p": "After the international phase, the applicant enters the ___ phases.",
+"a": [
+"national"
+]
+},
+{
+"p": "The PCT does not grant a ___ patent.",
+"a": [
+"worldwide",
+"world"
+]
+},
+{
+"p": "German applicants filed about ___% of European applications in 2024.",
+"a": [
+"12.6"
+]
+},
+{
+"p": "First reading of a legal text: about 4–6 ___ per hour.",
+"a": [
+"pages"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Practice case: A German company holds only a DPMA patent. A Chinese firm copies the invention and sells it in China. Can the German company stop this with its German patent?",
+"o": [
+"Yes, patents are worldwide",
+"No: territoriality, the German patent protects only in Germany",
+"Yes, through the EPO",
+"Only after 20 years"
+],
+"c": 1,
+"w": "Territoriality.",
+"ref": "Practice case (7.2, international part)"
+},
+{
+"k": "mc",
+"q": "Practice case: A start-up is unsure which countries will matter commercially and wants time before paying national fees. Best route?",
+"o": [
+"File nothing",
+"A PCT application",
+"Utility model in Germany",
+"Unitary Patent only"
+],
+"c": 1,
+"w": "The PCT buys time to assess markets before national phases.",
+"ref": "Practice case (7.2, PCT)"
+},
+{
+"k": "mc",
+"q": "Q. 15: GGG owns a German patent for a medical device. Can it stop a company in Sweden from producing the device?",
+"o": [
+"Yes, patents are valid in all of Europe",
+"Not with the German patent: territoriality limits it to Germany. GGG would need protection in Sweden (e.g. a validated European patent or a Unitary Patent)",
+"Yes, through the DPMA",
+"Only after 9 months"
+],
+"c": 1,
+"w": "Principle of territoriality.",
+"ref": "Review question Q. 15 (slide 33)"
+},
+{
+"k": "mc",
+"q": "Q. 16: What is the main purpose of the EPO?",
+"o": [
+"Granting EU trademarks",
+"Granting European patents for many European countries through one application and procedure",
+"Running the PCT",
+"Hearing patent lawsuits"
+],
+"c": 1,
+"w": "Under the EPC (39 contracting states).",
+"ref": "Review question Q. 16 (slide 34)"
+},
+{
+"k": "mc",
+"q": "Q. 17: Difference between a classic European patent and a Unitary Patent?",
+"o": [
+"Different examination",
+"Same EPO procedure; the classic one must be validated country by country, the Unitary Patent gives uniform protection in the 18 participating EU states without validation and with central renewal fees",
+"Unitary Patents are cheaper",
+"Classic patents are only for Germany"
+],
+"c": 1,
+"w": "The difference is the territorial effect.",
+"ref": "Review question Q. 17 (slide 35)"
+},
+{
+"k": "mc",
+"q": "Q. 18: Why might a German company prefer a German patent to a Unitary Patent?",
+"o": [
+"German patents last longer",
+"If it only exploits the invention in Germany or its competitors are German, a German patent can be enough and avoids the considerably higher costs",
+"Unitary Patents are not examined",
+"German patents are worldwide"
+],
+"c": 1,
+"w": "Cost vs. market.",
+"ref": "Review question Q. 18 (slide 38)"
+},
+{
+"k": "mc",
+"q": "Q. 19: What is the purpose of the PCT?",
+"o": [
+"To grant one world patent",
+"To allow one international application, with a search report and written opinion, before entering national phases",
+"To replace the DPMA",
+"To register trademarks"
+],
+"c": 1,
+"w": "A uniform filing procedure; buys time.",
+"ref": "Review question Q. 19 (slide 39)"
+},
+{
+"k": "mc",
+"q": "Q. 20: Does the PCT grant an international patent automatically valid in all 159 contracting states?",
+"o": [
+"Yes",
+"No: the national (or regional) offices examine and grant in the national phases, after fees and translations",
+"Yes, after 9 months",
+"Only in EU states"
+],
+"c": 1,
+"w": "No worldwide patent exists.",
+"ref": "Review question Q. 20 (slide 40)"
+}
+]
+}
+]
+}

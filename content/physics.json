@@ -3,7 +3,7 @@
 "name": "Physics",
 "short": "Physics",
 "color": "#3a6ff7",
-"examInfo": "Bioengineering Physics I (BE 1 4212): graded written exam + lab certificate. The equation sheet \"Equations (BE 03 – 2026)\" lists the formulas: you must know what each symbol means and when to use it.",
+"examInfo": "Bioengineering Physics I (BE 1 4212): graded written exam + lab certificate. The equation sheet \"Equations (BE 03 – 2026)\" lists the formulas: you must know what each symbol means and when to use it. Word from students: the professor usually takes exam questions from the Giancoli textbook (Physics for Scientists & Engineers), so practise its end-of-chapter problems for chapters 1–15. Practice papers here are built mostly from the Giancoli-style lecture examples and exercise sheets.",
 "topics": [
 {
 "id": "p1",
@@ -2302,6 +2302,40 @@
 "u": "km/h",
 "tol": 0.01,
 "ref": "Lecture 08 · Bowling ball and ping-pong ball"
+},
+{
+"k": "try",
+"q": "A 25 g bullet hits a 600 g block on a horizontal spring (k = 7.70×10^{3} N/m) and stays inside. The block oscillates with amplitude 21.5 cm. Speed of the bullet before impact, in m/s?",
+"n": 597,
+"u": "m/s",
+"tol": 0.01,
+"sol": "After impact, all kinetic energy goes into the spring: ½(m+M)v'^{2} = ½kA^{2} → v' = A√(k/(m+M)) = 0.215·√(7700/0.625) = 23.86 m/s.\nMomentum (perfectly inelastic): m·v = (m+M)·v' → v = 0.625/0.025 × 23.86 = **597 m/s**.",
+"h": "Two steps: spring energy gives the speed after impact, momentum gives the speed before.",
+"ref": "Exercise 04 · Momentum · 1"
+},
+{
+"k": "try",
+"q": "A nucleus (222 u) moving at 420 m/s emits an alpha particle (4.0 u) forwards; the rest (218 u) slows to 350 m/s. Speed of the alpha particle, in m/s?",
+"n": 4235,
+"u": "m/s",
+"tol": 0.01,
+"sol": "222·420 = 4.0·v_{α} + 218·350 → 93 240 = 4v_{α} + 76 300 → v_{α} = **4.2×10^{3} m/s** (4235 m/s).",
+"h": "Momentum is conserved; units u cancel.",
+"ref": "Exercise 04 · Momentum · 2"
+},
+{
+"k": "mc",
+"q": "Particle A is held still while equal-mass particle B moves away at speed v. What does the centre of mass do?",
+"o": [
+"It does not move",
+"Moves away from A with v",
+"Moves toward A with v",
+"Moves away from A with v/2",
+"Moves toward A with v/2"
+],
+"c": 3,
+"w": "x_{cm} = (x_{A} + x_{B})/2, so v_{cm} = (0 + v)/2 = v/2, away from A.",
+"ref": "Lecture 09 · Rotational Motion · centre of mass"
 }
 ]
 },
@@ -2395,6 +2429,16 @@
 "n": 10,
 "sol": "E = ½Iω^{2} = ½·0.20·100 = **10 J**.",
 "u": "J"
+},
+{
+"k": "read",
+"t": "Centre of mass (lecture 09)",
+"b": "Any motion = **translation of the centre of mass (CM)** + rotation, vibration, etc.\n> x_{cm} = Σm_{i}x_{i} / Σm_{i} = Σm_{i}x_{i} / M\n- For two particles the CM lies **closer to the heavier one**; equal masses: halfway, (x_{a}+x_{b})/2.\n- Internal forces cancel, so **M·a_{cm} = ΣF_{ext}**: the CM moves like a single particle of mass M under the net external force (a thrown hammer's CM follows a parabola while it spins)."
+},
+{
+"k": "read",
+"t": "Rolling and the parallel-axis theorem",
+"b": "- Rolling objects have both kinds of kinetic energy: **E_{tot} = ½Mv^{2} + ½Iω^{2}**, with v = rω if there is no slipping.\n- Solid cylinder rolling: I = ½MR^{2} → E_{rot} = ¼Mv^{2}, so **⅓ of the energy is rotational, ⅔ translational**.\n- **Parallel-axis theorem**: I = I_{cm} + M·h^{2}, where h = distance between the new axis and a parallel axis through the CM.\n- Moment of inertia by calculus: I = ∫r^{2} dm. For a cylinder (dm = 2πρhR dR) → **I = ½MR_{0}^{2}**.\n- Same mass and radius: a **hollow** object has a larger I than a solid one (mass sits further out)."
 }
 ],
 "quiz": [
@@ -2593,9 +2637,833 @@
 "2pi",
 "6.28"
 ]
+},
+{
+"p": "x_{cm} = Σm_{i}x_{i} / ___.",
+"a": [
+"M",
+"Σm_i",
+"sum m_i",
+"Σmi"
+]
+},
+{
+"p": "For two particles, the CM lies closer to the ___ one.",
+"a": [
+"heavier"
+]
+},
+{
+"p": "The CM moves as if all external forces acted on a single particle of mass ___.",
+"a": [
+"M"
+]
+},
+{
+"p": "Parallel-axis theorem: I = I_{cm} + M·___.",
+"a": [
+"h^2",
+"h2",
+"h²"
+]
+},
+{
+"p": "Rolling solid cylinder: fraction of kinetic energy that is rotational = ___.",
+"a": [
+"1/3",
+"one third"
+]
+},
+{
+"p": "Same mass and radius: the ___ sphere has the larger moment of inertia.",
+"a": [
+"hollow"
+]
+},
+{
+"p": "Pulling your arms in on a spinning stool makes your rotational kinetic energy ___.",
+"a": [
+"larger",
+"bigger",
+"increase"
+]
 }
 ],
-"exe": []
+"exe": [
+{
+"k": "try",
+"q": "Carousel: from rest, α = 0.060 rad/s^{2} for 8.0 s. Angular velocity after 8.0 s, in rad/s?",
+"n": 0.48,
+"u": "rad/s",
+"tol": 0.02,
+"sol": "ω = αt = 0.060·8.0 = **0.48 rad/s**.",
+"ref": "Lecture 09 · Rotational Motion · carousel 1"
+},
+{
+"k": "try",
+"q": "Same carousel, child 2.5 m from the centre. Linear speed after 8.0 s, in m/s?",
+"n": 1.2,
+"u": "m/s",
+"tol": 0.02,
+"sol": "v = rω = 2.5·0.48 = **1.2 m/s**.",
+"ref": "Lecture 09 · Rotational Motion · carousel 2"
+},
+{
+"k": "try",
+"q": "Same child: tangential acceleration, in m/s^{2}?",
+"n": 0.15,
+"u": "m/s²",
+"tol": 0.02,
+"sol": "a_{tan} = rα = 2.5·0.060 = **0.15 m/s^{2}**.",
+"ref": "Lecture 09 · Rotational Motion · carousel 3"
+},
+{
+"k": "try",
+"q": "Same child after 8.0 s: centripetal acceleration, in m/s^{2}?",
+"n": 0.576,
+"u": "m/s²",
+"tol": 0.02,
+"sol": "a_{R} = rω^{2} = 2.5·0.48^{2} = **0.58 m/s^{2}**.",
+"ref": "Lecture 09 · Rotational Motion · carousel 4"
+},
+{
+"k": "try",
+"q": "Same child after 8.0 s: total linear acceleration, in m/s^{2}?",
+"n": 0.595,
+"u": "m/s²",
+"tol": 0.02,
+"sol": "a = √(0.15^{2} + 0.576^{2}) = **0.60 m/s^{2}**.",
+"ref": "Lecture 09 · Rotational Motion · carousel 5"
+},
+{
+"k": "try",
+"q": "A centrifuge rotor goes from rest to 20 000 rpm in 30 s. Average angular acceleration, in rad/s^{2}?",
+"n": 69.8,
+"u": "rad/s²",
+"tol": 0.02,
+"sol": "ω = 20 000·2π/60 = 2094 rad/s → α = 2094/30 = **69.8 rad/s^{2}**.",
+"ref": "Lecture 09 · Rotational Motion · centrifuge (a)"
+},
+{
+"k": "try",
+"q": "Same centrifuge: how many revolutions during the 30 s?",
+"n": 5000,
+"u": "rev",
+"tol": 0.02,
+"sol": "θ = ½αt^{2} = ½·69.8·900 = 31 416 rad = **5000 rev** (= average speed 10 000 rpm × 0.5 min).",
+"ref": "Lecture 09 · Rotational Motion · centrifuge (b)"
+},
+{
+"k": "try",
+"q": "Compound wheel: F_{1} = 30 N acts downward at the left edge of the inner wheel (r_{1} = 5.0 dm); F_{2} = 35 N acts at the top of the outer wheel (r_{2} = 8.0 dm), pointing right and 20° above the horizontal. Net torque in N·m (counterclockwise positive)?",
+"n": -11.3,
+"u": "N·m",
+"tol": 0.03,
+"sol": "τ_{1} = +0.50·30 = +15.0 N·m (counterclockwise).\nτ_{2}: only the horizontal part has a lever arm at the top: −0.80·35·cos 20° = −26.3 N·m (clockwise).\nNet = **−11.3 N·m**, i.e. 11 N·m clockwise.",
+"h": "At the top of the wheel, only the horizontal component F·cos 20° makes torque.",
+"ref": "Lecture 09 · Rotational Motion · torque on a compound wheel"
+},
+{
+"k": "try",
+"q": "A 25.0 N force pulls a rope on a solid cylinder (5.00 kg, R = 0.45 m). It reaches 300 rpm in 1.54 s from rest; friction torque at the axle 0.90 N·m. Moment of inertia from this experiment, in kg·m^{2}?",
+"n": 0.507,
+"u": "kg·m²",
+"tol": 0.02,
+"sol": "α = (300·2π/60)/1.54 = 20.4 rad/s^{2}.\nτ_{net} = 25.0·0.45 − 0.90 = 10.35 N·m.\nI = τ/α = **0.507 kg·m^{2}** (theory ½MR^{2} = 0.506, it matches).",
+"ref": "Lecture 09 · Rotational Motion · moment of inertia by experiment"
+},
+{
+"k": "try",
+"q": "Moment of inertia of the same solid cylinder (5.00 kg, R_{0} = 0.45 m) about an axis along its edge, parallel to its central axis, in kg·m^{2}?",
+"n": 1.52,
+"u": "kg·m²",
+"tol": 0.02,
+"sol": "I = ½MR^{2} + MR^{2} = 1.5·5.00·0.45^{2} = **1.52 kg·m^{2}** (parallel-axis theorem, h = R_{0}).",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · determine the moment of inertia"
+},
+{
+"k": "mc",
+"q": "Solid aluminium sphere vs. hollow gold sphere, same mass and radius. Which has the bigger moment of inertia about its centre?",
+"o": [
+"Solid aluminium",
+"Hollow gold",
+"The same"
+],
+"c": 1,
+"w": "I = Σmr^{2}: in the hollow sphere all the mass sits at the largest r.",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · moment of inertia"
+},
+{
+"k": "try",
+"q": "A device needs 2.0 kW for 30 s. A solid flywheel (80 kg, R = 40 cm) stores the energy. Minimum speed, in rpm?",
+"n": 1308,
+"u": "rpm",
+"tol": 0.02,
+"sol": "E = P·t = 60 000 J. I = ½·80·0.40^{2} = 6.4 kg·m^{2}.\nω = √(2E/I) = √(18 750) = 136.9 rad/s = **1.3×10^{3} rpm** (1308 rpm).",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · flywheels"
+},
+{
+"k": "try",
+"q": "A solid cylinder (4.0 kg, r = 0.20 m) rolls without slipping down an incline 1.5 m high from rest. Total kinetic energy at the bottom, in J? (g = 9.8 m/s^{2})",
+"n": 58.8,
+"u": "J",
+"tol": 0.02,
+"sol": "All potential energy becomes kinetic: E = mgh = 4.0·9.8·1.5 = **58.8 J**.",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · cylinder rolling down an incline"
+},
+{
+"k": "try",
+"q": "Same cylinder: translational kinetic energy at the bottom, in J?",
+"n": 39.2,
+"u": "J",
+"tol": 0.02,
+"sol": "With I = ½mr^{2} and v = rω: E = ½mv^{2} + ¼mv^{2} = ¾mv^{2}. Translational part = ⅔E = **39.2 J**; rotational = 19.6 J. (The radius doesn't matter.)",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · cylinder rolling down an incline"
+},
+{
+"k": "mc",
+"q": "Standing on a rotating stool you pull your arms in (L conserved). Your rotational kinetic energy is…",
+"o": [
+"the same",
+"larger, because you rotate faster",
+"smaller, because I is smaller"
+],
+"c": 1,
+"w": "E = L^{2}/(2I): same L, smaller I → larger E. The extra energy is the work your arms do pulling the weights in.",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · angular momentum"
+},
+{
+"k": "try",
+"q": "A wheel (diameter 95 cm) accelerates uniformly from 100 rpm to 300 rpm in 5.2 s. Angular acceleration, in rad/s^{2}?",
+"n": 4.03,
+"u": "rad/s²",
+"tol": 0.02,
+"sol": "Δω = 200 rpm = 20.94 rad/s → α = 20.94/5.2 = **4.03 rad/s^{2}**.",
+"ref": "Exercise 04 · Momentum · 3"
+},
+{
+"k": "try",
+"q": "Same wheel, 2.6 s after it starts accelerating: radial (centripetal) acceleration of a point on the edge, in m/s^{2}?",
+"n": 208,
+"u": "m/s²",
+"tol": 0.02,
+"sol": "ω = 10.47 + 4.03·2.6 = 20.94 rad/s; a_{R} = ω^{2}r = 20.94^{2}·0.475 = **208 m/s^{2}**.",
+"ref": "Exercise 04 · Momentum · 3"
+},
+{
+"k": "try",
+"q": "Same wheel: tangential acceleration of a point on the edge, in m/s^{2}?",
+"n": 1.91,
+"u": "m/s²",
+"tol": 0.02,
+"sol": "a_{tan} = αr = 4.03·0.475 = **1.91 m/s^{2}** (constant).",
+"ref": "Exercise 04 · Momentum · 3"
+},
+{
+"k": "try",
+"q": "Wheel with r_{1} = 1.5 dm and r_{2} = 2.4 dm: F_{1} = 28 N downward at the left edge of the inner wheel, F_{3} = 18 N to the right at the top of the inner wheel, F_{2} = 38 N at the top of the outer wheel, 37° above horizontal to the right. Friction torque 0.32 N·m opposes the motion. Net torque in N·m (counterclockwise positive)?",
+"n": -5.46,
+"u": "N·m",
+"tol": 0.03,
+"sol": "τ_{1} = +0.15·28 = +4.20; τ_{3} = −0.15·18 = −2.70; τ_{2} = −0.24·38·cos 37° = −7.28 N·m.\nSum = −5.78 N·m (clockwise), so friction acts counterclockwise: +0.32.\nNet = **−5.5 N·m** (5.5 N·m clockwise).",
+"h": "Find the sense of rotation first, then let friction oppose it.",
+"ref": "Exercise 04 · Momentum · 4 (forces read from the figure)"
+},
+{
+"k": "try",
+"q": "Hammer throw: the 7.30 kg hammer starts from rest and is released at 28.0 m/s on a radius of 1.20 m after 4 full turns (uniform α). Angular acceleration, in rad/s^{2}?",
+"n": 10.8,
+"u": "rad/s²",
+"tol": 0.02,
+"sol": "ω = v/r = 23.3 rad/s; θ = 4·2π = 25.1 rad; α = ω^{2}/(2θ) = **10.8 rad/s^{2}**.",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · throwing a hammer (4 turns, as in the Giancoli example; the slide shows v_{4})"
+},
+{
+"k": "try",
+"q": "Same hammer just before release: net force on it, in N?",
+"n": 4770,
+"u": "N",
+"tol": 0.02,
+"sol": "a_{tan} = αr = 13.0 m/s^{2}; a_{R} = v^{2}/r = 653 m/s^{2}.\nF = m·√(a_{tan}^{2} + a_{R}^{2}) = 7.30·653.5 = **4.77 kN**.",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · throwing a hammer"
+}
+]
+},
+{
+"id": "p10",
+"t": "Damped and forced oscillations, resonance",
+"src": "Lecture · Angular Momentum and Forced Oscillations · Experiment Resonance (Pohl's pendulum)",
+"learn": [
+{
+"k": "read",
+"t": "Damped oscillation",
+"b": "A drag force F_{D} = −bv acts against the motion:\n> m·d^{2}x/dt^{2} + b·dx/dt + kx = 0\nFor weak damping the solution is an oscillation with an **exponentially shrinking amplitude**:\n> x = A·e^{−γt}·cos(ω't), γ = b/(2m), ω' = √(k/m − b^{2}/4m^{2})\n- The damped frequency ω' is a bit **smaller** than ω_{0} = √(k/m).\n- The envelope A·e^{−γt} decays: plotting **ln(amplitude) against t gives a straight line with slope −γ**. That is how the lab measures the damping."
+},
+{
+"k": "read",
+"t": "Three damping cases",
+"b": "With the damping ratio d = δ/ω_{0} (δ = γ, the abatement coefficient):\n|Case|Condition|Behaviour|\n|---|---|---|\n|**Underdamped**|d < 1|oscillates, amplitude decays as e^{−δt}|\n|**Critically damped**|d = 1|no oscillation, returns to rest **as fast as possible**|\n|**Overdamped**|d > 1|no oscillation, creeps back **more slowly** the larger δ|\n> Car shock absorbers aim at about critical damping."
+},
+{
+"k": "read",
+"t": "Forced oscillation and resonance",
+"b": "A periodic driving force (motor) makes the system oscillate at the **driving frequency** ω_{M}, with a phase lag γ.\n- **ω_{M} ≪ ω_{0}**: follows the motor in phase, amplitude ≈ static amplitude φ_{st}.\n- **ω_{M} ≈ ω_{0}**: **resonance**, the amplitude becomes large; phase lag π/2. At ω_{M} = ω_{0}: A = φ_{st}/(2d).\n- **ω_{M} ≫ ω_{0}**: cannot follow, tiny amplitude, phase lag π (opposite phase).\n- Without damping the resonance amplitude grows without limit. More damping → **lower and broader** peak; for d ≥ 1 there is no amplification at all.\n- The peak sits slightly **below** ω_{0}: ω_{R} = √(ω_{0}^{2} − 2δ^{2}), while the free damped frequency is ω_{D} = √(ω_{0}^{2} − δ^{2})."
+},
+{
+"k": "read",
+"t": "Pohl's pendulum (lab experiment)",
+"b": "A copper wheel on a spiral spring = **torsion pendulum**: J·φ'' + K·φ = 0 → ω_{0} = √(K/J). Rotational versions: torque M = −Kφ (Hooke), M = Jα (Newton).\n- **Damping**: an **eddy-current brake**. Two coils induce eddy currents in the copper wheel; their field opposes the coils' field, giving a friction torque proportional to the **velocity**. More coil current → more damping (expected δ ∝ I^{2}, hence the parabolic fit).\n- **Driving**: a motor; its speed is read from the motor **voltage** via a calibration line ω_{M}(U_{M}).\nTasks: measure T_{0} (10 periods, 3 times) → ω_{0}; record decaying amplitudes at 0.1, 0.25, 0.5, 1 A and fit ln φ vs t for δ; record resonance curves at 0.3, 0.6, 0.9 A."
+},
+{
+"k": "ex",
+"t": "Damping constant from two amplitudes",
+"q": "In the lab the amplitude falls from 18 to 9 scale units in 12 s. Find δ, and decide whether the motion is underdamped if T_{0} = 1.9 s.",
+"s": [
+"φ = φ_{0}e^{−δt} → ln(φ_{0}/φ) = δt.",
+"δ = ln(18/9)/12 s = 0.693/12 = 0.058 s^{−1}.",
+"ω_{0} = 2π/T_{0} = 3.31 s^{−1}.",
+"d = δ/ω_{0} = 0.017 ≪ 1 → **underdamped**, it keeps oscillating."
+],
+"a": "δ ≈ 0.058 1/s, d ≈ 0.02: underdamped."
+},
+{
+"k": "try",
+"q": "A damped oscillator's amplitude halves every 5.0 s. Damping constant γ in 1/s?",
+"n": 0.139,
+"u": "1/s",
+"tol": 0.02,
+"sol": "γ = ln 2 / 5.0 = **0.139 s^{−1}**.",
+"h": "e^{−γt} = ½"
+},
+{
+"k": "mc",
+"q": "Which damping returns a displaced system to rest fastest without overshooting?",
+"o": [
+"Underdamped",
+"Critically damped",
+"Overdamped",
+"Undamped"
+],
+"c": 1,
+"w": "Critical damping (d = 1) is the boundary: no oscillation, and the fastest return to rest. Overdamping is slower; underdamping overshoots."
+},
+{
+"k": "mc",
+"q": "You drive a pendulum far above its natural frequency. What do you observe?",
+"o": [
+"Large amplitude, in phase",
+"Small amplitude, about opposite phase (π)",
+"Resonance",
+"Amplitude equal to the static value"
+],
+"c": 1,
+"w": "Far above ω_{0} the system can't follow the drive: the amplitude falls like (ω_{0}/ω_{M})^{2} and the phase lag approaches π."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Plotting the logarithm of the amplitude of a damped oscillation against time gives…",
+"o": [
+"a parabola",
+"a straight line with slope −δ",
+"a sine curve",
+"a horizontal line"
+],
+"c": 1,
+"w": "φ = φ_{0}e^{−δt} → ln φ = ln φ_{0} − δt: a straight line whose slope is −δ."
+},
+{
+"k": "mc",
+"q": "Increasing the damping makes the resonance peak…",
+"o": [
+"higher and narrower",
+"lower and broader",
+"move to much higher frequency",
+"disappear only at d = 0"
+],
+"c": 1,
+"w": "More damping removes more energy each cycle: the peak gets lower and wider; for d ≥ 1 there is no peak at all."
+},
+{
+"k": "try",
+"q": "A torsion pendulum has T_{0} = 2.0 s. Natural angular frequency in 1/s?",
+"n": 3.14,
+"u": "1/s",
+"tol": 0.02,
+"sol": "ω_{0} = 2π/T_{0} = **3.14 s^{−1}**."
+},
+{
+"k": "mc",
+"q": "Why does the eddy-current brake act like friction proportional to velocity?",
+"o": [
+"The coils touch the wheel",
+"Faster wheel → larger induced current → larger opposing magnetic force",
+"The spring gets stiffer",
+"Air resistance grows"
+],
+"c": 1,
+"w": "A faster copper wheel induces bigger eddy currents, whose magnetic field opposes the coils more strongly, so the braking torque ∝ velocity."
+},
+{
+"k": "mc",
+"q": "At resonance (ω_{M} = ω_{0}) the phase lag between motor and pendulum is…",
+"o": [
+"0",
+"π/2",
+"π",
+"2π"
+],
+"c": 1,
+"w": "At ω_{M} = ω_{0} the pendulum lags the motor by π/2: the drive pushes in step with the velocity, which feeds in the most energy."
+}
+],
+"drill": [
+{
+"p": "Damping force: F_{D} = −b·___.",
+"a": [
+"v"
+]
+},
+{
+"p": "Damped amplitude decays as A·e^{−___t}.",
+"a": [
+"γ",
+"gamma",
+"δ",
+"delta"
+]
+},
+{
+"p": "γ = b / (2___).",
+"a": [
+"m"
+]
+},
+{
+"p": "Damping ratio d < 1: ___ case.",
+"a": [
+"underdamped",
+"underdamping"
+]
+},
+{
+"p": "d = 1: ___ damping.",
+"a": [
+"critical"
+]
+},
+{
+"p": "d > 1: ___ case.",
+"a": [
+"overdamped",
+"overdamping"
+]
+},
+{
+"p": "Driving at the natural frequency gives ___.",
+"a": [
+"resonance"
+]
+},
+{
+"p": "Torsion pendulum natural frequency: ω_{0} = √(K/___).",
+"a": [
+"J"
+]
+},
+{
+"p": "Pohl's pendulum is damped by an eddy-current ___.",
+"a": [
+"brake"
+]
+},
+{
+"p": "Motor speed is read via a calibration curve from the motor ___.",
+"a": [
+"voltage"
+]
+},
+{
+"p": "Far above resonance the phase lag is ___.",
+"a": [
+"π",
+"pi"
+]
+},
+{
+"p": "The amplitude at resonance is finite because of ___.",
+"a": [
+"damping",
+"friction"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "Preparatory exercise a): φ(t) = A sin(ω_{0}t) + B cos(ω_{0}t) with φ(0) = φ_{0} and φ'(0) = 0. What are A and B? (format A=…, B=…)",
+"a": [
+"A=0, B=φ0",
+"A=0,B=φ0",
+"A=0 B=φ0",
+"A=0, B=phi0",
+"A=0,B=phi0",
+"A=0 B=phi0",
+"A=0, B=φ_{0}",
+"A=0,B=φ_{0}"
+],
+"sol": "φ(0) = B = φ_{0}. φ'(t) = Aω_{0}cos − Bω_{0}sin → φ'(0) = Aω_{0} = 0 → **A = 0, B = φ_{0}**, so φ = φ_{0}cos(ω_{0}t).",
+"ref": "Experiment Resonance · preparatory exercise a"
+},
+{
+"k": "mc",
+"q": "Preparatory exercise b) asks you to show the resonance maximum lies at ω_{M}/ω_{0} = √(1 − 2d^{2}). What follows for d = 0.5?",
+"o": [
+"Peak exactly at ω_{0}",
+"Peak at about 0.71 ω_{0}",
+"No peak at all",
+"Peak above ω_{0}"
+],
+"c": 1,
+"w": "√(1 − 2·0.25) = √0.5 = 0.71. For d ≥ 1/√2 ≈ 0.71 there is no maximum above zero frequency.",
+"ref": "Experiment Resonance · preparatory exercise b"
+},
+{
+"k": "try",
+"q": "Lab: 10 periods take 19.2 s, 19.4 s and 19.0 s. Mean natural angular frequency ω_{0} in 1/s?",
+"n": 3.27,
+"u": "1/s",
+"tol": 0.02,
+"sol": "T_{0} = 19.2/10 = 1.92 s (mean). ω_{0} = 2π/1.92 = **3.27 s^{−1}**.",
+"ref": "Experiment Resonance · task 1 (practice numbers)"
+},
+{
+"k": "try",
+"q": "Lab: ln φ vs t gives a regression line with slope −0.085 1/s. Abatement coefficient δ, in 1/s?",
+"n": 0.085,
+"u": "1/s",
+"tol": 0.02,
+"sol": "ln φ = ln φ_{0} − δt, so **δ = −slope = 0.085 s^{−1}**.",
+"ref": "Experiment Resonance · task 2 (practice numbers)"
+},
+{
+"k": "mc",
+"q": "Why does the damping constant depend parabolically on the brake current?",
+"o": [
+"The spring heats up",
+"Eddy current ∝ B and braking force ∝ B·(induced current) ∝ B^{2}, and B ∝ I",
+"The motor voltage changes",
+"It doesn't; it is linear"
+],
+"c": 1,
+"ref": "Experiment Resonance · task 2 question",
+"w": "The induced current ∝ B·v and the braking force ∝ B × (induced current) ∝ B^{2}v. Since B ∝ coil current I, δ ∝ I^{2}."
+},
+{
+"k": "try",
+"q": "Damped spring: m = 0.50 kg, k = 200 N/m, b = 2.0 kg/s. Damped angular frequency ω' in 1/s?",
+"n": 19.9,
+"u": "1/s",
+"tol": 0.02,
+"sol": "ω' = √(k/m − b^{2}/4m^{2}) = √(400 − 4) = **19.9 s^{−1}** (vs ω_{0} = 20).",
+"ref": "Lecture · Angular Momentum and Forced Oscillations · damped harmonic motion (practice)"
+}
+]
+},
+{
+"id": "p11",
+"t": "Waves: speed, energy, reflection and refraction",
+"src": "Lecture 11 · Waves (Giancoli ch. 15)",
+"learn": [
+{
+"k": "read",
+"t": "What a wave is",
+"b": "A wave carries **energy** through a medium; the particles of the medium only oscillate around their positions (ripples on a pond: water moves up and down, the ring moves outwards).\nDescribing a periodic (sinusoidal) wave:\n- **amplitude** A (max displacement), **crest** and **trough**\n- **wavelength** λ (distance between crests)\n- **frequency** f and **period** T = 1/f\n> **v = λ·f**"
+},
+{
+"k": "read",
+"t": "Wave speed depends on the medium",
+"b": "> v = √(elastic force factor / inertial factor)\n|Wave|Speed|\n|---|---|\n|string under tension F_{T}, mass per length m/L|v = √(F_{T}/(m/L))|\n|longitudinal wave in a solid rod|v = √(E/ρ) (E = Young's modulus)|\n|sound in a fluid (gas, liquid)|v = √(B/ρ) (B = bulk modulus)|\nA hanging rope: tension grows towards the top (it carries more rope below), so a pulse **speeds up** as it climbs."
+},
+{
+"k": "read",
+"t": "Energy and intensity",
+"b": "- Energy carried by a wave **E ∝ A^{2}** (also ∝ f^{2}).\n- **Intensity** I = power / area (W/m^{2}).\n- A wave spreading in 3D from a point source is **spherical**: the same power spreads over 4πr^{2}, so\n> I ∝ 1/r^{2} → I_{2}/I_{1} = r_{1}^{2}/r_{2}^{2}\n- Amplitude then falls as 1/r (since I ∝ A^{2})."
+},
+{
+"k": "read",
+"t": "Reflection and refraction",
+"b": "Waves can be drawn as **rays** perpendicular to the wave fronts.\n- **Law of reflection**: angle of reflection = angle of incidence (both measured from the **normal**).\n- **Refraction**: entering a new medium, the speed and the wavelength change (f stays the same), so the ray bends:\n> sin θ_{r} / sin θ_{i} = v_{2} / v_{1}\n- Faster in the second medium → bends **away** from the normal. If sin θ_{r} would exceed 1 there is **total reflection**: critical angle sin θ_{c} = v_{1}/v_{2}."
+},
+{
+"k": "ex",
+"t": "Bat echolocation (lecture)",
+"q": "A bat emits a 40 kHz pulse; the echo returns after 12 ms. Air: B = 1.42×10^{5} Pa, ρ = 1.20 kg/m^{3}. Speed of sound, distance to the insect, wavelength?",
+"s": [
+"v = √(B/ρ) = √(1.42×10^{5}/1.20) = 344 m/s.",
+"The sound travels there and back: d = v·t/2 = 344·0.006 = 2.06 m.",
+"λ = v/f = 344/40 000 = 8.6×10^{−3} m = 8.6 mm."
+],
+"a": "344 m/s, 2.1 m, 8.6 mm."
+},
+{
+"k": "try",
+"q": "A rope (14 m, 0.80 kg) is pulled with 150 N. How long does a pulse take to travel its length, in s?",
+"n": 0.273,
+"u": "s",
+"tol": 0.02,
+"sol": "μ = 0.80/14 = 0.0571 kg/m; v = √(150/0.0571) = 51.2 m/s; t = 14/51.2 = **0.27 s**.",
+"h": "v = √(F_{T}/μ)"
+},
+{
+"k": "try",
+"q": "An earthquake wave has intensity 1.0 MW/m^{2} at 100 km. Intensity at 400 km, in kW/m^{2}?",
+"n": 62.5,
+"u": "kW/m²",
+"tol": 0.02,
+"sol": "I ∝ 1/r^{2}: 1.0 MW/m^{2}·(100/400)^{2} = 1/16 MW/m^{2} = **62.5 kW/m^{2}**."
+},
+{
+"k": "mc",
+"q": "A wave goes into a medium where it travels faster. Its ray bends…",
+"o": [
+"towards the normal",
+"away from the normal",
+"not at all",
+"back into the first medium always"
+],
+"c": 1,
+"w": "sin θ_{r}/sin θ_{i} = v_{2}/v_{1} > 1 when the wave speeds up, so θ_{r} > θ_{i}: the ray bends away from the normal."
+}
+],
+"quiz": [
+{
+"k": "try",
+"q": "A wave has f = 50 Hz and λ = 4.0 m. Speed in m/s?",
+"n": 200,
+"u": "m/s",
+"tol": 0.01,
+"sol": "v = λf = **200 m/s**."
+},
+{
+"k": "mc",
+"q": "If the amplitude of a wave doubles, the energy it carries…",
+"o": [
+"doubles",
+"quadruples",
+"halves",
+"stays the same"
+],
+"c": 1,
+"w": "Energy ∝ A^{2}: doubling A gives 2^{2} = 4 times the energy."
+},
+{
+"k": "mc",
+"q": "A pulse travels up a heavy rope hanging from the ceiling. Its speed…",
+"o": [
+"increases",
+"stays the same",
+"decreases"
+],
+"c": 0,
+"w": "Higher up, the rope carries more weight below it, so tension (and v = √(F_{T}/μ)) increases."
+},
+{
+"k": "try",
+"q": "Sound in water: B = 2.2×10^{9} Pa, ρ = 1000 kg/m^{3}. Speed in m/s?",
+"n": 1483,
+"u": "m/s",
+"tol": 0.02,
+"sol": "v = √(2.2×10^{9}/1000) = **1.48×10^{3} m/s**."
+},
+{
+"k": "mc",
+"q": "When a wave passes into another medium, which quantity stays the same?",
+"o": [
+"speed",
+"wavelength",
+"frequency",
+"direction"
+],
+"c": 2,
+"w": "The frequency is set by the source, so it stays the same; speed and wavelength change with the medium (v = λf)."
+}
+],
+"drill": [
+{
+"p": "Wave speed: v = λ·___.",
+"a": [
+"f"
+]
+},
+{
+"p": "Period and frequency: T = 1/___.",
+"a": [
+"f"
+]
+},
+{
+"p": "Highest point of a wave: ___.",
+"a": [
+"crest"
+]
+},
+{
+"p": "Lowest point of a wave: ___.",
+"a": [
+"trough"
+]
+},
+{
+"p": "Wave on a string: v = √(F_{T} / (m/___)).",
+"a": [
+"L"
+]
+},
+{
+"p": "Sound in a fluid: v = √(___/ρ).",
+"a": [
+"B"
+]
+},
+{
+"p": "Longitudinal wave in a solid rod: v = √(___/ρ).",
+"a": [
+"E"
+]
+},
+{
+"p": "Energy of a wave ∝ amplitude ___.",
+"a": [
+"squared",
+"^2",
+"2"
+]
+},
+{
+"p": "Intensity = power per ___.",
+"a": [
+"area"
+]
+},
+{
+"p": "Spherical wave: intensity ∝ 1/r^{___}.",
+"a": [
+"2"
+]
+},
+{
+"p": "Angle of reflection equals angle of ___.",
+"a": [
+"incidence"
+]
+},
+{
+"p": "Angles are measured from the ___ to the surface.",
+"a": [
+"normal"
+]
+},
+{
+"p": "Refraction: sin θ_{r} / sin θ_{i} = v_{2} / ___.",
+"a": [
+"v1",
+"v_1",
+"v_{1}"
+]
+},
+{
+"p": "When a wave changes medium, its ___ stays constant.",
+"a": [
+"frequency"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "Bat: speed of sound from B = 1.42×10^{5} Pa and ρ = 1.20 kg/m^{3}, in m/s?",
+"n": 344,
+"u": "m/s",
+"tol": 0.01,
+"sol": "v = √(B/ρ) = **344 m/s**.",
+"ref": "Lecture 11 · echolocation"
+},
+{
+"k": "try",
+"q": "Bat: the echo returns 12 ms after the pulse. Distance to the insect, in m?",
+"n": 2.06,
+"u": "m",
+"tol": 0.02,
+"sol": "d = v·t/2 = 344·0.006 = **2.06 m**.",
+"ref": "Lecture 11 · echolocation"
+},
+{
+"k": "try",
+"q": "Bat: wavelength of the 40 kHz pulse, in mm?",
+"n": 8.6,
+"u": "mm",
+"tol": 0.02,
+"sol": "λ = 344/40 000 = **8.6 mm**.",
+"ref": "Lecture 11 · echolocation"
+},
+{
+"k": "try",
+"q": "Rope pulled with 150 N, 14 m long, 0.80 kg: travel time of a pulse, in s?",
+"n": 0.273,
+"u": "s",
+"tol": 0.02,
+"sol": "v = 51.2 m/s → t = **0.27 s**.",
+"ref": "Lecture 11 · wave on a string"
+},
+{
+"k": "try",
+"q": "Earthquake: 1.0 MW/m^{2} at 100 km. Intensity at 400 km, in MW/m^{2}?",
+"n": 0.0625,
+"u": "MW/m²",
+"tol": 0.02,
+"sol": "(100/400)^{2} = 1/16 → **0.0625 MW/m^{2}**.",
+"ref": "Lecture 11 · earthquake intensity"
+},
+{
+"k": "try",
+"q": "A surface wave (f = 0.60 Hz) moves the ground up and down. Minimum amplitude so that you lose contact with the ground, in m? (g = 9.8 m/s^{2})",
+"n": 0.69,
+"u": "m",
+"tol": 0.02,
+"sol": "You lift off when the ground's downward acceleration exceeds g: a_{max} = ω^{2}A = g → A = 9.8/(2π·0.60)^{2} = **0.69 m**.",
+"h": "Maximum acceleration in SHM is ω^{2}A.",
+"ref": "Lecture 11 · surface wave"
+},
+{
+"k": "try",
+"q": "An earthquake wave crosses a rock boundary where its speed rises from 5.0 to 7.1 km/s. It hits at 26°. Angle of refraction, in degrees?",
+"n": 38.5,
+"u": "°",
+"tol": 0.01,
+"sol": "sin θ_{r} = (7.1/5.0)·sin 26° = 0.622 → **θ_{r} = 38°** (38.5°).",
+"ref": "Lecture 11 · refraction of an earthquake wave"
+},
+{
+"k": "try",
+"q": "Fishing: sound speeds 343 m/s (air) and 1440 m/s (water). Critical angle for sound going from air into water, in degrees?",
+"n": 13.8,
+"u": "°",
+"tol": 0.02,
+"sol": "sin θ_{c} = 343/1440 = 0.238 → **θ_{c} = 13.8°**. Steeper rays (closer to the normal) enter the water.",
+"ref": "Lecture 11 · fishing"
+},
+{
+"k": "try",
+"q": "Fishing (continued): if the fisherman's mouth is 1.8 m above the bank, how far from the water's edge must he stand so no sound enters the water, in m?",
+"n": 0.44,
+"u": "m",
+"tol": 0.03,
+"sol": "Sound hitting the water at the edge has tan θ_{i} = x/1.8. No transmission needs θ_{i} > θ_{c}: x > 1.8·tan 13.8° = **0.44 m**.",
+"ref": "Lecture 11 · fishing (height 1.8 m assumed, as in Giancoli)"
+}
+]
 }
 ]
 }

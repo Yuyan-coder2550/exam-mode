@@ -1,0 +1,175 @@
+{
+"papers": [
+{
+"id": "bio-format-1",
+"subj": "biology",
+"title": "Microbiology · exam-format practice",
+"source": "question formats of the Moodle demonstration exam; content from your lectures",
+"minutes": 30,
+"questions": [
+{
+"k": "multi",
+"q": "Please tick all statements about prokaryotic cell structure that are correct.",
+"o": [
+"Gram-positive bacteria have a thick peptidoglycan layer.",
+"Archaeal membrane lipids are built from fatty acids.",
+"Lipopolysaccharide (LPS) is part of the outer membrane of Gram-negative bacteria.",
+"Peritrichous bacteria have one single polar flagellum.",
+"None of them is correct."
+],
+"c": [
+0,
+2
+],
+"w": "Archaeal lipids are built from **isoprene** units (bacteria: fatty acids). **Peritrichous** = flagella all over the cell; one polar flagellum = monotrichous.",
+"marks": 5,
+"topic": "b2"
+},
+{
+"k": "multi",
+"q": "Please tick all statements about microbial metabolism types that are correct.",
+"o": [
+"Cyanobacteria are photoautotrophs.",
+"Nitrifying bacteria are chemolithoautotrophs.",
+"Heterotrophs take their carbon from CO_{2}.",
+"Chemoorganotrophs gain energy from inorganic chemicals.",
+"None of them is correct."
+],
+"c": [
+0,
+1
+],
+"w": "Heterotrophs use **organic** carbon (autotrophs use CO_{2}). Chemo**organo**trophs use **organic** chemicals; inorganic = chemolithotrophs.",
+"marks": 5,
+"topic": "b3"
+},
+{
+"k": "multi",
+"q": "Please tick all statements about measuring microbial growth that are correct.",
+"o": [
+"In the lag phase, cells adapt but hardly divide.",
+"Turbidity is usually measured at 600 nm.",
+"OD readings stay reliable up to about 3.0.",
+"In the stationary phase, cell division and cell death are in balance.",
+"None of them is correct."
+],
+"c": [
+0,
+1,
+3
+],
+"w": "OD readings are only reliable up to about **0.8**: dilute denser samples.",
+"marks": 5,
+"topic": "b8"
+},
+{
+"k": "multi",
+"q": "Please tick all statements about killing microorganisms that are correct.",
+"o": [
+"Autoclaving works at 121 °C.",
+"Disinfection eliminates all microbes including spores.",
+"The D-value is the time needed for a 10-fold reduction.",
+"Antiseptics are safe to use on living tissue.",
+"None of them is correct."
+],
+"c": [
+0,
+2,
+3
+],
+"w": "Eliminating **everything including spores** is **sterilisation**. Disinfection only inactivates pathogens.",
+"marks": 5,
+"topic": "b9"
+},
+{
+"k": "try",
+"q": "**Correct the error.** Koch's postulates require that the suspected microbe can be grown in mixed culture.\n\nIf the sentence contains an error, type the corrected word(s). If not, type *correct*.",
+"a": [
+"pure"
+],
+"sol": "Wrong: *mixed* → **pure** culture.",
+"marks": 2,
+"topic": "b1"
+},
+{
+"k": "try",
+"q": "**Correct the error.** Bacteria and Archaea are usually compared by sequencing their 18S rRNA.\n\nIf the sentence contains an error, type the corrected word(s). If not, type *correct*.",
+"a": [
+"16S",
+"16 S",
+"16"
+],
+"sol": "Wrong: *18S* → **16S** rRNA (18S is used for Eukarya).",
+"marks": 2,
+"topic": "b4"
+},
+{
+"k": "try",
+"q": "**Correct the error.** Louis Pasteur's swan-neck flask experiments disproved spontaneous generation.\n\nIf the sentence contains an error, type the corrected word(s). If not, type *correct*.",
+"a": [
+"correct"
+],
+"sol": "**correct**.",
+"marks": 2,
+"topic": "b1"
+},
+{
+"k": "try",
+"q": "**Correct the error.** UV light kills microorganisms mainly by damaging their cell wall.\n\nIf the sentence contains an error, type the corrected word(s). If not, type *correct*.",
+"a": [
+"DNA"
+],
+"sol": "Wrong: *cell wall* → **DNA**.",
+"marks": 2,
+"topic": "b9"
+},
+{
+"k": "try",
+"q": "**Correct the error.** The generation time is G = t / n, where n is the number of generations in time t.\n\nIf the sentence contains an error, type the corrected word(s). If not, type *correct*.",
+"a": [
+"correct"
+],
+"sol": "**correct**.",
+"marks": 2,
+"topic": "b8"
+},
+{
+"k": "try",
+"q": "**Correct the error.** Gram-negative bacteria stain purple in the Gram stain.\n\nIf the sentence contains an error, type the corrected word(s). If not, type *correct*.",
+"a": [
+"pink",
+"red",
+"pink/red"
+],
+"sol": "Wrong: *purple* → **pink** (Gram-positive bacteria stain purple).",
+"marks": 2,
+"topic": "b2"
+},
+{
+"k": "try",
+"q": "A culture grows from 1.0×10^{3} to 1.0×10^{6} cells/mL in 4.0 h of exponential growth. Generation time in minutes?",
+"n": 24.1,
+"u": "min",
+"tol": 0.03,
+"sol": "n = 3.3·log(10^{6}/10^{3}) = 3.3·3 ≈ 9.97 generations. G = 240 min / 9.97 = **24 min**.",
+"marks": 3,
+"topic": "b8"
+},
+{
+"k": "open",
+"q": "**Statement:** Microorganisms are not relevant for plants. Do you agree? Explain in 2–3 sentences.",
+"model": "**Disagree.** Microorganisms are essential for plants: nitrogen-fixing bacteria (e.g. *Azotobacter*, rhizobia in root nodules) and nitrifiers (NH_{3} → NO_{2}^{−} → NO_{3}^{−}) provide the nitrogen plants take up, mycorrhizal fungi improve water and phosphate uptake, and decomposers recycle nutrients from dead material. Microbes can also be plant pathogens. So they matter a great deal, both positively and negatively.",
+"marks": 5,
+"topic": "b5"
+},
+{
+"k": "open",
+"q": "**Statement:** An OD_{600} of 2.5 can be converted straight into a cell number with your standard curve. Do you agree? Explain in 2–3 sentences.",
+"model": "**Disagree.** OD readings are only linear (reliable) up to about 0.8, because at high density light is scattered several times. Dilute the sample (e.g. 1:5) so the reading falls in the linear range, read the cell number from the standard curve, then multiply by the dilution factor.",
+"marks": 5,
+"topic": "b8"
+}
+]
+}
+]
+}

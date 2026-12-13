@@ -1,13 +1,14 @@
 /* Exam Mode service worker: works offline, and picks up new lessons when online.
    Bump VERSION whenever you change any file, so phones pick up the new app. */
-const VERSION = "v2";
+const VERSION = "v3";
 const APP = "exam-app-" + VERSION;
 const FONTS = "exam-fonts";
 const FILES = [
   "./", "index.html", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png",
   "content/manifest.json", "content/chemistry.json", "content/biology.json",
-  "content/physics.json", "content/maths.json", "content/r.json"
+  "content/physics.json", "content/maths.json", "content/r.json",
+  "content/law.json", "content/business.json", "content/pm.json", "content/ic.json", "content/papers.json"
 ];
 
 self.addEventListener("install", e => {

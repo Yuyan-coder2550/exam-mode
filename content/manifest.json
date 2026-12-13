@@ -1,8 +1,8 @@
 {
 "examDefault": "2027-02-10",
 "examWindow": "10–26 Feb 2027",
-"revisionStart": "2027-02-01",
-"updateNote": "Content is built from your Google Drive course folders. New lecture slides are checked every week and added as new topics.",
+"revisionStart": "2027-01-25",
+"updateNote": "Content is built from your Google Drive course folders. New lecture slides are checked twice a week and added as new topics. Past papers go in the Drive folder \"Practice exams\".",
 "subjects": [
 {
 "id": "chemistry",
@@ -18,7 +18,9 @@
 "short": "Biology",
 "sym": "Bi",
 "color": "#2a9d58",
-"file": "content/biology.json"
+"file": "content/biology.json",
+"examInfo": "Graded exam: 1 h cell biology + 1 h microbiology, an electronic exam in the PC pools (check your password works on a German keyboard). Microbiology uses multi-response questions (each wrong tick costs points, minimum 0: tick only what you're sure of), \"correct the error\" questions (type the corrected word or exactly \"correct\", spelling matters) and short explanations. One of the student-written questions will be in the exam. Practise the format under Practice exams. Precise wording matters a lot: spelling is now marked strictly in Biology (no near-misses accepted).",
+"strict": true
 },
 {
 "id": "physics",
@@ -26,7 +28,9 @@
 "short": "Physics",
 "sym": "Ph",
 "color": "#3a6ff7",
-"file": "content/physics.json"
+"file": "content/physics.json",
+"paperExe": true,
+"examInfo": "Bioengineering Physics I (BE 1 4212): graded written exam + lab certificate. The equation sheet \"Equations (BE 03 – 2026)\" lists the formulas: you must know what each symbol means and when to use it. Word from students: the professor usually takes exam questions from the Giancoli textbook (Physics for Scientists & Engineers), so practise its end-of-chapter problems for chapters 1–15. Practice papers here are built mostly from the Giancoli-style lecture examples and exercise sheets."
 },
 {
 "id": "maths",
@@ -34,7 +38,9 @@
 "short": "Maths",
 "sym": "Ma",
 "color": "#7b4dff",
-"file": "content/maths.json"
+"file": "content/maths.json",
+"paperExe": true,
+"examInfo": "Mathematics (Dr. Peter Henselder): graded written exam. Built from Problem Sets 1–6, the handouts and the textbook sections in your Drive. Calculus (limits, derivatives, integrals, series) is in the module handbook too and is added once its material is in Drive. Word from students: the professor usually takes exam questions from the exercise sheets he hands out, so the Exercises tab is your main exam training. Practice papers here are built mostly from those sheets."
 },
 {
 "id": "r",
@@ -64,17 +70,8 @@
 "short": "Law",
 "sym": "Lw",
 "color": "#b5850b",
-"batch": "batch 3",
-"examInfo": "see module handbook",
-"sources": [
-"1 – Slides 1–3",
-"2 – Slides 4–5",
-"3 – Slides 6–7",
-"5 – Slides 8–10",
-"6 – Slides 11–15",
-"7.1 – Slides 16–18",
-"7.2 – Patent Law Overview (17 Nov 2026)"
-]
+"examInfo": "written classroom test at the end of term, shared with Basic Economic Sciences (120 min in total for the module). Only the course materials are examined; no mock exam is offered. 12, 19 and 26 Jan are revision classes; no class on 5 Jan.",
+"file": "content/law.json"
 },
 {
 "id": "business",
@@ -82,17 +79,8 @@
 "short": "Business",
 "sym": "Ec",
 "color": "#d6336c",
-"batch": "batch 3",
-"examInfo": "see module handbook",
-"sources": [
-"Lecture 1",
-"Lecture 2",
-"Lecture 3",
-"Lecture 4",
-"Lecture 5",
-"Lecture 6",
-"Lecture 7"
-]
+"examInfo": "written exam in the exam weeks (10–26 Feb, TBC), 60% of the module grade (Economic Sciences & Law). About 30% calculations and 70% open-ended / single-choice questions (format still TBC).",
+"file": "content/business.json"
 },
 {
 "id": "pm",
@@ -100,17 +88,17 @@
 "short": "Proj. Mgmt",
 "sym": "Pm",
 "color": "#5f6b7a",
-"batch": "batch 3",
-"examInfo": "see module handbook",
-"sources": [
-"Project Management BE 01",
-"BE 02",
-"BE 03",
-"BE 04",
-"BE 05",
-"BE 06",
-"BE 07"
-]
+"examInfo": "Part 1 (Prof. Friedrich): to pass, your group develops and presents a project plan (intermediate presentation of the project structure, final presentation in January). Part 2 is Cross Cultural Competence. The topics below are the tools you need for the plan and any written questions.",
+"file": "content/pm.json"
+},
+{
+"id": "ic",
+"name": "Intercultural Competence",
+"short": "Intercultural",
+"sym": "Ic",
+"color": "#a0522d",
+"file": "content/ic.json",
+"examInfo": "Part of the International Project Management module (BE, semester 1): a certificate under §§ 14 and 20 of the general exam regulations. The handbook lists Hofstede, Trompenaars, company cultures and negotiation methods. Exam form for this part is not stated yet: ask in the seminar."
 }
 ],
 "events": [
@@ -171,14 +159,17 @@
 "text": "Bio lab Unit 4 II + Unit 6"
 },
 {
+"date": "2027-01-25",
+"subj": "maths",
+"text": "Practice exam period starts: one exam-style paper a day until 10 Feb",
+"prep": "All topics should be finished by now."
+},
+{
 "date": "2027-01-27",
 "subj": "biology",
 "text": "Bio lab student task (mandatory)"
-},
-{
-"date": "2027-02-01",
-"subj": "chemistry",
-"text": "Revision week starts: one mock exam a day"
 }
-]
+],
+"practiceStart": "2027-01-25",
+"practiceEnd": "2027-02-10"
 }

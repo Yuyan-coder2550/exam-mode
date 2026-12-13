@@ -1,0 +1,1227 @@
+{
+"id": "ic",
+"name": "Intercultural Competence",
+"short": "Intercultural",
+"color": "#a0522d",
+"examInfo": "Part of the International Project Management module (BE, semester 1): a certificate under §§ 14 and 20 of the general exam regulations. The handbook lists Hofstede, Trompenaars, company cultures and negotiation methods. Exam form for this part is not stated yet: ask in the seminar.",
+"topics": [
+{
+"id": "ic1",
+"t": "What intercultural competence is",
+"src": "Seminar 1 · Introduction to Intercultural Competence",
+"learn": [
+{
+"k": "read",
+"t": "Definition and why it matters",
+"b": "**Intercultural competence** = the ability to communicate **effectively and appropriately** with people of other cultures (also called **cultural intelligence**).\nWhy it matters, especially for global project managers:\n- enhances **team collaboration** and **project success**\n- **reduces misunderstandings and conflicts**\n> Effective = you reach your goal. Appropriate = the other side finds your behaviour acceptable. You need both."
+},
+{
+"k": "read",
+"t": "Three components",
+"b": "|Component|Meaning|\n|---|---|\n|**Knowledge**|understanding cross-cultural principles|\n|**Mindfulness**|being aware of cultural differences *and* similarities|\n|**Behavioural skills**|adapting communication and behaviour to the cultural context|\nKnowing about a culture is not enough: you must notice what is happening (mindfulness) and then actually adapt (behaviour)."
+},
+{
+"k": "read",
+"t": "Global mindset and awareness",
+"b": "A **global mindset** means:\n- open-mindedness and flexibility\n- awareness of global issues and diversity\n- the ability to integrate diverse perspectives\nIt rests on two kinds of awareness:\n- **Self-awareness**: understanding your own cultural preferences; reflecting on your values, attitudes and behaviours.\n- **Other-awareness**: understanding the values, attitudes, beliefs and behaviours of others; recognising and respecting cultural differences.\n> You can only spot a difference if you know your own \"normal\" first."
+},
+{
+"k": "read",
+"t": "Cultural knowledge, cross-cultural skills and frameworks",
+"b": "- **Cultural knowledge**: social and business cultures; norms, practices and communication styles.\n- **Cross-cultural skills**: effective communication, conflict resolution, building trust and relationships.\nModels for understanding cultures named in the seminar:\n- **Hofstede's cultural dimensions** (1980, Dutch researcher Geert Hofstede, based on value differences inside **IBM**)\n- **Trompenaars' seven dimensions of culture**\nApplying a framework: analyse **your own** culture with the model → compare and contrast with others → **adapt** your approach."
+},
+{
+"k": "mc",
+"q": "A German project manager knows Japanese business etiquette well but still interrupts her Japanese partners in meetings without noticing. Which component is she missing?",
+"o": [
+"Knowledge",
+"Mindfulness",
+"Cultural intelligence is not relevant here",
+"Global issues awareness"
+],
+"c": 1,
+"w": "She has the knowledge, but she is not aware of what happens in the moment. Mindfulness comes before adapting behaviour."
+},
+{
+"k": "mc",
+"q": "Which is part of a global mindset according to the seminar?",
+"o": [
+"Applying your home country's rules everywhere",
+"Open-mindedness and flexibility",
+"Avoiding foreign team members",
+"Memorising country statistics"
+],
+"c": 1,
+"w": "The seminar's global mindset = open-mindedness and flexibility, awareness of global issues and diversity, integrating diverse perspectives."
+},
+{
+"k": "mc",
+"q": "Hofstede's data originally came from…",
+"o": [
+"university students in 50 countries",
+"employees of IBM in different countries",
+"diplomats at the UN",
+"a survey of project managers"
+],
+"c": 1,
+"w": "Hofstede (1980) studied value differences between IBM employees in different countries."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Intercultural competence is best defined as…",
+"o": [
+"speaking several languages",
+"communicating effectively and appropriately with people of other cultures",
+"living abroad for a year",
+"knowing Hofstede's scores"
+],
+"c": 1,
+"w": "The seminar's definition: communicating effectively and appropriately with people of other cultures (cultural intelligence). Languages alone are not enough."
+},
+{
+"k": "mc",
+"q": "\"Reflecting on your own values, attitudes and behaviours\" describes…",
+"o": [
+"other-awareness",
+"self-awareness",
+"behavioural skills",
+"transculturality"
+],
+"c": 1,
+"w": "Self-awareness = knowing your own cultural preferences, values and behaviours. Other-awareness is about understanding others."
+},
+{
+"k": "mc",
+"q": "Which is a cross-cultural *skill* (not knowledge)?",
+"o": [
+"Knowing norms of business culture",
+"Conflict resolution",
+"Knowing communication styles",
+"Knowing social cultures"
+],
+"c": 1,
+"w": "Conflict resolution is something you do (a skill). Knowing norms and communication styles is cultural knowledge."
+},
+{
+"k": "try",
+"q": "In which year did Hofstede publish his cultural dimensions theory? (as given in the seminar)",
+"a": [
+"1980"
+],
+"sol": "**1980**."
+},
+{
+"k": "mc",
+"q": "What is the correct order for applying a cultural framework?",
+"o": [
+"Adapt → compare → analyse yourself",
+"Analyse your own culture → compare with others → adapt your approach",
+"Compare others → ignore your own → adapt",
+"Adapt first, then analyse"
+],
+"c": 1,
+"w": "You first analyse your own culture with a model, then compare it with other cultures, and then adapt your approach."
+}
+],
+"drill": [
+{
+"p": "Intercultural competence is also called cultural ___.",
+"a": [
+"intelligence"
+]
+},
+{
+"p": "Intercultural competence reduces misunderstandings and ___.",
+"a": [
+"conflicts",
+"conflict"
+]
+},
+{
+"p": "Component 1: ___ (understanding cross-cultural principles).",
+"a": [
+"knowledge"
+]
+},
+{
+"p": "Component 2: ___ (being aware of differences and similarities).",
+"a": [
+"mindfulness"
+]
+},
+{
+"p": "Component 3: behavioural ___ (adapting communication and behaviour).",
+"a": [
+"skills"
+]
+},
+{
+"p": "A global ___ = open-mindedness, awareness of diversity, integrating perspectives.",
+"a": [
+"mindset"
+]
+},
+{
+"p": "Understanding your own cultural preferences: ___-awareness.",
+"a": [
+"self"
+]
+},
+{
+"p": "Understanding others' values and beliefs: ___-awareness.",
+"a": [
+"other"
+]
+},
+{
+"p": "Hofstede investigated value differences inside the company ___.",
+"a": [
+"IBM"
+]
+},
+{
+"p": "Geert Hofstede was a ___ researcher.",
+"a": [
+"Dutch"
+]
+},
+{
+"p": "Trompenaars' model has ___ dimensions of culture.",
+"a": [
+"seven",
+"7"
+]
+},
+{
+"p": "Building trust and relationships is a cross-cultural ___.",
+"a": [
+"skill"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Why is intercultural competence called \"essential for global project managers\" in the seminar?",
+"o": [
+"Because PMs must translate documents",
+"Because it improves team collaboration and project success and reduces conflict in diverse teams",
+"Because it is a legal requirement",
+"Because it replaces project planning"
+],
+"c": 1,
+"ref": "Seminar 1 · importance",
+"w": "Global PMs lead diverse teams: intercultural competence improves collaboration and project success and reduces misunderstandings and conflict."
+},
+{
+"k": "mc",
+"q": "Which statement mixes up knowledge and behaviour?",
+"o": [
+"Knowing that indirect feedback is common in Japan is knowledge",
+"Rephrasing your criticism as a question for a Japanese colleague is a behavioural skill",
+"Noticing your colleague went silent is mindfulness",
+"Knowing Hofstede's dimensions is a behavioural skill"
+],
+"c": 3,
+"ref": "Seminar 1 · components",
+"w": "Knowing a framework is knowledge, not a behavioural skill. Behaviour = actually adapting how you communicate and act."
+}
+]
+},
+{
+"id": "ic2",
+"t": "Hofstede's six cultural dimensions",
+"src": "Seminar 1 · Introduction to Intercultural Competence · Seminar 2 (\"Lecture 4: Cultural Dimension of Project Management & Communication Strategies\")",
+"learn": [
+{
+"k": "read",
+"t": "The six dimensions",
+"b": "Hofstede's framework compares **national cultures**: how business, etiquette and communication differ across countries.\n1. **Power distance** (PDI)\n2. **Individualism vs. collectivism**\n3. **Uncertainty avoidance** (UAI)\n4. **Masculinity vs. femininity** (motivation towards achievement and success)\n5. **Long-term vs. short-term orientation**\n6. **Indulgence vs. restraint**\n> Memory hook: **P-I-U-M-L-I** → \"Power, I, Uncertainty, Masculinity, Long-term, Indulgence\"."
+},
+{
+"k": "read",
+"t": "1 · Power distance",
+"b": "The degree to which **less powerful members** of organisations **accept and expect** that power is distributed unequally.\n|High power distance|Low power distance|\n|---|---|\n|hierarchical structures|flat structures|\n|centralised decisions|decentralised decisions, participative management|\n|limited upward communication|open, direct communication|\n|high respect for rank and authority; accepts inequity, bureaucracy|emphasis on distributing power|\n|Malaysia, Mexico, India|Denmark, Sweden, New Zealand|\nFamily example: in high-PD cultures children obey parents without questioning; in low-PD cultures they may argue and challenge."
+},
+{
+"k": "read",
+"t": "2 · Individualism vs. collectivism",
+"b": "How strongly people are integrated into groups.\n|Individualism|Collectivism|\n|---|---|\n|personal achievement and rights; self and immediate family first|goals and well-being of the group come first; self-image = \"**We**\"|\n|individual accountability|group accountability|\n|**direct** communication|**indirect** communication, group harmony|\n|USA, UK, Australia|China, Japan, South Korea|"
+},
+{
+"k": "read",
+"t": "3 · Uncertainty avoidance",
+"b": "How far members of a culture feel **threatened by ambiguous or unknown situations** and create rules and institutions to avoid them.\n|High UAI|Low UAI|\n|---|---|\n|low tolerance for ambiguity and risk|high tolerance; the unknown is openly accepted|\n|detailed planning, risk management, clear rules, structure|flexibility and adaptability in execution|\n|resistance to change and innovation|encourages innovation and change|\n|Greece, Portugal, Japan|Singapore, Denmark, Sweden|"
+},
+{
+"k": "read",
+"t": "4 · Masculinity vs. femininity",
+"b": "Also called **motivation towards achievement and success** or gender role differentiation.\n- High **femininity**: traditional feminine values (care, quality of life) are highly valued, e.g. better maternity benefits and accessible childcare.\n- Low femininity score (in the seminar's wording): more women in leadership roles and more female entrepreneurship.\n> Masculine cultures are driven by competition and achievement; feminine cultures by caring and quality of life."
+},
+{
+"k": "read",
+"t": "5 · Long-term vs. short-term orientation",
+"b": "The society's **time horizon**.\n|Short-term orientation|Long-term orientation|\n|---|---|\n|keeping **tradition**, steadfastness|**adapting** traditions to new challenges|\n|quick results, short projects with immediate benefits|long-term planning, perseverance, **thrift**|\n|decisions favour immediate gains|decisions consider future implications and sustainability|\n|USA, Canada, Australia|China, Japan, South Korea|"
+},
+{
+"k": "read",
+"t": "6 · Indulgence vs. restraint",
+"b": "How societies control **impulses and desires**.\n|Indulgence|Restraint|\n|---|---|\n|relatively free gratification: enjoying life, having fun|gratification suppressed and regulated by strict social norms|\n|more spending on luxuries, leisure freedom|thrift, savings, practical necessities|\n|creativity, innovation, flexible work, higher satisfaction|strict rules, structured and disciplined work, delayed gratification|\n|Mexico, Sweden, Australia|Russia, China, Egypt|"
+},
+{
+"k": "ex",
+"t": "Applying Hofstede in a project",
+"q": "Your project team has engineers from Japan (high UAI, collectivist, long-term) and Denmark (low PD, low UAI). How do you set up the kick-off?",
+"s": [
+"Japanese members (high UAI): send a detailed agenda, plan and risk list in advance; clear rules.",
+"Collectivism: give feedback in private and to the group, not by naming individuals in front of everyone; aim for consensus.",
+"Danish members (low PD, low UAI): expect them to speak up and challenge you; leave room for flexible, informal discussion.",
+"Long-term orientation: explain the long-term benefits of the project, not just quick wins."
+],
+"a": "Combine a structured, well-prepared plan with an open, flat discussion style, and handle criticism indirectly."
+},
+{
+"k": "mc",
+"q": "In which culture would a project manager most expect team members to wait for the boss's decision instead of proposing changes?",
+"o": [
+"Denmark (low power distance)",
+"Malaysia (high power distance)",
+"Sweden (low uncertainty avoidance)",
+"Australia (indulgent)"
+],
+"c": 1,
+"w": "High power distance (Malaysia, Mexico, India) means centralised decisions and little upward communication; low-PD countries like Denmark expect people to speak up."
+},
+{
+"k": "mc",
+"q": "A team insists on a detailed risk register and resists a last-minute scope change. Which dimension is high?",
+"o": [
+"Indulgence",
+"Individualism",
+"Uncertainty avoidance",
+"Short-term orientation"
+],
+"c": 2,
+"w": "Detailed planning, risk management and resistance to change are signs of high uncertainty avoidance."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Which dimension asks whether people define themselves as \"I\" or \"We\"?",
+"o": [
+"Power distance",
+"Individualism vs. collectivism",
+"Masculinity vs. femininity",
+"Indulgence vs. restraint"
+],
+"c": 1,
+"w": "Individualism vs. collectivism: in collectivist cultures the self-image is \"We\", in individualist ones \"I\"."
+},
+{
+"k": "mc",
+"q": "According to the seminar, which country has LOW power distance?",
+"o": [
+"Mexico",
+"India",
+"Sweden",
+"Malaysia"
+],
+"c": 2,
+"w": "Seminar examples of low power distance: Denmark, Sweden, New Zealand. Mexico, India and Malaysia are high."
+},
+{
+"k": "mc",
+"q": "Which is typical of long-term orientation?",
+"o": [
+"Quick results",
+"Keeping tradition unchanged",
+"Perseverance and thrift",
+"Immediate gains"
+],
+"c": 2,
+"w": "Long-term orientation values perseverance, thrift and adapting to the future; quick results and tradition are short-term."
+},
+{
+"k": "mc",
+"q": "Strict social norms that regulate the gratification of needs describe…",
+"o": [
+"indulgence",
+"restraint",
+"femininity",
+"low uncertainty avoidance"
+],
+"c": 1,
+"w": "Restraint = gratification controlled by strict social norms (Russia, China, Egypt). Indulgence allows relatively free gratification."
+},
+{
+"k": "mc",
+"q": "Which pair is correct (seminar examples)?",
+"o": [
+"High UAI: Singapore",
+"Collectivist: USA",
+"Indulgent: Mexico",
+"Short-term oriented: Japan"
+],
+"c": 2,
+"w": "Mexico is listed as indulgent. Singapore is low UAI, the USA individualist, Japan long-term oriented."
+}
+],
+"drill": [
+{
+"p": "Hofstede identified ___ cultural dimensions.",
+"a": [
+"six",
+"6"
+]
+},
+{
+"p": "Power ___: how far less powerful members accept unequal power.",
+"a": [
+"distance"
+]
+},
+{
+"p": "High power distance goes with ___ decision-making.",
+"a": [
+"centralised",
+"centralized"
+]
+},
+{
+"p": "Low power distance goes with ___ organisational structures.",
+"a": [
+"flat"
+]
+},
+{
+"p": "High power distance example: Malaysia, Mexico, ___.",
+"a": [
+"India"
+]
+},
+{
+"p": "In collectivist cultures the self-image is \"___\".",
+"a": [
+"we"
+]
+},
+{
+"p": "Individualistic cultures prefer ___ communication.",
+"a": [
+"direct"
+]
+},
+{
+"p": "Collectivistic cultures prefer ___ communication.",
+"a": [
+"indirect"
+]
+},
+{
+"p": "Uncertainty ___ = feeling threatened by ambiguous situations.",
+"a": [
+"avoidance"
+]
+},
+{
+"p": "High uncertainty avoidance example: Greece, Portugal, ___.",
+"a": [
+"Japan"
+]
+},
+{
+"p": "Low uncertainty avoidance encourages innovation and ___.",
+"a": [
+"change"
+]
+},
+{
+"p": "Dimension 4 is masculinity vs. ___.",
+"a": [
+"femininity"
+]
+},
+{
+"p": "Long-term orientation values perseverance and ___.",
+"a": [
+"thrift"
+]
+},
+{
+"p": "Short-term orientation values keeping ___.",
+"a": [
+"tradition",
+"traditions"
+]
+},
+{
+"p": "Indulgent cultures: Mexico, Sweden, ___.",
+"a": [
+"Australia"
+]
+},
+{
+"p": "Restrained cultures: Russia, China, ___.",
+"a": [
+"Egypt"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "A Mexican subordinate never contradicts you in meetings, but later the plan fails because of a problem he knew about. Which dimension best explains this, and what should you do?",
+"o": [
+"Low UAI: give him more rules",
+"High power distance: create safe, private channels for upward feedback and ask him directly",
+"Indulgence: offer a reward",
+"Long-term orientation: extend the deadline"
+],
+"c": 1,
+"ref": "Seminar 2 · power distance (practice case)",
+"w": "In high power distance cultures people rarely contradict the boss openly. Make it safe to raise problems privately and ask directly."
+},
+{
+"k": "mc",
+"q": "Why might a project with immediate visible results be easier to sell in the USA than in Japan?",
+"o": [
+"USA is high UAI",
+"USA is short-term oriented, Japan long-term oriented",
+"Japan is indulgent",
+"USA is collectivist"
+],
+"c": 1,
+"ref": "Seminar 2 · time orientation",
+"w": "The USA is short-term oriented (quick results), Japan long-term oriented (long-term benefits), so quick wins persuade more in the USA."
+},
+{
+"k": "mc",
+"q": "Which work environment fits a highly indulgent culture?",
+"o": [
+"Strict adherence to rules",
+"Flexible work policies that encourage creativity",
+"Delayed gratification and discipline",
+"Centralised decisions"
+],
+"c": 1,
+"ref": "Seminar 2 · indulgence",
+"w": "Indulgent cultures go with creativity, flexible work policies and higher satisfaction; strict rules and discipline fit restraint."
+},
+{
+"k": "try",
+"q": "Name the dimension: \"emphasis on detailed planning and risk management, preference for clear rules\".",
+"a": [
+"uncertainty avoidance",
+"high uncertainty avoidance",
+"UAI",
+"high UAI"
+],
+"sol": "**High uncertainty avoidance**.",
+"ref": "Seminar 2"
+},
+{
+"k": "try",
+"q": "Name the dimension: \"individual accountability vs. group accountability\".",
+"a": [
+"individualism vs collectivism",
+"individualism",
+"collectivism",
+"individualism collectivism",
+"individualism/collectivism"
+],
+"sol": "**Individualism vs. collectivism**.",
+"ref": "Seminar 2"
+}
+]
+},
+{
+"id": "ic3",
+"t": "Beyond nations: corporate culture and transculturality",
+"src": "Seminar 2 (\"Lecture 4: Cultural Dimension of Project Management & Communication Strategies\") · Baumann Montecinos et al. (2023)",
+"learn": [
+{
+"k": "read",
+"t": "Additional cultural dimensions in projects",
+"b": "Culture is not only national:\n|Layer|Definition|Impact on project management|\n|---|---|---|\n|**Corporate culture**|shared values, beliefs and practices of an organisation|organisational behaviour, project alignment with corporate goals|\n|**Project management culture**|the specific culture of the PM community|methodologies, best practices, standards|\n|**Customer–vendor relationship**|interaction between customer and vendor|contract negotiations, service delivery, quality assurance|"
+},
+{
+"k": "read",
+"t": "Transculturality: the basic assumptions",
+"b": "**Transculturality** is about **bridging cultural differences in groups**. Its starting assumptions:\n- **Societies self-organise** through norms, laws, institutions, countries, deities… and so create and reproduce culture.\n- **Humans evolved to be eusocial**. Sociality = how strongly individuals form cooperative groups; **eusociality** is the highest degree (overlapping adult generations, reproductive division of labour, cooperative care of the young).\n- Children are born with **flexible brains**: the details of behaviour are **learned** in infancy and childhood.\n- **Path dependencies** differ between societies, so cultural differences develop. They are **persistent but not immutable**."
+},
+{
+"k": "read",
+"t": "Fission–fusion and what makes us tick",
+"b": "**Fission–fusion dynamics**, example of a Netherlands–France football match:\n- A: people wearing orange (Dutch), B: people wearing blue (French)\n- C: people who can **flexibly switch** group affiliation\nGroups split and merge depending on the situation.\n**Status and power**: either A does what B wants **voluntarily** (status) or A is **coerced** by B (power).\n- want to be good to those who matter → **worth** of status\n- want to look good to those who matter → **claim** of status\n- want to be nice to those who are nice to us → **giving out** status\n- cannot help loving some people → acquisition of status worthiness\n- avoid being coerced, except by recognised powers → **authority**\n- sometimes get angry → (un)control of status"
+},
+{
+"k": "read",
+"t": "Four forms of sociality and the gestalt of a society",
+"b": "Sociality has two dimensions: **voluntary** (status) vs. **non-voluntary** (power) compliance. Four psychological models of relationships:\n|Model|Rule|\n|---|---|\n|**Communal sharing**|group affiliation defines the relationship|\n|**Authority ranking**|signals of rank, status claiming|\n|**Equality matching**|egalitarian justice on an **interval** scale (equal shares)|\n|**Market pricing**|justice on a **ratio** scale (proportional to contribution)|\nThe **gestalt** of a society/organisation:\n- **Market**: negotiation, self-advertisement, easy entry and exit\n- **Machine**: predictability, conservatism, stability, planned change\n- **Pyramid**: predictable until crisis, specialisation, hierarchy\n- **Family**: improvisation, relationships, freedom until hierarchy sets limits"
+},
+{
+"k": "read",
+"t": "Evolution of culture: three perspectives",
+"b": "- **Centre (evolved base)**: we are eusocial, status- and power-driven beings; status–power relations are confirmed or changed.\n- **Top (personality)**: individuals are socialised, learn, adapt and contribute; collective action can affect institutions.\n- **Bottom (culture)**: countries, ethnic groups, religious communities have deep cultures that **outlive** their members, held in **formal and informal institutions** (rules and norms that constrain behaviour). These appear, change or disappear over time."
+},
+{
+"k": "mc",
+"q": "Splitting a bonus so everyone gets exactly the same amount follows which model?",
+"o": [
+"Communal sharing",
+"Authority ranking",
+"Equality matching",
+"Market pricing"
+],
+"c": 2,
+"w": "Equal shares = equality matching (interval scale). Shares proportional to contribution = market pricing."
+},
+{
+"k": "mc",
+"q": "An organisation known for predictability, stability and only planned change has which gestalt?",
+"o": [
+"Market",
+"Machine",
+"Pyramid",
+"Family"
+],
+"c": 1,
+"w": "Machine gestalt = predictability, conservatism, stability or planned change. Pyramid = hierarchy, Market = negotiation, Family = improvisation."
+},
+{
+"k": "mc",
+"q": "Cultural differences are, according to the transculturality view…",
+"o": [
+"genetic and fixed",
+"persistent but not immutable",
+"random and short-lived",
+"identical in all societies"
+],
+"c": 1,
+"w": "Different path dependencies create lasting cultural differences, but they can still change: persistent but not immutable."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "The shared values, beliefs and practices of an organisation are its…",
+"o": [
+"national culture",
+"corporate culture",
+"PM culture",
+"customer–vendor relationship"
+],
+"c": 1,
+"w": "Corporate culture = the shared values, beliefs and practices of an organisation; it affects how projects align with company goals."
+},
+{
+"k": "mc",
+"q": "Which is a feature of eusociality?",
+"o": [
+"Solitary living",
+"Reproductive division of labour",
+"No care of the young",
+"Single adult generation"
+],
+"c": 1,
+"w": "Eusociality features: overlapping adult generations, reproductive division of labour, cooperative care of the young."
+},
+{
+"k": "mc",
+"q": "Doing what someone wants voluntarily, rather than being coerced, relates to…",
+"o": [
+"power",
+"status",
+"market pricing",
+"restraint"
+],
+"c": 1,
+"w": "Voluntary compliance comes from status; being coerced is power."
+},
+{
+"k": "mc",
+"q": "Pay proportional to each person's contribution is…",
+"o": [
+"equality matching",
+"market pricing",
+"communal sharing",
+"authority ranking"
+],
+"c": 1,
+"w": "Shares proportional to contribution use a ratio scale: market pricing. Equal shares would be equality matching."
+},
+{
+"k": "mc",
+"q": "In the football example, group C stands for people who…",
+"o": [
+"support the Netherlands",
+"support France",
+"can flexibly switch group affiliation",
+"do not watch football"
+],
+"c": 2,
+"w": "Groups A (orange) and B (blue) are fixed; C are people whose group affiliation can flexibly change: fission–fusion dynamics."
+}
+],
+"drill": [
+{
+"p": "Customer–vendor relationships affect contract ___.",
+"a": [
+"negotiations",
+"negotiation"
+]
+},
+{
+"p": "PM culture shapes methodologies, best practices and ___.",
+"a": [
+"standards"
+]
+},
+{
+"p": "Bridging cultural differences in groups: trans___.",
+"a": [
+"culturality"
+]
+},
+{
+"p": "The highest degree of sociality is ___.",
+"a": [
+"eusociality"
+]
+},
+{
+"p": "Cultural differences are persistent but not ___.",
+"a": [
+"immutable"
+]
+},
+{
+"p": "Groups splitting and merging: fission–___ dynamics.",
+"a": [
+"fusion"
+]
+},
+{
+"p": "Voluntary compliance relates to status; coercion relates to ___.",
+"a": [
+"power"
+]
+},
+{
+"p": "Group affiliation defines the relationship: communal ___.",
+"a": [
+"sharing"
+]
+},
+{
+"p": "Signals of rank and status claiming: authority ___.",
+"a": [
+"ranking"
+]
+},
+{
+"p": "Egalitarian distribution on an interval scale: equality ___.",
+"a": [
+"matching"
+]
+},
+{
+"p": "Distribution on a ratio scale: market ___.",
+"a": [
+"pricing"
+]
+},
+{
+"p": "Gestalt with negotiation and easy entrance and exit: ___.",
+"a": [
+"market"
+]
+},
+{
+"p": "Gestalt with specialisation and hierarchy: ___.",
+"a": [
+"pyramid"
+]
+},
+{
+"p": "Gestalt with improvisation and relationships: ___.",
+"a": [
+"family"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "A start-up where people join and leave easily and constantly negotiate their roles has which gestalt?",
+"o": [
+"Machine",
+"Market",
+"Pyramid",
+"Family"
+],
+"c": 1,
+"ref": "Seminar 2 · gestalt of a society",
+"w": "Easy entrance and exit plus constant negotiation and self-advertisement = market gestalt."
+},
+{
+"k": "mc",
+"q": "Which statement matches the 'bottom (culture)' perspective?",
+"o": [
+"Individuals adapt and contribute to the stream of life",
+"Deep cultures in formal and informal institutions outlive their members",
+"We are status–power-driven beings",
+"Culture is only learned in adulthood"
+],
+"c": 1,
+"ref": "Seminar 2 · evolution of culture",
+"w": "The bottom perspective: countries, ethnic and religious groups have deep cultures in institutions that survive their individual members."
+},
+{
+"k": "mc",
+"q": "Why are cultural differences between societies expected at all?",
+"o": [
+"Human brains differ genetically between countries",
+"Children's flexible brains learn behaviour, and path dependencies differ between societies",
+"Laws force them",
+"They are not expected"
+],
+"c": 1,
+"ref": "Seminar 2 · transculturality assumptions",
+"w": "Children learn behaviour with flexible brains, and each society's path differs, so cultures develop differently."
+}
+]
+},
+{
+"id": "ic4",
+"t": "Negotiation and game theory (Business War Games)",
+"src": "Business War Games · Introduction to Game Theory and Negotiation",
+"learn": [
+{
+"k": "read",
+"t": "Why game theory for negotiation",
+"b": "A **game** = any situation of **strategic interdependence** among players: my best move depends on yours. Economic agents are modelled as players (arms race, price wars, auctions, supplier/buyer, political coalitions).\nDescribing a game:\n1. **Players**: who is involved?\n2. **Rules**: who moves when, what do they know, what can they do?\n3. **Outcomes** for each set of actions\n4. **Payoffs**: the players' preferences over outcomes\n- A **strategy** = a plan of action for every possible situation.\n- A **dominant strategy** = best regardless of what the others do."
+},
+{
+"k": "read",
+"t": "Coase theorem and Pareto efficiency",
+"b": "- **Coase theorem** (1960): with **zero transaction costs**, resources are reallocated efficiently because people negotiate any agreement of mutual interest.\n- **Efficiency**: no resources wasted. **Equity** (fairness) is a further step on top of efficiency.\nExample: two people get €100 if they agree on a split, otherwise €25 each (status quo).\n- **Potential Pareto frontier**: every split of the full €100.\n- **Pareto frontier**: the splits giving **both at least €25**.\n- **Pareto improvement**: makes at least one better off **without making anyone worse off** than the status quo."
+},
+{
+"k": "read",
+"t": "Types of games",
+"b": "|Distinction|Meaning|\n|---|---|\n|simultaneous vs. **sequential**|move at the same time without knowing the other's choice, or in a fixed order|\n|**normal form**|payoff matrix, mostly for simultaneous games|\n|**extensive form**|game tree (initial node, decision nodes, branches, terminal nodes), for sequential games|\n|one-shot vs. repeated|played once, finitely or infinitely often; repetition allows reputation and learning|\n|**zero-sum** vs. non-zero-sum|gains and losses add to zero (complete conflict) vs. scope for cooperation|\n|**cooperative** vs. non-cooperative|agreements are **enforceable** vs. not enforceable (individual interest drives actions)|\nAlso: complete vs. incomplete, perfect vs. imperfect, symmetric vs. asymmetric information."
+},
+{
+"k": "read",
+"t": "Prisoner's dilemma",
+"b": "Heinz and Conny are questioned separately (years in prison, lower is better):\n|Heinz \\ Conny|Confess|Not confess|\n|---|---|---|\n|**Confess**|5, 5|1, 10|\n|**Not confess**|10, 1|2, 2|\n- If Conny confesses, Heinz gets 5 (confess) or 10 (not): confess. If Conny stays silent: 1 vs 2: confess again. So **confessing is dominant**.\n- Both confess → **Nash equilibrium (5, 5)**, although both staying silent (2, 2) is better for both: cooperation would pay, but they cheat.\n- **Repeated infinitely**: cooperation can be established. **Finitely repeated**: no incentive to cooperate in the last round, so by backward induction cheating unravels to round 1."
+},
+{
+"k": "read",
+"t": "Nash equilibrium and how to find it",
+"b": "**Nash equilibrium**: every player plays a **best response** to the others' strategies; nobody wants to move alone.\nFor pure strategies:\n- look for **dominant** strategies\n- otherwise delete **dominated** strategies\n- zero-sum games: **minimax** (pick the strategy whose worst outcome is least bad)\n- **cell-by-cell inspection**: in each cell, does any player want to switch given the other's choice?\nMixed strategies: each action is played with a probability.\n**Battle of the sexes** (wife, husband): Opera/Opera (3;1), Concert/Concert (1;3), mismatches (−1;−1). Two pure Nash equilibria: both opera, both concert. If the wife **moves first** (extensive form), backward induction gives Opera (3;1): first-mover advantage."
+},
+{
+"k": "read",
+"t": "Decisions under uncertainty",
+"b": "|Criterion|Rule|\n|---|---|\n|**Maximax**|take each decision's **best** outcome, choose the highest (optimist)|\n|**Maximin**|take each decision's **worst** outcome, choose the highest (pessimist)|\n|**Minimax regret**|for each decision find its largest regret, choose the smallest|\n|**Equal probability** (Laplace)|average each decision's payoffs, choose the highest|\nRegret = best payoff in that state of nature − payoff you got."
+},
+{
+"k": "ex",
+"t": "Choosing under uncertainty",
+"q": "Profits (k€) for three strategies in two market states: A = (100, −20), B = (60, 20), C = (30, 30). Which strategy does each criterion pick?",
+"s": [
+"Maximax: best outcomes 100, 60, 30 → **A**.",
+"Maximin: worst outcomes −20, 20, 30 → **C**.",
+"Equal probability: averages 40, 40, 30 → **A or B** (tie).",
+"Regret: state 1 best = 100 → regrets A 0, B 40, C 70; state 2 best = 30 → A 50, B 10, C 0. Max regrets: A 50, B 40, C 70 → **B**."
+],
+"a": "Maximax A, maximin C, minimax regret B, equal probability A/B tie."
+},
+{
+"k": "mc",
+"q": "Which split of the €100 is a Pareto improvement over the €25/€25 status quo?",
+"o": [
+"(80, 20)",
+"(25, 25)",
+"(60, 40)",
+"(10, 90) is worse for both"
+],
+"c": 2,
+"w": "(60, 40) gives both more than 25. (80, 20) makes person 2 worse off."
+},
+{
+"k": "mc",
+"q": "A contract with a court-enforceable agreement belongs to…",
+"o": [
+"non-cooperative game theory",
+"cooperative game theory",
+"zero-sum games only",
+"one-shot games only"
+],
+"c": 1,
+"w": "Cooperative game theory = collective agreements are enforceable (e.g. by a court). Non-cooperative = agreements cannot be enforced."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "In the prisoner's dilemma, Heinz's dominant strategy is…",
+"o": [
+"not confess",
+"confess",
+"depends on Conny",
+"there is none"
+],
+"c": 1,
+"w": "Whatever Conny does, Heinz gets fewer years by confessing (5 < 10, 1 < 2), so confessing is dominant."
+},
+{
+"k": "mc",
+"q": "A game tree with decision and terminal nodes is the…",
+"o": [
+"normal form",
+"extensive form",
+"payoff matrix",
+"Pareto frontier"
+],
+"c": 1,
+"w": "Sequential games are drawn as a game tree: the extensive form. The normal form is the payoff matrix."
+},
+{
+"k": "mc",
+"q": "In a zero-sum game…",
+"o": [
+"both can win",
+"gains and losses add up to zero",
+"cooperation is enforceable",
+"there is never an equilibrium"
+],
+"c": 1,
+"w": "Zero-sum: one player's gain is exactly the other's loss, so payoffs add up to zero and interests completely conflict."
+},
+{
+"k": "mc",
+"q": "Choosing the decision whose worst outcome is best is the…",
+"o": [
+"maximax criterion",
+"maximin criterion",
+"equal probability criterion",
+"Coase theorem"
+],
+"c": 1,
+"w": "Maximin: find each decision's worst outcome and choose the best of these (the pessimist's rule)."
+},
+{
+"k": "mc",
+"q": "Why does cooperation break down in a prisoner's dilemma repeated exactly 10 times?",
+"o": [
+"Players forget",
+"In the last round nobody has a reason to cooperate, and this unravels backwards",
+"Payoffs change",
+"It does not break down"
+],
+"c": 1,
+"w": "In the known last round there is no future to protect, so both cheat; knowing that, they cheat in the round before, and so on back to round 1."
+}
+],
+"drill": [
+{
+"p": "A game = a situation of strategic ___ among players.",
+"a": [
+"interdependence"
+]
+},
+{
+"p": "A strategy that is best whatever others do is ___.",
+"a": [
+"dominant"
+]
+},
+{
+"p": "Coase theorem assumes zero ___ costs.",
+"a": [
+"transaction"
+]
+},
+{
+"p": "Making someone better off without making anyone worse off: Pareto ___.",
+"a": [
+"improvement"
+]
+},
+{
+"p": "Simultaneous games are shown in ___ form (payoff matrix).",
+"a": [
+"normal"
+]
+},
+{
+"p": "Sequential games are shown in ___ form (game tree).",
+"a": [
+"extensive"
+]
+},
+{
+"p": "Gains and losses add to zero: ___-sum game.",
+"a": [
+"zero"
+]
+},
+{
+"p": "In cooperative games agreements are ___.",
+"a": [
+"enforceable"
+]
+},
+{
+"p": "Each player plays a best response: ___ equilibrium.",
+"a": [
+"Nash"
+]
+},
+{
+"p": "Prisoner's dilemma equilibrium: both ___.",
+"a": [
+"confess"
+]
+},
+{
+"p": "Best of the worst outcomes: ___ criterion.",
+"a": [
+"maximin"
+]
+},
+{
+"p": "Best of the best outcomes: ___ criterion.",
+"a": [
+"maximax"
+]
+},
+{
+"p": "Smallest maximum regret: minimax ___.",
+"a": [
+"regret"
+]
+},
+{
+"p": "Opera or concert together: battle of the ___.",
+"a": [
+"sexes"
+]
+},
+{
+"p": "In repeated games players can build a ___.",
+"a": [
+"reputation"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "Prisoner's dilemma: what is Heinz's best response if Conny confesses? (confess / not confess)",
+"a": [
+"confess"
+],
+"sol": "Confess: 5 years instead of 10.",
+"ref": "Business War Games · slide 12"
+},
+{
+"k": "try",
+"q": "How many pure-strategy Nash equilibria does the battle of the sexes (simultaneous) have?",
+"a": [
+"2",
+"two"
+],
+"sol": "**Two**: (Opera, Opera) and (Concert, Concert).",
+"ref": "Business War Games · normal form"
+},
+{
+"k": "try",
+"q": "Battle of the sexes, the wife decides first and the husband sees her choice. Payoffs (wife; husband)?",
+"a": [
+"(3;1)",
+"3;1",
+"3,1",
+"(3,1)",
+"3 1"
+],
+"sol": "Husband's best reply: follow her (1 > −1 or 3 > −1). So she picks Opera → **(3; 1)**.",
+"ref": "Business War Games · extensive form"
+},
+{
+"k": "mc",
+"q": "Which is a Pareto improvement over (€25, €25) but not on the Pareto frontier?",
+"o": [
+"(30, 30)",
+"(50, 50)",
+"(20, 80)",
+"(25, 25)"
+],
+"c": 0,
+"w": "(30, 30) makes both better off but wastes €40, so it is not on the frontier (which uses the full €100).",
+"ref": "Business War Games · Pareto efficiency"
+},
+{
+"k": "try",
+"q": "Payoffs (k€): A = (100, −20), B = (60, 20), C = (30, 30). Which strategy does maximin choose?",
+"a": [
+"C"
+],
+"sol": "Worst outcomes: −20, 20, 30 → **C**.",
+"ref": "Business War Games · decisions under uncertainty (practice)"
+},
+{
+"k": "try",
+"q": "Same table. Which strategy does minimax regret choose?",
+"a": [
+"B"
+],
+"sol": "Max regrets: A 50, B 40, C 70 → **B**.",
+"ref": "Business War Games · practice"
+}
+]
+},
+{
+"id": "ic5",
+"t": "Trompenaars' seven dimensions (reading list)",
+"src": "Trompenaars & Hampden-Turner (1997), Riding the Waves of Culture · named in Seminar 1; not yet covered in your slides",
+"learn": [
+{
+"k": "read",
+"t": "Why this topic is here",
+"b": "The module handbook lists Trompenaars for company and country cultures, and Seminar 1 names his **seven dimensions**, but the slides you uploaded don't explain them yet. This is the standard textbook summary so you are ready; when the Trompenaars seminar is in your Drive, it will be checked against it."
+},
+{
+"k": "read",
+"t": "The seven dimensions",
+"b": "|Dimension|One pole|Other pole|\n|---|---|---|\n|1. **Universalism vs. particularism**|rules apply to everyone equally|relationships and circumstances decide|\n|2. **Individualism vs. communitarianism**|individual freedom and achievement|the group comes first|\n|3. **Specific vs. diffuse**|work and private life are separate|work and private life overlap|\n|4. **Neutral vs. emotional (affective)**|emotions kept in check|emotions shown openly|\n|5. **Achievement vs. ascription**|status from what you **do**|status from who you **are** (age, title, family)|\n|6. **Sequential vs. synchronous time**|one thing after another, punctuality|several things at once, flexible plans|\n|7. **Internal vs. external direction**|we control our environment|we adapt to the environment|\n> The first five are about **relationships with people**, then **time** and **nature/environment**."
+},
+{
+"k": "mc",
+"q": "A manager refuses to bend a company rule even for a close friend. Which pole?",
+"o": [
+"Particularism",
+"Universalism",
+"Diffuse",
+"Ascription"
+],
+"c": 1,
+"w": "Applying the same rule to everyone regardless of relationships is universalism; particularism lets relationships decide."
+},
+{
+"k": "mc",
+"q": "In a culture where a 60-year-old with a senior title is respected regardless of results, status is based on…",
+"o": [
+"achievement",
+"ascription",
+"neutrality",
+"sequential time"
+],
+"c": 1,
+"w": "Status from who you are (age, title, family) is ascription; status from what you achieve is achievement."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "\"Work and private life overlap; you need a personal relationship before doing business\" describes a ___ culture.",
+"o": [
+"specific",
+"diffuse",
+"neutral",
+"universalist"
+],
+"c": 1,
+"w": "In diffuse cultures work and private life overlap, so a personal relationship comes first. Specific cultures keep them separate."
+},
+{
+"k": "mc",
+"q": "Juggling several tasks and treating schedules as flexible is…",
+"o": [
+"sequential time",
+"synchronous time",
+"internal direction",
+"achievement"
+],
+"c": 1,
+"w": "Synchronous time = several things at once with flexible plans; sequential time = one thing after another, punctually."
+},
+{
+"k": "mc",
+"q": "Believing you can control nature and your environment is…",
+"o": [
+"internal direction",
+"external direction",
+"particularism",
+"communitarianism"
+],
+"c": 0,
+"w": "Internal direction = belief that we control our environment; external = we adapt to it."
+}
+],
+"drill": [
+{
+"p": "Rules apply equally to everyone: ___.",
+"a": [
+"universalism"
+]
+},
+{
+"p": "Relationships matter more than rules: ___.",
+"a": [
+"particularism"
+]
+},
+{
+"p": "Trompenaars' group-first pole: ___.",
+"a": [
+"communitarianism"
+]
+},
+{
+"p": "Work and private life are separate: ___.",
+"a": [
+"specific"
+]
+},
+{
+"p": "Emotions shown openly: emotional or ___.",
+"a": [
+"affective"
+]
+},
+{
+"p": "Status from what you do: ___.",
+"a": [
+"achievement"
+]
+},
+{
+"p": "Status from who you are: ___.",
+"a": [
+"ascription"
+]
+},
+{
+"p": "One thing after another: ___ time.",
+"a": [
+"sequential"
+]
+},
+{
+"p": "Adapting to the environment: ___ direction.",
+"a": [
+"external"
+]
+}
+],
+"exe": []
+}
+]
+}

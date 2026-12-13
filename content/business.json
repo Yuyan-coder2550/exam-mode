@@ -1,0 +1,2015 @@
+{
+"id": "business",
+"name": "Basic Economic Sciences",
+"short": "Business",
+"color": "#d6336c",
+"examInfo": "written exam in the exam weeks (10–26 Feb, TBC), 60% of the module grade (Economic Sciences & Law). About 30% calculations and 70% open-ended / single-choice questions (format still TBC).",
+"topics": [
+{
+"id": "e1",
+"t": "Economy, production factors and economic systems",
+"src": "Lecture 1 (8 Oct)",
+"learn": [
+{
+"k": "read",
+"t": "The big picture: environment and value chain",
+"b": "A company sits in an **environment** and runs a **value chain**: a series of activities and processes that **transform raw materials (inputs) into final products/services** that serve **customer needs**.\nLooking at the value chain shows where to **prioritise**, gain **efficiency**, **cut costs** and raise **customer satisfaction** → **competitive advantage**.\nThe course scope: basics (principles, the idea of the market), **leadership & management** (organising work, empowering people, improving the value-adding process), **external accounting** (information for stakeholders, related to payments) and **internal accounting & controlling** (information only inside the company, not tied to direct payments)."
+},
+{
+"k": "read",
+"t": "What an economy is",
+"b": "> An **economy** is the large set of inter-related **production and consumption** activities that help determine how **scarce resources are allocated**.\nProduction and consumption of goods and services fulfil the needs of those living and operating in it. **Market-based** economies let goods flow freely according to **supply and demand**.\nElements of an economy: **production factors**, **economic systems**, **basic theories** (economy vs. society)."
+},
+{
+"k": "read",
+"t": "The four production factors",
+"b": "Production factors = inputs/resources needed to produce goods and services:\n|Factor|Meaning|Examples|\n|**Land**|natural resources and raw materials|soil, minerals, water|\n|**Labour**|human effort, physical or mental|lab technicians, researchers|\n|**Capital**|financial resources and man-made infrastructure|money, machinery, tools, buildings|\n|**Entrepreneurship**|organisational and **risk-taking** ability that brings the other factors together|the founder|"
+},
+{
+"k": "mc",
+"q": "In a biotech start-up, a DNA sequencer bought with investors' money is which production factor?",
+"o": [
+"Land",
+"Labour",
+"Capital",
+"Entrepreneurship"
+],
+"c": 2,
+"w": "Man-made equipment (and the money that bought it) is capital."
+},
+{
+"k": "read",
+"t": "Economic systems",
+"b": "An economic system organises the production, distribution and consumption of goods and services: **resource allocation**, **coordination** of activities, **organisation of production factors** (→ management functions: planning, leadership, finance, controlling, risk management…).\n|System|How decisions are made|Key traits|\n|**Traditional**|customs and traditions (rural/agrarian)|production for **subsistence**, not profit|\n|**Command**|**central government control**|focus on societal needs, but **lack of competition and efficiency**|\n|**Market** (free-market)|**supply and demand**; the **price** is the mechanism|minimal state intervention; competition and profit → **innovation and efficiency**|\n|**Mixed**|elements of market and command|regulated sectors + free market forces|"
+},
+{
+"k": "mc",
+"q": "In which system does the government centrally control production, with the main weakness being a lack of competition and efficiency?",
+"o": [
+"Traditional",
+"Command",
+"Market",
+"Mixed"
+],
+"c": 1,
+"w": "Command economy."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Which production factor is the 'organisational and risk-taking ability that brings the other factors together'?",
+"o": [
+"Land",
+"Labour",
+"Capital",
+"Entrepreneurship"
+],
+"c": 3,
+"w": "Entrepreneurship."
+},
+{
+"k": "mc",
+"q": "In a market economy, what coordinates production and distribution?",
+"o": [
+"Customs and traditions",
+"A central plan",
+"Supply and demand via the price",
+"A lottery"
+],
+"c": 2,
+"w": "The price mechanism."
+},
+{
+"k": "mc",
+"q": "Internal accounting & controlling provides information…",
+"o": [
+"for external stakeholders, related to payments",
+"only within the company, not related to direct payments",
+"only to the tax office",
+"to customers"
+],
+"c": 1,
+"w": "External accounting is for stakeholders; internal is for use inside the firm."
+}
+],
+"drill": [
+{
+"p": "An economy determines how ___ resources are allocated.",
+"a": [
+"scarce"
+]
+},
+{
+"p": "The value chain transforms raw materials (inputs) into final ___.",
+"a": [
+"products",
+"products/services",
+"goods"
+]
+},
+{
+"p": "Production factor: natural resources and raw materials = ___.",
+"a": [
+"land"
+]
+},
+{
+"p": "Production factor: human effort = ___.",
+"a": [
+"labour",
+"labor"
+]
+},
+{
+"p": "Production factor: financial resources and man-made infrastructure = ___.",
+"a": [
+"capital"
+]
+},
+{
+"p": "Production factor: risk-taking ability combining the others = ___.",
+"a": [
+"entrepreneurship"
+]
+},
+{
+"p": "Economic system based on customs and subsistence: ___.",
+"a": [
+"traditional"
+]
+},
+{
+"p": "Economic system with centralised government control: ___ economy.",
+"a": [
+"command"
+]
+},
+{
+"p": "In a market economy the coordinating mechanism is the ___.",
+"a": [
+"price"
+]
+},
+{
+"p": "An economy combining market and command elements: ___ economy.",
+"a": [
+"mixed"
+]
+},
+{
+"p": "Value-chain analysis aims at a competitive ___.",
+"a": [
+"advantage"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Seminar task (Lecture 2): For a gene-editing start-up, which item is an example of the production factor 'land'?",
+"o": [
+"The CEO's leadership",
+"Lab space rent paid to a bank",
+"Water, raw materials and reagents' natural inputs",
+"Venture capital"
+],
+"c": 2,
+"w": "Land = natural resources and raw materials. (Lab buildings and money are capital.)",
+"ref": "Seminar 15 Oct · production factors in a biotech start-up"
+}
+]
+},
+{
+"id": "e2",
+"t": "Social market economy, market forces and economic theories",
+"src": "Lecture 2 (15 Oct)",
+"learn": [
+{
+"k": "read",
+"t": "Germany: the social market economy",
+"b": "Germany's system is a **social market economy** = **market freedom + state regulation**:\n- **Economic freedom & competition**: free trade, freedom of contract, private property → efficient markets, innovation.\n- **Social responsibility & balance**: state intervention for fair competition (protection against **monopolies**), social fairness, external effects; **social insurance** (health care, pensions, unemployment benefits); scope set by social values.\n- **Rule of law & stable framework**: legal certainty (constitution, human dignity), fiscal stability, competition regulation → trustworthy environment.\n- **Education & inclusion**: equal opportunities → social mobility.\nPlus **export orientation & industrial strength** (cars, machinery, chemicals).\n**COVID-19 example**: stimulus packages and employment protection (state regulation), **short-time work ('Kurzarbeit')** as a social safety net, and support for export industries hit by disruptions."
+},
+{
+"k": "read",
+"t": "Market forces: supply, demand, price",
+"b": "The three market forces are **supply (S)**, **demand (D)** and **price**.\n- **Equilibrium** where S = D: price **p_{0}** and quantity **q_{0}**.\n- **S > D** → **surplus supply**; **D > S** → **excess demand**.\n- Neoclassical view: **income-restricted consumers maximise utility**, **producers maximise profit**."
+},
+{
+"k": "read",
+"t": "Two basic theories",
+"b": "**Adam Smith** (1723–1790), 'father of economics', *The Wealth of Nations* (1776): foundation of neoclassical, free-market economics. **Division of labour**, the **invisible hand**: individuals pursuing **self-interest** unintentionally coordinate actions and increase society's welfare → **efficient resource allocation without government intervention**.\n**John Maynard Keynes** (1883–1946), 'father of macroeconomics': **aggregate demand** (total spending by households, businesses, government, foreign buyers) drives output and employment. **Insufficient demand** → prolonged downturns and unemployment. Remedy: **government intervention**: **fiscal policy** (more public spending, tax cuts) and **monetary policy** → stability, full employment.\n|Expansion/recovery|Recession/contraction|\n|spending ↑ → output ↑|spending ↓ → output ↓|\n|employment ↑ → income ↑|unemployment ↑ → income ↓|"
+},
+{
+"k": "mc",
+"q": "During a recession, a government cuts taxes and increases public spending to raise total spending. Whose theory is this?",
+"o": [
+"Adam Smith",
+"John Maynard Keynes",
+"Michael Porter",
+"Joseph Schumpeter"
+],
+"c": 1,
+"w": "Keynes: boost aggregate demand through fiscal policy."
+},
+{
+"k": "read",
+"t": "Market imperfections: monopoly and monopsony",
+"b": "- **Perfect competition**: many firms are **price takers**.\n- **Monopoly**: **only one seller** on the product market → it can restrict supply and set a higher price.\n- **Monopsony**: **only one (dominant) buyer** on a **factor market**, e.g. the market for **labour**. A perfectly discriminating monopsonist pays each worker differently: the wage w is the one paid to the **last hired worker**, not the competitive wage (VMP = value of marginal product).\nThe social market economy protects against monopolies (concentration of economic power)."
+},
+{
+"k": "mc",
+"q": "A region has one huge pharma plant that employs almost all local lab workers. On the labour market it is a…",
+"o": [
+"monopoly",
+"monopsony",
+"perfect competitor",
+"price taker"
+],
+"c": 1,
+"w": "One dominant **buyer** of labour = monopsony."
+},
+{
+"k": "mc",
+"q": "At a price above equilibrium, what happens?",
+"o": [
+"Excess demand",
+"Surplus supply",
+"Equilibrium",
+"Monopsony"
+],
+"c": 1,
+"w": "Higher price → more supplied, less demanded → S > D → surplus."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "'Kurzarbeit' during COVID-19 illustrates which feature of the social market economy?",
+"o": [
+"Export orientation",
+"Social security & welfare",
+"Free trade",
+"Division of labour"
+],
+"c": 1,
+"w": "Short-time work kept employment and household incomes up."
+},
+{
+"k": "mc",
+"q": "The 'invisible hand' means that…",
+"o": [
+"the government secretly steers markets",
+"self-interest of individuals unintentionally increases overall welfare",
+"monopolies are efficient",
+"demand always exceeds supply"
+],
+"c": 1,
+"w": "Adam Smith."
+},
+{
+"k": "mc",
+"q": "Which is NOT a pillar of the German social market economy as presented?",
+"o": [
+"Rule of law",
+"Social insurance systems",
+"Central planning of all prices",
+"Education and inclusion"
+],
+"c": 2,
+"w": "Central planning is a command-economy feature."
+}
+],
+"drill": [
+{
+"p": "Germany's economic system: social ___ economy.",
+"a": [
+"market"
+]
+},
+{
+"p": "Short-time work in German: ___.",
+"a": [
+"kurzarbeit"
+]
+},
+{
+"p": "The three market forces: supply, demand and ___.",
+"a": [
+"price"
+]
+},
+{
+"p": "If supply > demand, there is a ___ supply.",
+"a": [
+"surplus"
+]
+},
+{
+"p": "If demand > supply, there is excess ___.",
+"a": [
+"demand"
+]
+},
+{
+"p": "'Father of economics': Adam ___.",
+"a": [
+"smith"
+]
+},
+{
+"p": "Adam Smith's book (1776): The Wealth of ___.",
+"a": [
+"nations"
+]
+},
+{
+"p": "Smith: self-interest is coordinated by the invisible ___.",
+"a": [
+"hand"
+]
+},
+{
+"p": "'Father of macroeconomics': John Maynard ___.",
+"a": [
+"keynes"
+]
+},
+{
+"p": "Keynes: total spending in the economy = aggregate ___.",
+"a": [
+"demand"
+]
+},
+{
+"p": "Keynes recommends fiscal and ___ policy.",
+"a": [
+"monetary"
+]
+},
+{
+"p": "Only one seller on a product market: ___.",
+"a": [
+"monopoly"
+]
+},
+{
+"p": "Only one dominant buyer on a factor market: ___.",
+"a": [
+"monopsony"
+]
+},
+{
+"p": "Under perfect competition firms are price ___.",
+"a": [
+"takers"
+]
+},
+{
+"p": "Neoclassical consumers maximise ___.",
+"a": [
+"utility"
+]
+}
+]
+},
+{
+"id": "e3",
+"t": "Start-ups: business cycle, costs, revenue and profit",
+"src": "Lecture 3 (22 Oct)",
+"learn": [
+{
+"k": "read",
+"t": "From business idea to success",
+"b": "Path: **business idea** → **opportunities** → **business model** → **success**. What drives it: **R&D**, **entrepreneurship**, **degree of innovation**, **market volume** and market share.\n**Business cycle phases**: **start-up → growth → maturity → decline/exit** (or **renewal**). Market volume eventually falls, except for **long-sellers / evergreens**.\nTypical curve: high **development costs** at the start (losses), revenue rises in growth, **maximum revenue** and **maximum profit** around maturity; product variation can extend revenue."
+},
+{
+"k": "read",
+"t": "Profit, revenue, cost and break-even",
+"b": "> **Profit = Revenue − Cost** (goal: profit maximisation; always state the time period or per piece)\n> **Total revenue TR = quantity sold × price** (excluding VAT)\n**Cost** = monetary value of resources used to produce a good/service (also think of **opportunity cost** = value of the next best alternative foregone).\n**Break-even point**: total revenue = total cost; beyond it, loss turns into profit.\n|Cost type|Behaviour|Example|\n|**Fixed (C_{f})**|independent of output|rent|\n|**Variable (C_{v})**|rises with output|reagents per test|\nPer unit: fixed unit cost c_{f} = C_{f}/q **falls** as q rises; variable unit cost c_{v} stays constant (linear case).\nCombining these: C = C_{f} + c_{v}·q, so break-even where p·q = C_{f} + c_{v}·q → **q_{BE} = C_{f} / (p − c_{v})**."
+},
+{
+"k": "ex",
+"t": "Break-even for a test kit",
+"q": "A start-up sells genetic test kits at €120 (excl. VAT). Variable cost per kit is €45; fixed costs are €300,000 per year. Break-even quantity? Profit at 5,000 kits?",
+"s": [
+"Each kit contributes p − c_{v} = 120 − 45 = **€75** towards fixed costs.",
+"q_{BE} = C_{f}/(p − c_{v}) = 300,000 / 75 = **4,000 kits** per year.",
+"At 5,000 kits: TR = 5,000 × 120 = €600,000; C = 300,000 + 5,000 × 45 = €525,000.",
+"Profit = 600,000 − 525,000 = **€75,000**."
+],
+"a": "4,000 kits; €75,000 profit"
+},
+{
+"k": "try",
+"q": "Fixed costs €48,000; price €30; variable cost €18 per unit. Break-even quantity?",
+"n": 4000,
+"tol": 0,
+"u": "units",
+"h": "q = fixed costs ÷ (price − variable cost per unit)",
+"sol": "48,000 / (30 − 18) = **4,000 units**."
+},
+{
+"k": "try",
+"q": "A firm sells 2,500 units at €40 each. Fixed costs €35,000, variable cost €22 per unit. Profit in €?",
+"n": 10000,
+"tol": 0,
+"u": "€",
+"sol": "TR = 100,000; C = 35,000 + 55,000 = 90,000; profit = **€10,000**."
+},
+{
+"k": "read",
+"t": "Finding and scoring business ideas",
+"b": "Ways to generate ideas: **problem → solution**, **add-on** (e.g. **mass customisation**), **brainstorming**, **copy-cat** (copying existing models; plagiarism = 'idea theft'), **expert interviews** (founders of successful start-ups).\n**Scoring** (objective assessment of an idea):\n- define criteria (customer need/value, **USP**, price vs. **willingness to pay (WTP)**, value chain)\n- **weight** each criterion (weights sum to 1) [x]\n- rate the potential for realisation [y]\n- expected value per criterion = **x × y**; **sum = score**\n- scale, e.g. 1–4 low, 4.1–7 moderate, 7.1–10 high chance of success\n**Disadvantages**: criteria may be incomplete or unusable, **correlated criteria → double counting**, random choice of criteria, interpreting the scale, assessments not really objective."
+},
+{
+"k": "ex",
+"t": "Score an idea",
+"q": "Criteria (weight; rating 0–10): customer need (0.4; 8), USP (0.3; 6), price vs WTP (0.2; 5), value chain (0.1; 9). Score and category?",
+"s": [
+"0.4 × 8 = 3.2",
+"0.3 × 6 = 1.8",
+"0.2 × 5 = 1.0",
+"0.1 × 9 = 0.9",
+"Sum = **6.9** → on the 1–10 scale: **moderate** chance (4.1–7)."
+],
+"a": "6.9, moderate"
+},
+{
+"k": "try",
+"q": "Weights 0.5, 0.3, 0.2 with ratings 6, 9, 4. Score?",
+"n": 6.5,
+"tol": 0.001,
+"sol": "3.0 + 2.7 + 0.8 = **6.5**."
+},
+{
+"k": "read",
+"t": "Founder competencies and founding teams",
+"b": "Competencies: **technological** (resources, qualifications, product, market), **methodological** (processes, problem → solution), **social** (leadership, organisation, communication, networking), **personal** (resilience, self-reflection, risk-loving!).\n|Founding team: advantages|Founding team: disadvantages|\n|higher capacity|higher risk of conflicts|\n|team members compensate individual weaknesses|exits from the team can threaten the start-up's existence|\n|combination of competencies and experience|slow democratic decisions|\n|psychological support and motivation|homogeneous teams → homogeneous ideas|"
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "What happens to fixed cost PER UNIT as output increases?",
+"o": [
+"It rises",
+"It stays constant",
+"It falls",
+"It becomes variable"
+],
+"c": 2,
+"w": "c_{f} = C_{f}/q falls (fixed cost degression)."
+},
+{
+"k": "mc",
+"q": "Which is a disadvantage of scoring models?",
+"o": [
+"They are too expensive",
+"Correlated criteria can be double counted",
+"They need a patent",
+"They ignore weights"
+],
+"c": 1,
+"w": "Criteria may not be independent."
+},
+{
+"k": "try",
+"q": "Total revenue when 1,200 units are sold at €25 (excl. VAT)?",
+"n": 30000,
+"tol": 0,
+"u": "€",
+"sol": "1,200 × 25 = **€30,000**."
+},
+{
+"k": "mc",
+"q": "The phases of the business cycle in order are…",
+"o": [
+"growth, start-up, decline, maturity",
+"start-up, growth, maturity, decline/exit",
+"maturity, growth, start-up, decline",
+"start-up, decline, growth, maturity"
+],
+"c": 1,
+"w": "With possible renewal at the end."
+}
+],
+"drill": [
+{
+"p": "Profit = revenue − ___",
+"a": [
+"cost",
+"costs"
+]
+},
+{
+"p": "Total revenue = quantity sold × ___",
+"a": [
+"price"
+]
+},
+{
+"p": "Revenue is calculated excluding ___.",
+"a": [
+"vat"
+]
+},
+{
+"p": "Where total revenue = total cost: the break-___ point.",
+"a": [
+"even"
+]
+},
+{
+"p": "Costs independent of output (e.g. rent): ___ costs.",
+"a": [
+"fixed",
+"fix"
+]
+},
+{
+"p": "Costs that rise with output: ___ costs.",
+"a": [
+"variable"
+]
+},
+{
+"p": "Value of the next best alternative foregone: ___ cost.",
+"a": [
+"opportunity"
+]
+},
+{
+"p": "Break-even quantity = C_{f} / (p − ___)",
+"a": [
+"cv",
+"c_v"
+]
+},
+{
+"p": "Business cycle: start-up, growth, ___, decline.",
+"a": [
+"maturity"
+]
+},
+{
+"p": "Products that never decline in volume: long-sellers or ___.",
+"a": [
+"evergreens"
+]
+},
+{
+"p": "Idea generation by copying existing models: ___.",
+"a": [
+"copy-cat",
+"copycat"
+]
+},
+{
+"p": "USP = unique selling ___.",
+"a": [
+"proposition"
+]
+},
+{
+"p": "WTP = willingness to ___.",
+"a": [
+"pay"
+]
+},
+{
+"p": "In a scoring model the weights sum to ___.",
+"a": [
+"1",
+"one"
+]
+},
+{
+"p": "Expected value per criterion = weight × potential for ___.",
+"a": [
+"realisation",
+"realization"
+]
+},
+{
+"p": "A risk of scoring: correlated criteria lead to ___ counting.",
+"a": [
+"double"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "Practice calculation: A diagnostics start-up has fixed costs of €120,000 and sells each test at €80 with €50 variable cost. How many tests must it sell to break even?",
+"n": 4000,
+"tol": 0,
+"u": "tests",
+"sol": "120,000 / (80 − 50) = **4,000 tests**.",
+"ref": "Practice calculation (Lecture 3 cost types)"
+},
+{
+"k": "try",
+"q": "Practice calculation: Same start-up sells 6,000 tests. Profit in €?",
+"n": 60000,
+"tol": 0,
+"u": "€",
+"sol": "TR = 480,000; C = 120,000 + 300,000 = 420,000 → **€60,000**.",
+"ref": "Practice calculation (Lecture 3)"
+},
+{
+"k": "try",
+"q": "Practice calculation: Fixed costs €90,000. What is the fixed cost per unit at 3,000 units?",
+"n": 30,
+"tol": 0,
+"u": "€",
+"sol": "90,000 / 3,000 = **€30** per unit (it would fall to €15 at 6,000 units).",
+"ref": "Practice calculation (Lecture 3)"
+}
+]
+},
+{
+"id": "e4",
+"t": "Business plan and the Business Model Canvas",
+"src": "Lecture 4 (29 Oct) · incl. 23andMe case",
+"learn": [
+{
+"k": "read",
+"t": "Case: 23andMe",
+"b": "Founded 2006: **first direct-to-consumer genetic testing** (saliva samples → ancestry + genetic predispositions), TIME 'invention of the year' 2008, 2021 merger ($6 bn), **2025 bankruptcy** and take-over by a non-profit research institute for $305 M.\n**Innovative**: no doctor's referral; health information for lay people; affordable; builds a genetic **database** for research.\n**Success**: pioneered a convenient at-home market; consumer curiosity and health concerns; network (Google…) → **venture capital**; **FDA approval** → scientific value and pharma partnerships.\n**Failure**: falling cost of testing → competition, **market saturation**, declining demand; **2023 data breach** (7 M customers) → lawsuits, $30 M settlement, loss of trust; **one-off sale business model** (no re-sales, add-ons, services) and failure to exploit the database (e.g. for drug development); instability at executive/board level after the merger."
+},
+{
+"k": "read",
+"t": "The business plan",
+"b": "A **formal written document**: vision, goals, market, strategies.\n**Target groups**: founders (planning, data analysis, evaluating the idea), **potential investors** (venture capital), **start-up incubators** (mentoring, resources, structure).\n**Objectives**: acquire **capital** (banks, VC, competitions), **blueprint** for founders, test vision against reality, plan the first years; enables **controlling** (deviation from targets?).\n**Nine elements** (Nagl 2020):\n- 1 **Executive summary**: key messages on max **2 pages** (idea, target group, market/competition, financing need) → first impression and preliminary decision\n- 2 **Business model**\n- 3 **Market analysis**\n- 4 **Goals & strategies**\n- 5 **Product portfolio**\n- 6 **Marketing & sales strategies**\n- 7 **Management & organisation**\n- 8 **Opportunities & threats**\n- 9 **Financial planning**\n- + appendices"
+},
+{
+"k": "read",
+"t": "Business model = idea + how to implement it",
+"b": "> A business model describes how an organisation **creates, delivers and captures value**. It is the **'core' of the business plan** (feasibility and uniqueness).\nTools: Business Model Builder, St. Galler Business Model Navigator, **Business Model Canvas** (checklist with 9 building blocks):\n|Block|Question|Examples|\n|Customer segments|For whom do we create value?|mass market, niche, diversified|\n|Value proposition|What benefit do we deliver?|similar value for less, cut customers' costs, better performance|\n|Distribution channels|How do we reach customers?|direct (own stores, website), indirect (wholesale, retail, agents)|\n|Customer relationships|What relationship do they expect?|self-service, automated, personal assistance|\n|Revenue streams|How do we make money?|asset sale, service/usage fee, subscription, licensing|\n|Key resources|What do we need?|physical, intellectual, human, financial|\n|Key activities|What must we do?|production, problem solving, network|\n|Key partnerships|Who are our partners?|suppliers, research organisations, alliances, joint ventures|\n|Cost structure|What are our main costs?|fixed/variable costs, economies of scale and scope|"
+},
+{
+"k": "mc",
+"q": "23andMe sold each customer one test and rarely anything after. Which canvas block was the weak point?",
+"o": [
+"Key partnerships",
+"Revenue streams",
+"Customer segments",
+"Distribution channels"
+],
+"c": 1,
+"w": "A one-off asset sale with no subscription, add-ons or services was a weak revenue model."
+},
+{
+"k": "mc",
+"q": "How long should the executive summary be?",
+"o": [
+"Max 2 pages",
+"At least 10 pages",
+"Half a page",
+"As long as the whole plan"
+],
+"c": 0,
+"w": "Concise key messages, 2 pages max."
+},
+{
+"k": "mc",
+"q": "Nespresso sells cheap machines but earns on capsules sold through its own boutiques and website. 'Own boutiques and website' belongs to which block?",
+"o": [
+"Value proposition",
+"Distribution channels (direct)",
+"Key partners",
+"Cost structure"
+],
+"c": 1,
+"w": "Direct distribution channels."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Which is NOT one of the 9 business-plan elements?",
+"o": [
+"Executive summary",
+"Financial planning",
+"Patent application",
+"Opportunities & threats"
+],
+"c": 2,
+"w": "Patents can appear under the product portfolio, but are not an element of their own."
+},
+{
+"k": "mc",
+"q": "'Subscription' and 'licensing' are examples of…",
+"o": [
+"key resources",
+"revenue streams",
+"customer relationships",
+"key activities"
+],
+"c": 1,
+"w": "Ways to make money."
+},
+{
+"k": "mc",
+"q": "Which was a reason for 23andMe's failure?",
+"o": [
+"FDA approval",
+"A 2023 data breach that damaged trust",
+"Being first to market",
+"Low-cost saliva tests"
+],
+"c": 1,
+"w": "Plus market saturation and a one-off sale model."
+}
+],
+"drill": [
+{
+"p": "A business plan is a formal ___ document.",
+"a": [
+"written"
+]
+},
+{
+"p": "Element 1 of the business plan: executive ___.",
+"a": [
+"summary"
+]
+},
+{
+"p": "The executive summary has at most ___ pages.",
+"a": [
+"2",
+"two"
+]
+},
+{
+"p": "Element 9 of the business plan: ___ planning.",
+"a": [
+"financial"
+]
+},
+{
+"p": "The 'core' of the business plan is the business ___.",
+"a": [
+"model"
+]
+},
+{
+"p": "A business model shows how a firm creates, delivers and ___ value.",
+"a": [
+"captures"
+]
+},
+{
+"p": "The Business Model Canvas has ___ building blocks.",
+"a": [
+"9",
+"nine"
+]
+},
+{
+"p": "Canvas block: For whom do we create value? = customer ___.",
+"a": [
+"segments"
+]
+},
+{
+"p": "Canvas block: What benefit do we deliver? = value ___.",
+"a": [
+"proposition"
+]
+},
+{
+"p": "Canvas block: How do we make money? = revenue ___.",
+"a": [
+"streams"
+]
+},
+{
+"p": "Own website and stores are ___ distribution channels.",
+"a": [
+"direct"
+]
+},
+{
+"p": "Wholesale, retailers and agents are ___ distribution channels.",
+"a": [
+"indirect"
+]
+},
+{
+"p": "Support organisations for early-stage businesses: start-up ___.",
+"a": [
+"incubators"
+]
+},
+{
+"p": "23andMe was the first ___-to-consumer genetic testing company.",
+"a": [
+"direct"
+]
+},
+{
+"p": "23andMe suffered a data ___ in 2023.",
+"a": [
+"breach"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Exercise (canvas for a biotech start-up): 'Partnership with a university hospital to run clinical validation' belongs in…",
+"o": [
+"Customer segments",
+"Key partnerships",
+"Revenue streams",
+"Value proposition"
+],
+"c": 1,
+"w": "Research organisations are typical key partners.",
+"ref": "Exercise · Business Model Canvas for a biotech start-up"
+},
+{
+"k": "mc",
+"q": "Exercise: 'Our CRISPR platform reduces patients' treatment costs by 30%' is an example of…",
+"o": [
+"Value proposition (helping customers reduce costs)",
+"Cost structure",
+"Key activity",
+"Distribution channel"
+],
+"c": 0,
+"w": "A benefit delivered to the customer.",
+"ref": "Exercise · Business Model Canvas"
+}
+]
+},
+{
+"id": "e5",
+"t": "Market analysis: research, ABC, SWOT, Porter's Five Forces",
+"src": "Lecture 5 (12 Nov) + seminar on SWOT",
+"learn": [
+{
+"k": "read",
+"t": "Market attractiveness and segments",
+"b": "Market attractiveness depends on **market volume**, **market quality** (ROI, price level), **competition** (number, structure, strategies) and **exogenous factors** (legal requirements, state interventions, **economic cycle**: expansion – peak – contraction – trough).\nSegments: **B2C** (private customers) vs **B2B** (business customers). Analyse the complete market (cars in Germany) or a **specific segment** (electric cars in Germany).\n**Market potential** = maximum market volume (total possible sales): number of potential customers, need vs. demand, saturation.\n**Information sources**: existing data (industry associations, national statistics, chambers of commerce, research institutes like the **DIW**, databases like Statista) or own **surveys/polls**; plus trends and forecasts."
+},
+{
+"k": "read",
+"t": "Competitor analysis and ABC analysis",
+"b": "**Competitor analysis**: strengths and weaknesses (size, revenue, employees, market share, marketing, market power) → competitive strategy. Tools: **ABC analysis**, **benchmarking**.\n**ABC analysis** (inventory management technique, based on the **Lorenz curve**: x = cumulative % of items, y = cumulative % of revenue; the 45° line = perfect equality):\n|Class|Impact (example)|\n|A|high: ~80% of revenue|\n|B|moderate: ~15%|\n|C|small: ~5%|\n→ prioritise products/customers, find niches."
+},
+{
+"k": "ex",
+"t": "ABC classification",
+"q": "A health-coaching company earns (in €k): diabetes prevention 400, smoking cessation 250, stress management 150, yoga 120, individual coaching 80. Total 1,000. Classify with A ≈ first 80%, B ≈ next 15%, C ≈ rest.",
+"s": [
+"Sort by revenue and accumulate: diabetes 40% → smoking 65% → stress 80% → yoga 92% → coaching 100%.",
+"Up to 80%: diabetes, smoking, stress = **A**.",
+"Next ~12–15%: yoga (to 92%) = **B**.",
+"Rest: individual coaching (8%) = **C**."
+],
+"a": "A: diabetes, smoking, stress · B: yoga · C: coaching"
+},
+{
+"k": "read",
+"t": "SWOT analysis",
+"b": "**S**trengths and **W**eaknesses are **internal** (resources, key competencies); **O**pportunities and **T**hreats are **external** (market, competition, suppliers, customers, exogenous factors).\n|SWOT matrix|Opportunities|Threats|\n|**Strengths**|**SO 'Matching'**: use S to capitalise on O|**ST 'Neutralisation'**: use S to counteract/avoid T|\n|**Weaknesses**|**WO 'Adaptation'**: reduce W to exploit O|**WT 'Defense/Conversion'**: address W to avoid T|\nSWOT in biotech, pros: structured, early identification of opportunities, risk awareness, strategic alignment and communication, continuous reassessment. Cons: **data dependency**, **bias** (subjective, information bias), **oversimplification**, **no clear prioritisation**, limited guidance on concrete actions."
+},
+{
+"k": "mc",
+"q": "A start-up has a strong patent (S) and a new EU funding programme opens (O). Using the patent to win the funding is which strategy?",
+"o": [
+"SO Matching",
+"WO Adaptation",
+"ST Neutralisation",
+"WT Defense"
+],
+"c": 0,
+"w": "Use a strength to capitalise on an opportunity."
+},
+{
+"k": "read",
+"t": "Resource-based vs market-based view, Porter's Five Forces",
+"b": "**Resource-based view** (inside-out): success comes from the quality and potential of **internal resources**: tangible (buildings, labs), intangible (IPR, reputation, brand), human (skills, motivation).\n**Market-based view** (outside-in): success depends on **external conditions**. **SCP paradigm** (Mason 1949, Bain 1959): **Structure → Conduct → Performance**. Downsides: defensive, limited scope for innovation.\n**Porter's Five Forces**: 1 **threat of new entrants** (capital requirements, brand loyalty, economies of scale, distribution access, regulation), 2 **bargaining power of suppliers** (supplier concentration, switching costs), 3 **bargaining power of buyers** (customer concentration, substitutes), 4 **threat of substitutes** (relative price/quality, switching costs), 5 **rivalry among existing competitors** (differentiation, marketing, R&D, alliances, M&A); plus exogenous factors (technological, legal, economic, social)."
+},
+{
+"k": "mc",
+"q": "High capital requirements and strict regulatory approval mainly reduce…",
+"o": [
+"rivalry among competitors",
+"the threat of new entrants",
+"buyer power",
+"the threat of substitutes"
+],
+"c": 1,
+"w": "They are entry barriers."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Which SWOT factors are external?",
+"o": [
+"Strengths and weaknesses",
+"Opportunities and threats",
+"Strengths and threats",
+"Only weaknesses"
+],
+"c": 1,
+"w": "O and T come from the environment."
+},
+{
+"k": "mc",
+"q": "SCP stands for…",
+"o": [
+"Strength–Cost–Profit",
+"Structure–Conduct–Performance",
+"Supply–Customer–Price",
+"Strategy–Control–Planning"
+],
+"c": 1,
+"w": "Mason/Bain, market-based view."
+},
+{
+"k": "mc",
+"q": "Selling to hospitals and labs (not private customers) is which segment?",
+"o": [
+"B2C",
+"B2B",
+"C2C",
+"B2G only"
+],
+"c": 1,
+"w": "Business-to-business."
+},
+{
+"k": "mc",
+"q": "A disadvantage of SWOT is…",
+"o": [
+"it covers internal and external factors",
+"it has no clear prioritisation mechanism",
+"it is structured",
+"it supports communication"
+],
+"c": 1,
+"w": "Plus data dependency, bias and oversimplification."
+}
+],
+"drill": [
+{
+"p": "Private customers = Business-to-___.",
+"a": [
+"customer",
+"consumer",
+"c"
+]
+},
+{
+"p": "Business customers = Business-to-___.",
+"a": [
+"business",
+"b"
+]
+},
+{
+"p": "Economic cycle: expansion – peak – contraction – ___.",
+"a": [
+"trough"
+]
+},
+{
+"p": "ABC analysis is based on the ___ curve.",
+"a": [
+"lorenz"
+]
+},
+{
+"p": "In ABC analysis, class ___ has the highest impact (~80%).",
+"a": [
+"a"
+]
+},
+{
+"p": "SWOT: strengths and weaknesses are ___ factors.",
+"a": [
+"internal"
+]
+},
+{
+"p": "SWOT: opportunities and threats are ___ factors.",
+"a": [
+"external"
+]
+},
+{
+"p": "SO strategy is called '___'.",
+"a": [
+"matching"
+]
+},
+{
+"p": "WO strategy is called '___'.",
+"a": [
+"adaptation"
+]
+},
+{
+"p": "ST strategy is called '___'.",
+"a": [
+"neutralisation",
+"neutralization"
+]
+},
+{
+"p": "WT strategy is called 'Defense' or '___'.",
+"a": [
+"conversion"
+]
+},
+{
+"p": "Inside-out view of strategy: the ___-based view.",
+"a": [
+"resource"
+]
+},
+{
+"p": "Outside-in view of strategy: the ___-based view.",
+"a": [
+"market"
+]
+},
+{
+"p": "SCP = Structure – Conduct – ___.",
+"a": [
+"performance"
+]
+},
+{
+"p": "Porter's framework has ___ forces.",
+"a": [
+"5",
+"five"
+]
+},
+{
+"p": "Force: threat of new ___.",
+"a": [
+"entrants"
+]
+},
+{
+"p": "Force: threat of ___.",
+"a": [
+"substitutes"
+]
+},
+{
+"p": "Force: bargaining power of suppliers and of ___.",
+"a": [
+"buyers",
+"customers"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Seminar 12 Nov: Which is a disadvantage of using SWOT in a biotech start-up?",
+"o": [
+"Early identification of opportunities",
+"Risk awareness",
+"Bias through subjective assessments and data dependency",
+"Strategic alignment"
+],
+"c": 2,
+"w": "From the seminar summary table.",
+"ref": "Seminar 12 Nov · SWOT in biotech"
+}
+]
+},
+{
+"id": "e6",
+"t": "Goals, generic strategies, elasticities and growth (Ansoff)",
+"src": "Lectures 5–6 (12 and 19 Nov)",
+"learn": [
+{
+"k": "read",
+"t": "From vision to daily operations",
+"b": "Goals must be **clearly defined and quantifiable** so that met/unmet goals can be identified (controlling, indicators).\nHierarchy (degree of specification increases downward):\n- 1 **Vision**: the 'North Star', what we want to achieve (\"Earth's most customer-centric company\")\n- 2 **Mission**: how we get there (\"…home furnishing products at prices so low that as many people as possible can afford them\")\n- 3 **Corporate philosophy**: orientation for stakeholders (vision + mission + values + strategies)\n- 4 **Strategic goals**: specific, quantifiable targets\n- 5 **Operative goals**: short-term, day-to-day activities (per division)"
+},
+{
+"k": "read",
+"t": "Porter's generic strategies",
+"b": "Two questions: **competitive advantage** (low cost vs. differentiation) × **strategic scope** (broad vs. narrow):\n|Scope|Low cost|Differentiation|\n|Broad|**Cost leadership**|**Differentiation**|\n|Narrow|**Cost focus**|**Differentiation focus**|\n- **Cost leadership** (→ price!): cut production cost via **learning curve**, **standardisation/automation**, **economies of scale**, **fixed cost degression** → more sales to price-sensitive customers, **entry barrier**.\n- **Differentiation**: quality, features (service, warranty), distribution, reputation/brand. Success makes demand **less price-sensitive**: the price elasticity **ε falls**.\n- **Focus**: a clearly defined **niche** with specific needs, served by cost or differentiation."
+},
+{
+"k": "read",
+"t": "Elasticities",
+"b": "> **Price elasticity of demand** ε_{p} = (%Δq) / (%Δp) (compare the absolute value)\nPrice +10%, quantity −10% → ε = 1 (unit elastic); quantity −15% → **1.5 (elastic)**; quantity −5% → **0.5 (inelastic)**. Example: a tax on cigarettes barely lowers demand → inelastic.\n> **Income elasticity** ε_{y} = (%Δq) / (%Δy)\n|ε_{y}|Type of good|\n|0 < ε_{y} < 1|**normal (necessity)**: income ↑ → demand ↑|\n|ε_{y} < 0|**inferior**: income ↑ → demand ↓|\n|ε_{y} > 1|**luxury**: income ↑ → demand ↑↑|\n> **Cross-price elasticity** ε_{AB} = (%Δq_{A}) / (%Δp_{B})\n|ε_{AB}|Relation|\n|> 0|**substitutes**: p_{B} ↑ → q_{A} ↑|\n|< 0|**complements**: p_{B} ↑ → q_{A} ↓|\n|= 0|**independent**|"
+},
+{
+"k": "ex",
+"t": "Calculate and interpret elasticities",
+"q": "(a) A lab kit's price rises 8% and quantity sold falls 12%. (b) Incomes rise 5% and demand for organic food rises 9%. (c) Printer prices rise 10% and ink cartridge sales fall 4%.",
+"s": [
+"(a) |ε_{p}| = 12/8 = **1.5** → **elastic** (customers react strongly; a differentiation strategy would aim to lower this).",
+"(b) ε_{y} = 9/5 = **1.8** > 1 → **luxury good**.",
+"(c) ε_{AB} = −4/10 = **−0.4** < 0 → **complements**."
+],
+"a": "1.5 elastic; 1.8 luxury; −0.4 complements"
+},
+{
+"k": "try",
+"q": "Price rises 20%, quantity demanded falls 5%. Price elasticity (absolute value)?",
+"n": 0.25,
+"tol": 0.001,
+"sol": "5/20 = **0.25** → inelastic."
+},
+{
+"k": "try",
+"q": "Income rises 10%, demand for instant noodles falls 3%. Income elasticity?",
+"n": -0.3,
+"tol": 0.001,
+"sol": "−3/10 = **−0.3** < 0 → inferior good."
+},
+{
+"k": "read",
+"t": "Growth: the Ansoff matrix",
+"b": "|Market / Product|Existing products|New products|\n|**Existing markets**|**Market penetration / concentration**|**Product development**|\n|**New markets**|**Market development**|**Diversification**|\nRisk rises from penetration (lowest) to **diversification (highest)**.\n- Market concentration: raise market share; easy in growing markets, hard in saturated ones.\n- Product development: build on an established customer base; important with short product life cycles.\n- Market development: use competencies in new segments or regions; fits firms specialised in a distinct product.\n- Diversification: most challenging, high change-management demands.\nTypes: **geographical** (new regions: growth, cost advantages, less currency risk) vs **product** diversification; **related** (strategic fit, synergies) vs **unrelated** (independent businesses, no value-chain match)."
+},
+{
+"k": "mc",
+"q": "A company sells its existing diagnostic test for the first time in South America. Ansoff strategy?",
+"o": [
+"Market penetration",
+"Product development",
+"Market development",
+"Diversification"
+],
+"c": 2,
+"w": "Existing product, new market."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "A cheap, standardised generic drug sold to the whole market is…",
+"o": [
+"Cost leadership",
+"Differentiation",
+"Differentiation focus",
+"Diversification"
+],
+"c": 0,
+"w": "Broad scope + low cost."
+},
+{
+"k": "mc",
+"q": "Cross-price elasticity of +0.8 between butter and margarine means they are…",
+"o": [
+"complements",
+"substitutes",
+"independent",
+"luxury goods"
+],
+"c": 1,
+"w": "Positive → substitutes."
+},
+{
+"k": "mc",
+"q": "How does a successful differentiation strategy affect price elasticity of demand?",
+"o": [
+"It rises",
+"It falls",
+"It becomes negative",
+"No effect"
+],
+"c": 1,
+"w": "Customers become less price-sensitive."
+},
+{
+"k": "try",
+"q": "Price falls 4%, quantity rises 10%. Price elasticity (absolute)?",
+"n": 2.5,
+"tol": 0.001,
+"sol": "10/4 = **2.5** → elastic."
+},
+{
+"k": "mc",
+"q": "Which Ansoff strategy carries the highest risk?",
+"o": [
+"Market penetration",
+"Product development",
+"Market development",
+"Diversification"
+],
+"c": 3,
+"w": "New product in a new market."
+}
+],
+"drill": [
+{
+"p": "The 'North Star' of a company is its ___.",
+"a": [
+"vision"
+]
+},
+{
+"p": "How a company gets to its vision: the ___.",
+"a": [
+"mission"
+]
+},
+{
+"p": "Short-term, day-to-day targets are ___ goals.",
+"a": [
+"operative",
+"operational"
+]
+},
+{
+"p": "Porter: broad scope + low cost = cost ___.",
+"a": [
+"leadership"
+]
+},
+{
+"p": "Porter: narrow scope + uniqueness = differentiation ___.",
+"a": [
+"focus"
+]
+},
+{
+"p": "Cost leadership uses economies of ___.",
+"a": [
+"scale"
+]
+},
+{
+"p": "Falling fixed cost per unit as output grows: fixed cost ___.",
+"a": [
+"degression"
+]
+},
+{
+"p": "Price elasticity = %Δquantity / %Δ___",
+"a": [
+"price"
+]
+},
+{
+"p": "If the absolute price elasticity is above 1, demand is ___.",
+"a": [
+"elastic"
+]
+},
+{
+"p": "If the absolute price elasticity is below 1, demand is ___.",
+"a": [
+"inelastic"
+]
+},
+{
+"p": "Income elasticity < 0: ___ good.",
+"a": [
+"inferior"
+]
+},
+{
+"p": "Income elasticity > 1: ___ good.",
+"a": [
+"luxury"
+]
+},
+{
+"p": "Income elasticity between 0 and 1: normal or ___ good.",
+"a": [
+"necessity"
+]
+},
+{
+"p": "Cross-price elasticity > 0: ___.",
+"a": [
+"substitutes"
+]
+},
+{
+"p": "Cross-price elasticity < 0: ___.",
+"a": [
+"complements"
+]
+},
+{
+"p": "Ansoff: existing product, existing market = market ___.",
+"a": [
+"penetration",
+"concentration"
+]
+},
+{
+"p": "Ansoff: new product, existing market = product ___.",
+"a": [
+"development"
+]
+},
+{
+"p": "Ansoff: existing product, new market = market ___.",
+"a": [
+"development"
+]
+},
+{
+"p": "Ansoff: new product, new market = ___.",
+"a": [
+"diversification"
+]
+},
+{
+"p": "Diversification with strategic fit and synergies: ___ diversification.",
+"a": [
+"related"
+]
+}
+],
+"exe": [
+{
+"k": "try",
+"q": "Practice calculation: The price of a sequencing service rises from €200 to €220 and monthly orders fall from 500 to 425. Price elasticity (absolute, using % changes from the start values)?",
+"n": 1.5,
+"tol": 0.001,
+"sol": "%Δp = +10%; %Δq = −75/500 = −15% → **1.5** (elastic).",
+"ref": "Practice calculation (Lecture 6 elasticities)"
+},
+{
+"k": "mc",
+"q": "Seminar 19 Nov: When should a company AVOID diversification?",
+"o": [
+"When its core business is strong and it has relevant competencies",
+"When it lacks knowledge of the new market's risks and the needed competencies",
+"When synergies are large",
+"When it has clear goals"
+],
+"c": 1,
+"w": "Also: unrelated diversification without synergies = high complexity and cost.",
+"ref": "Seminar 19 Nov · growth strategies"
+}
+]
+},
+{
+"id": "e7",
+"t": "Diversification logic, BCG portfolio and the marketing mix",
+"src": "Lecture 7 (26 Nov)",
+"learn": [
+{
+"k": "read",
+"t": "Why firms diversify (Grant 2013)",
+"b": "- **Growth** (market share, revenue; escape stagnant industries like tobacco, oil, newspapers). But purely growth-driven diversification, especially by acquisition, tends to **destroy shareholder value**.\n- **Risk spreading**: smoother profits. But investors can diversify their own portfolios more effectively, and diversification only lowers **unsystematic** risk, not **systematic** risk.\n- **Value creation**: higher total profitability under common ownership, fuller use of resources and capabilities, use of surplus cash.\n**Porter's three 'essential tests'**:\n- **Attractiveness test**: the target industry must be structurally attractive (or made so).\n- **Cost-of-entry test**: entry costs must not capitalise all future profits.\n- **Better-off test**: the new unit or the company must gain a competitive advantage from the link (synergies). This test has **primacy**: diversification can work even in unattractive industries if synergies are strong."
+},
+{
+"k": "read",
+"t": "Where the advantage comes from",
+"b": "**Economies of scope** = savings from producing several products together: lower average cost by **sharing resources and capabilities** (labs, distribution, brands, technology, marketing, management).\n**Economies from internalising transactions**: exchanging hard-to-imitate intangibles internally; **internal capital market** (avoids costs of issuing shares/bonds, better information, but risk of political misallocation); **internal labour market** (no hiring/firing costs, better information on candidates).\nAvoid diversification when the core business is in a weak phase, knowledge of the new market's risks or the needed competencies is lacking, or it is **unrelated** without synergies (high complexity = cost), or goals are unclear."
+},
+{
+"k": "read",
+"t": "Product portfolio and the BCG matrix",
+"b": "Business-plan element 5: show how products generate profit and **differ from existing offers** (substitutes, imitation barriers, **USP**), with legal requirements (approvals, licences) and IP (patents, trademarks, trade secrets).\n**BCG matrix** (Boston Consulting Group): y = **market growth** (attractiveness), x = **relative market share**.\n|Growth / Share|High share|Low share|\n|High growth|**Stars**|**Question marks**|\n|Low growth|**Cash cows**|**Poor dogs ('pets')**|\nLink to the life cycle: question marks ≈ start-up, stars ≈ growth, cash cows ≈ maturity, dogs ≈ decline."
+},
+{
+"k": "mc",
+"q": "A mature product with a high market share in a slow-growing market is a…",
+"o": [
+"Star",
+"Question mark",
+"Cash cow",
+"Poor dog"
+],
+"c": 2,
+"w": "Low growth + high share → generates cash."
+},
+{
+"k": "read",
+"t": "Marketing and the 4 Ps",
+"b": "**Marketing** = planning, coordinating and controlling **all business activities** to create **value for customers** (Bruhn 2025).\n**Exchange process**: a **need** can be solved by **make, buy, let make, rent** → a solution is exchanged for compensation → **competitive advantage** through customer value (USP, WTP, ability to pay) → purchase → **after-sales** experience: **net benefit = experienced benefit − cost** → repeat purchase?\n**Marketing management process**: 1 **analysis** (situation, SWOT) → 2 **planning** (strategic: objectives, market selection, segmentation, market approach, participant strategy, 4 Ps; operational: budget, instruments) → 3 **implementation** (marketing mix) → 4 **control** (effectiveness, efficiency).\n**Marketing mix = the 4 Ps**:\n|P|Decisions|\n|**Product**|portfolio, quality, services, warranty → USP|\n|**Price**|price setting (cost vs. customer value, market, demand), discounts, promotions|\n|**Place**|distribution: direct vs indirect, logistics, intermediaries|\n|**Promotion**|communication: advertising, social media, sales promotion, sponsoring, PR|"
+},
+{
+"k": "mc",
+"q": "Deciding whether to sell a lab device through your own web shop or through distributors is which P?",
+"o": [
+"Product",
+"Price",
+"Place",
+"Promotion"
+],
+"c": 2,
+"w": "Distribution policy = Place."
+},
+{
+"k": "mc",
+"q": "Which of Porter's tests has primacy?",
+"o": [
+"Attractiveness test",
+"Cost-of-entry test",
+"Better-off test",
+"None"
+],
+"c": 2,
+"w": "Strong synergies can make diversification work even in unattractive industries."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Diversification only lowers which type of risk?",
+"o": [
+"Systematic",
+"Unsystematic",
+"Currency",
+"Legal"
+],
+"c": 1,
+"w": "Systematic (market-wide) risk remains."
+},
+{
+"k": "mc",
+"q": "A new product with low market share in a fast-growing market is a…",
+"o": [
+"Star",
+"Question mark",
+"Cash cow",
+"Poor dog"
+],
+"c": 1,
+"w": "Needs investment; could become a star."
+},
+{
+"k": "mc",
+"q": "Net benefit (after-sales) =",
+"o": [
+"price − cost",
+"experienced benefit − cost",
+"revenue − profit",
+"WTP × quantity"
+],
+"c": 1,
+"w": "From the exchange process."
+},
+{
+"k": "mc",
+"q": "Which is the correct order of the marketing management process?",
+"o": [
+"Planning, analysis, control, implementation",
+"Analysis, planning, implementation, control",
+"Implementation, analysis, planning, control",
+"Control, planning, analysis, implementation"
+],
+"c": 1,
+"w": "Analysis → planning → implementation → control."
+}
+],
+"drill": [
+{
+"p": "Porter's diversification test 1: the ___ test.",
+"a": [
+"attractiveness"
+]
+},
+{
+"p": "Porter's diversification test 2: the cost-of-___ test.",
+"a": [
+"entry"
+]
+},
+{
+"p": "Porter's diversification test 3: the better-___ test.",
+"a": [
+"off"
+]
+},
+{
+"p": "Savings from producing several products together: economies of ___.",
+"a": [
+"scope"
+]
+},
+{
+"p": "Diversification lowers only ___ risk.",
+"a": [
+"unsystematic"
+]
+},
+{
+"p": "BCG = Boston ___ Group.",
+"a": [
+"consulting"
+]
+},
+{
+"p": "BCG axes: market growth and relative market ___.",
+"a": [
+"share"
+]
+},
+{
+"p": "High growth, high share: ___.",
+"a": [
+"stars",
+"star"
+]
+},
+{
+"p": "High growth, low share: question ___.",
+"a": [
+"marks",
+"mark"
+]
+},
+{
+"p": "Low growth, high share: cash ___.",
+"a": [
+"cows",
+"cow"
+]
+},
+{
+"p": "Low growth, low share: poor ___ (pets).",
+"a": [
+"dogs",
+"dog"
+]
+},
+{
+"p": "Ways to meet a need: make, buy, let make, ___.",
+"a": [
+"rent"
+]
+},
+{
+"p": "Net benefit = experienced benefit − ___",
+"a": [
+"cost",
+"costs"
+]
+},
+{
+"p": "The marketing mix is the 4 ___.",
+"a": [
+"ps",
+"p's",
+"p"
+]
+},
+{
+"p": "4 Ps: product, price, place and ___.",
+"a": [
+"promotion"
+]
+},
+{
+"p": "Distribution decisions belong to the P called ___.",
+"a": [
+"place"
+]
+},
+{
+"p": "Marketing process: analysis, planning, implementation, ___.",
+"a": [
+"control"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Seminar 26 Nov: An advantage of DIRECT distribution (own channels) is…",
+"o": [
+"no need for own logistics",
+"full control over customer contact, pricing and data",
+"instant access to many retailers",
+"lower fixed costs"
+],
+"c": 1,
+"w": "Indirect channels give reach and lower own effort but less control and margin.",
+"ref": "Seminar 26 Nov · direct vs indirect distribution"
+}
+]
+},
+{
+"id": "e8",
+"t": "Marketing strategy, distribution and the 7 Ps",
+"src": "Lecture 8 (3 Dec) + seminars 26 Nov and 3 Dec",
+"learn": [
+{
+"k": "read",
+"t": "Direct vs indirect distribution (seminar 26 Nov)",
+"b": "|Direct distribution|Indirect distribution|\n|+ immediate information on customer needs and the market|+ faster, wider market access (wholesalers, retailers, online marketplaces)|\n|+ more control over branding, pricing, customer experience|+ lower initial costs (logistics handled by intermediaries)|\n|+ higher margins (no intermediaries)|+ less time and effort → focus on the core business|\n|+ direct feedback, stronger relationships and loyalty|− dependency on intermediaries|\n|+ faster delivery, efficient supply chain; room to explain complex products|− less control over branding, pricing, relationships|\n|− high initial costs (logistics, warehouses, marketing)|− lower margins (intermediary fees)|\n|− limited reach; expansion takes effort and investment|− less direct feedback, weaker customer connection|\n|− more admin and operational responsibility||"
+},
+{
+"k": "read",
+"t": "Marketing strategy tools",
+"b": "**Strategy matrix** (market attractiveness × relative competitive advantage, Bruhn): high attractiveness + strong position → **invest, maintain market leadership**; middle field → **growth** or **gradual disinvestment / absorption**; low attractiveness + weak position → **disinvestment**, or **skimming**.\n**Market coverage strategies** (segments × products): **niche specialisation**, **performance (product) specialisation**, **market specialisation**, **selective specialisation**, **total market coverage**, **segment-of-one**.\n**Paradigm shift**: from **transaction marketing** to **relationship marketing (CRM)**, with the **3 Rs**: **recruitment, retention, recovery** of customers. Inside-out vs outside-in perspective."
+},
+{
+"k": "read",
+"t": "Communication and the extended marketing mix",
+"b": "Communication model: **who** (sender) says **what** (message) **how** (medium) **to whom** (receiver), judged by **effectiveness** and **efficiency**.\nMarketing mix = **4 Ps** (product, price, place, promotion) **+ 3 Ps** (especially for services):\n|P|Meaning|Examples|\n|**People**|human resources|employees, sales staff, customer service|\n|**Process**|systems and procedures|order handling, delivery steps, complaint handling|\n|**Physical evidence**|tangible elements|store environment, packaging, receipts|\nSales environments differ: **B2B** (business customers, longer, relationship-based sales processes) vs **B2C** (private customers). The **customer journey** has many touchpoints (digital marketing)."
+},
+{
+"k": "read",
+"t": "Marketing mix over the product life cycle (seminar 3 Dec)",
+"b": "|Phase|Product|Price|Promotion|Place|\n|**Introduction**|innovation / add-on / modification|premium (recover R&D) or low (build customer base)|create **awareness**|direct or indirect|\n|**Growth**|improvements for customer needs|competitive (discounts)|targeted (influencers, loyalty programmes)|**scale up** distribution|\n|**Maturity**|**differentiation** (USP, packaging)|competitive|strong campaigns to defend **market share**|efficient distribution|\n|**Decline**|reposition or discontinue|price reductions|limited, targeted|**selective**|"
+},
+{
+"k": "mc",
+"q": "A diagnostics start-up sells a complex new test and needs close contact to explain it and gather feedback. Which distribution fits best at first?",
+"o": [
+"Indirect via wholesalers",
+"Direct",
+"Online marketplace only",
+"No distribution"
+],
+"c": 1,
+"w": "Direct: room for information on complex products, direct feedback, more control."
+},
+{
+"k": "mc",
+"q": "The friendliness of hotline staff and the speed of complaint handling belong to which extra Ps?",
+"o": [
+"Price and place",
+"People and process",
+"Product and promotion",
+"Physical evidence only"
+],
+"c": 1,
+"w": "People (staff) and process (procedures)."
+},
+{
+"k": "mc",
+"q": "In the maturity phase the marketing mix typically focuses on…",
+"o": [
+"creating awareness",
+"differentiation and defending market share",
+"discontinuing the product",
+"premium pricing to recover R&D"
+],
+"c": 1,
+"w": "USP, packaging, strong campaigns, competitive prices."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "The 3 Rs of relationship marketing are…",
+"o": [
+"reduce, reuse, recycle",
+"recruitment, retention, recovery",
+"revenue, return, risk",
+"research, release, review"
+],
+"c": 1,
+"w": "Customer recruitment, retention and recovery."
+},
+{
+"k": "mc",
+"q": "A packaging redesign and a nicer shop interior are part of…",
+"o": [
+"People",
+"Process",
+"Physical evidence",
+"Place"
+],
+"c": 2,
+"w": "Tangible elements."
+},
+{
+"k": "mc",
+"q": "A typical disadvantage of indirect distribution is…",
+"o": [
+"high initial logistics costs",
+"lower margins due to intermediary fees",
+"limited market reach",
+"more admin work"
+],
+"c": 1,
+"w": "Plus dependency and less control."
+}
+],
+"drill": [
+{
+"p": "Distribution through own stores or website: ___ distribution.",
+"a": [
+"direct"
+]
+},
+{
+"p": "Indirect distribution gives lower profit ___ because of intermediary fees.",
+"a": [
+"margins"
+]
+},
+{
+"p": "Marketing mix for services: 4 Ps + ___ Ps.",
+"a": [
+"3",
+"three"
+]
+},
+{
+"p": "Extra P: employees and service staff = ___.",
+"a": [
+"people"
+]
+},
+{
+"p": "Extra P: systems and procedures = ___.",
+"a": [
+"process"
+]
+},
+{
+"p": "Extra P: tangible elements like packaging = physical ___.",
+"a": [
+"evidence"
+]
+},
+{
+"p": "CRM = customer ___ management/marketing.",
+"a": [
+"relationship"
+]
+},
+{
+"p": "Relationship marketing: recruitment, retention and ___.",
+"a": [
+"recovery"
+]
+},
+{
+"p": "Communication model: sender, message, medium, ___.",
+"a": [
+"receiver"
+]
+},
+{
+"p": "Coverage strategy serving one single customer: segment-of-___.",
+"a": [
+"one"
+]
+},
+{
+"p": "Introduction phase promotion aims to create ___.",
+"a": [
+"awareness"
+]
+},
+{
+"p": "Decline phase distribution becomes ___.",
+"a": [
+"selective"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Seminar 3 Dec: In the introduction phase, a company with high development costs and few competitors will most likely choose…",
+"o": [
+"premium pricing to recover development costs",
+"heavy discounts",
+"selective distribution only",
+"discontinuation"
+],
+"c": 0,
+"w": "Alternatively a low price to build a customer base, depending on the market.",
+"ref": "Seminar 3 Dec · marketing mix over the life cycle"
+}
+]
+},
+{
+"id": "e9",
+"t": "Management, strategy and leadership",
+"src": "Lecture 9 (10 Dec)",
+"learn": [
+{
+"k": "read",
+"t": "Management & organisation in the business plan",
+"b": "Element 7 of the business plan. **Competitive advantage = management + human resources** (qualifications, skills, experience, soft skills).\nOrganisation covers processes, organisational structure (hierarchy vs matrix), controlling and reporting, information system, **key performance indicators (KPIs)**. Strategy (targets) vs operations (activities).\n**Value chain** = the activities by which a business **adds value**: product development/design → production → marketing → consumption (and recycling).\n**Value chain analysis**: all activities of the organisation → maximise customer value, competitive advantage.\n**Value-added flow analysis**: one specific process, split into **value-added**, **non-value-added**, and **non-value-added but required** steps."
+},
+{
+"k": "read",
+"t": "What strategy is",
+"b": "Three classic definitions:\n- **Chandler (1962)**: determining the long-run goals of an enterprise, adopting courses of action and allocating the resources needed to reach them.\n- **Andrews (1971)**: the pattern of objectives and major policies that defines what business the company is in and what kind of company it is.\n- **Hitt et al. (2009)**: an integrated, coordinated set of commitments and actions to **exploit core competencies** and gain a **competitive advantage**.\n**Purpose of enterprises** (mainstream view): (i) **competitive advantage** that competitors can't duplicate or find too costly to imitate (only temporary); (ii) **above-average returns** (else investors withdraw). Increasingly also: owner/employee satisfaction, socio-economic and community development, environmental protection.\n**Roles of strategy**: **decision support** (narrows options, integrates knowledge, analytics), **coordinating device** (communication, aligns stakeholders on targets), **target** (aspirations that motivate)."
+},
+{
+"k": "read",
+"t": "Three levels of decision-making",
+"b": "|Aspect|Strategy|Tactics|Operational|\n|Focus|sustainable competitive advantage|implementing strategy|day-to-day operations|\n|Who|senior management, board|head of business unit / function|supervisors|\n|Scope|whole organisation|business unit or function (e.g. marketing)|department|\n|Time horizon|long (3–5+ years)|medium (months–years)|short (days–months)|\n|Uncertainty|high|some|high certainty|\n|Complexity|high|moderate|simple|\n|Metrics|revenue growth, market share|quality|cost reduction, productivity|\n|Example|launch a product, enter a market, big investment|advertising, price change, rebates|reorder stock, schedule jobs|"
+},
+{
+"k": "mc",
+"q": "A lab manager decides to reorder pipette tips and reschedules two technicians' shifts. Which decision level?",
+"o": [
+"Strategic",
+"Tactical",
+"Operational",
+"Normative"
+],
+"c": 2,
+"w": "Day-to-day, short-term, department level."
+},
+{
+"k": "read",
+"t": "Management functions and leadership",
+"b": "**Four management functions**: **planning** (goals and actions; strategic targets and operative objectives; **SMART**: specific, measurable, attainable, relevant, time frame), **organising** (allocate and arrange resources through the structure), **leading** (guide and **motivate** people), **controlling** (monitor; adapt when there are deviations).\nOrganisational structures: **hierarchical** (top-down), **divisional**, **functional**, **matrix**.\n**Transactional vs transformational leadership**:\n|Transactional|Transformational|\n|task completion: clear expectations → rewards and punishments|creates a **vision**, communication and commitment|\n|**extrinsic** motivation|**intrinsic** motivation (inspiration, shared purpose)|\n|highly structured process|leadership skills: emotional intelligence, relationships, support|\n**Management by Objectives (MbO)**: collaborative, **participative goal setting**; specific, measurable goals with responsibilities and a time frame; maybe variable salary; individual goals **cascade** from organisational strategy; **flexibility in the means**.\n**Good feedback** is **relevant** (clear reference), **specific**, **authentic** (objective, fair), **timely** (immediate) and **frequent**."
+},
+{
+"k": "mc",
+"q": "A team leader motivates by sharing an inspiring vision for a new therapy and building commitment. This is…",
+"o": [
+"transactional leadership",
+"transformational leadership",
+"Management by Objectives only",
+"laissez-faire"
+],
+"c": 1,
+"w": "Vision + intrinsic motivation."
+},
+{
+"k": "mc",
+"q": "Which is a risk of MbO, as discussed in the seminar?",
+"o": [
+"Goals become too participative",
+"Overly rigid or short-term goals can reduce innovation",
+"Employees understand their goals",
+"Goals are aligned with strategy"
+],
+"c": 1,
+"w": "MbO works best in stable settings; in dynamic ones rigid goals can backfire."
+}
+],
+"quiz": [
+{
+"k": "mc",
+"q": "Which management function monitors results and adapts strategies when there are deviations?",
+"o": [
+"Planning",
+"Organising",
+"Leading",
+"Controlling"
+],
+"c": 3,
+"w": "Controlling."
+},
+{
+"k": "mc",
+"q": "Which definition of strategy stresses exploiting core competencies to gain competitive advantage?",
+"o": [
+"Chandler (1962)",
+"Andrews (1971)",
+"Hitt et al. (2009)",
+"Adam Smith (1776)"
+],
+"c": 2,
+"w": "Hitt et al."
+},
+{
+"k": "mc",
+"q": "A step in a process that adds no value but is legally required (e.g. a safety check) is…",
+"o": [
+"value-added",
+"non-value-added",
+"non-value-added but required",
+"a KPI"
+],
+"c": 2,
+"w": "From value-added flow analysis."
+},
+{
+"k": "mc",
+"q": "Good feedback should be…",
+"o": [
+"delayed until the annual review",
+"relevant, specific, authentic, timely and frequent",
+"general and vague",
+"based on rumours"
+],
+"c": 1,
+"w": "Five features from the lecture."
+}
+],
+"drill": [
+{
+"p": "Competitive advantage = management + human ___.",
+"a": [
+"resources"
+]
+},
+{
+"p": "KPI = key performance ___.",
+"a": [
+"indicator",
+"indicators"
+]
+},
+{
+"p": "Analysis of one process into value-added and non-value-added steps: value-added ___ analysis.",
+"a": [
+"flow"
+]
+},
+{
+"p": "Strategy definition with goals, courses of action and resource allocation (1962): ___.",
+"a": [
+"chandler"
+]
+},
+{
+"p": "Purpose of enterprises: competitive advantage and above-___ returns.",
+"a": [
+"average"
+]
+},
+{
+"p": "Strategy roles: decision support, coordinating device and ___.",
+"a": [
+"target"
+]
+},
+{
+"p": "Decision level with a 3–5+ year horizon: ___.",
+"a": [
+"strategy",
+"strategic"
+]
+},
+{
+"p": "Decision level of a business-unit head (e.g. price change): ___.",
+"a": [
+"tactics",
+"tactical"
+]
+},
+{
+"p": "Management functions: planning, organising, leading, ___.",
+"a": [
+"controlling"
+]
+},
+{
+"p": "SMART: Specific, Measurable, Attainable, Relevant, ___ frame.",
+"a": [
+"time"
+]
+},
+{
+"p": "Leadership with rewards and punishments, extrinsic motivation: ___.",
+"a": [
+"transactional"
+]
+},
+{
+"p": "Leadership with vision and intrinsic motivation: ___.",
+"a": [
+"transformational"
+]
+},
+{
+"p": "MbO = Management by ___.",
+"a": [
+"objectives"
+]
+},
+{
+"p": "In MbO, individual goals ___ down from the organisation's strategy.",
+"a": [
+"cascade"
+]
+},
+{
+"p": "Feedback should be relevant, specific, authentic, timely and ___.",
+"a": [
+"frequent"
+]
+}
+],
+"exe": [
+{
+"k": "mc",
+"q": "Seminar (MbO): How does participative goal-setting contribute to motivation?",
+"o": [
+"It removes all goals",
+"Employees help set goals, so they feel ownership and commitment",
+"It replaces salary",
+"It makes goals vague"
+],
+"c": 1,
+"w": "Participation → ownership → intrinsic motivation and accountability.",
+"ref": "Seminar 10 Dec · Management by Objectives"
+}
+]
+}
+]
+}

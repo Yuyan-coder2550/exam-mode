@@ -97,6 +97,7 @@ nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:
 .opts{display:grid;gap:8px;margin-top:12px}
 .opts button{text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);min-height:48px}
 .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opts button.on{border-color:var(--c,var(--ink));box-shadow:inset 0 0 0 1px var(--c,var(--ink))}
 .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:16px}
 .fb.ok{background:color-mix(in srgb,var(--ok) 13%,transparent);border:1px solid var(--ok)}
@@ -179,10 +180,26 @@ function md(src){
   }
   flush();return out.join('');
 }
+const mdi=s=>md(s).replace(/^<p>|<\/p>$/g,'');
 /* answer checking */
 const norm=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[−–—]/g,'-').replace(/[×·*]/g,'x').replace(/^(the|a|an)\s+/,'').replace(/[\s.,;:'"`()!?\[\]{}^_]/g,'');
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 2;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
-function textMatch(input,answers){const x=norm(input);if(!x)return {ok:false};for(const a of answers){const y=norm(a);if(x===y)return {ok:true}}for(const a of answers){const y=norm(a);if(y.length>=6&&/[a-z]{4}/.test(y)&&lev(x,y)<=1)return {ok:true,typo:a}}return {ok:false}}
+/* explanation for drill-based test questions without their own: the full sentence + the lesson line(s) that mention the answer */
+function autoWhy(t,i){const full=i.p.replace('___','**'+i.a[0]+'**');
+  const nl=x=>String(x||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[_{}^*`>]/g,'').replace(/[−–—]/g,'-');
+  const rx=w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?()[\]\\|$]/g,'\\$&')+'([^a-z0-9]|$)');
+  const keys=i.a.map(a=>nl(a).trim()).filter(k=>k.length>=1).map(rx);
+  const stop=new Set(['with','from','that','this','have','into','than','what','which','when','called','used','also','about','their','there','they','gives','given','each','more','most','only','same','other']);
+  const words=[...new Set(nl(i.p.replace('___',' ')).split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!stop.has(w)))].map(rx);const c=[];
+  for(const st of t.learn)if(st.k==='read'||st.k==='ex'){const txt=st.k==='read'?st.b:[st.q,...st.s,st.a].join('\n');
+    for(const ln of txt.split('\n')){const L=ln.replace(/^[-> ]+/,'').trim();if(!L||L.startsWith('|---')||c.some(x=>x.l===L))continue;const n=nl(L);
+      const hit=keys.some(k=>k.test(n)),pw=words.filter(w=>w.test(n)).length,sc=(hit?3:0)+pw;
+      if(hit&&(pw>=1||words.length<2)||pw>=2)c.push({l:L,t:st.t,sc:sc+Math.min(L.length,160)/1000})}}
+  c.sort((a,b)=>b.sc-a.sc);const lines=c.length?c.filter((x,k)=>k<2&&x.sc>=c[0].sc*0.6):[];
+  return full+(lines.length?'\n\nFrom the lesson'+(lines[0].t?` (“${lines[0].t}”)`:'')+':\n'+lines.map(x=>'> '+x.l.replace(/^\|(.*)\|$/,(m,cc)=>cc.split('|').map(z=>z.trim()).join(' · '))).join('\n'):'')}
+function textMatch(input,answers,strict){const x=norm(input);if(!x)return {ok:false};for(const a of answers){const y=norm(a);if(x===y)return {ok:true}}for(const a of answers){const y=norm(a);if(y.length>=6&&/[a-z]{4}/.test(y)&&lev(x,y)<=1)return strict?{ok:false,near:a}:{ok:true,typo:a}}return {ok:false}}
+/* subjects with strict:true in manifest (biology: the professor marks exact wording) accept no misspellings */
+const TS={};function strictFor(id,x){const tid=(x&&x.topic&&x.topic.id)||String(id||'').split(':')[0];const m=M.subjects.find(m=>m.id===TS[tid]);return !!(m&&m.strict)}
 function parseNum(s){s=String(s||'').trim().replace(/−/g,'-').replace(/\s+/g,'');if(/^[-+]?\d+,\d+/.test(s)&&!s.includes('.'))s=s.replace(',','.');const m=s.match(/^([-+]?\d*\.?\d+)(?:(?:[x×*·]10\^?|e)([-+]?\d+))?/i);if(!m)return NaN;return parseFloat(m[1])*(m[2]!==undefined?Math.pow(10,+m[2]):1)}
 function numMatch(input,target,tol){const v=parseNum(input);if(isNaN(v))return false;if(target===0)return Math.abs(v)<1e-9;return Math.abs(v-target)/Math.abs(target)<=(tol??0.02)}
 
@@ -207,6 +224,8 @@ function mergeP(a,b){a=a||{};b=b||{};const newer=(b.u||0)>=(a.u||0)?b:a,older=ne
     out.t[k]=Object.assign({},y,x,{c,tests,step:Math.max(x.step||0,y.step||0)})}
   out.plan=Object.assign({},older.plan||{},newer.plan||{});
   out.exams=Object.assign({},older.exams||{},newer.exams||{});out.load=Object.assign({},older.load||{},newer.load||{});
+  out.ds={};for(const s of [a.ds||{},b.ds||{}])for(const k in s)out.ds[k]=[...new Set([...(out.ds[k]||[]),...s[k]])].sort().slice(-20);
+  out.px={};for(const s of [a.px||{},b.px||{}])for(const k in s){const seen=new Set();out.px[k]=[...(out.px[k]||[]),...s[k]].filter(z=>{const key=z.d+':'+z.s;if(seen.has(key))return false;seen.add(key);return true}).sort((p,q)=>p.d-q.d).slice(-40)}
   if(older.planStart&&newer.planStart)out.planStart=older.planStart<newer.planStart?older.planStart:newer.planStart;
   return out}
 async function pushRemote(){if(!docRef||!cloudReady||saving||!dirty)return;saving=true;dirty=false;try{await docRef.set(JSON.parse(JSON.stringify(P)));setSync('Synced across your devices')}catch(e){if(e&&(e.code==='invalid_argument'||e.code==='revoked')){docRef=null;saving=false;setSync('Saved on this device (ask the owner for Contributor access to sync)');return}setSync(e&&e.code==='quota_exceeded'?'Cloud storage full — saved on this device':'Saved on this device; cloud sync will retry');dirty=true}saving=false;if(dirty){clearTimeout(saveT);saveT=setTimeout(pushRemote,3000)}}
@@ -283,7 +302,7 @@ const D=id=>P.d[id]||(P.d[id]={c:0,b:0,due:0,w:0});
 /* ---------- content ---------- */
 let M=null;const S={};
 async function loadJSON(p){const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error(p+' '+r.status);return r.json()}
-async function subject(id){if(S[id])return S[id];const m=M.subjects.find(s=>s.id===id);if(!m||!m.file)return null;const s=await loadJSON(m.file);s.topics.forEach((t,i)=>{t.n=i+1;t.subj=s.id;t.checks=t.learn.map((x,j)=>({...x,id:t.id+':L'+j})).filter(x=>x.k==='try'||x.k==='mc');t.extra=(t.quiz||[]).map((x,j)=>({...x,id:t.id+':Q'+j}));t.items=(t.drill||[]).map((x,j)=>({...x,id:t.id+':D'+j}));t.exe=(t.exe||[]).map((x,j)=>({...x,id:t.id+':E'+j}))});S[id]=s;return s}
+async function subject(id){if(S[id])return S[id];const m=M.subjects.find(s=>s.id===id);if(!m||!m.file)return null;const s=await loadJSON(m.file);s.topics.forEach((t,i)=>{t.n=i+1;t.subj=s.id;TS[t.id]=s.id;t.checks=t.learn.map((x,j)=>({...x,id:t.id+':L'+j})).filter(x=>x.k==='try'||x.k==='mc');t.extra=(t.quiz||[]).map((x,j)=>({...x,id:t.id+':Q'+j}));t.items=(t.drill||[]).map((x,j)=>({...x,id:t.id+':D'+j}));t.exe=(t.exe||[]).map((x,j)=>({...x,id:t.id+':E'+j}))});S[id]=s;return s}
 
 /* ---------- scoring ---------- */
 const BOX=[0,1,3,7,16,35];
@@ -313,7 +332,7 @@ function streak(){let n=0;for(let i=0;;i++){const dt=new Date(Date.now()-i*DAY);
 
 /* ---------- nav ---------- */
 function renderNav(route){
-  $('#nav').innerHTML=`<a href="#dashboard" ${route==='dashboard'?'aria-current="page"':''}>Dashboard</a>`+M.subjects.map(s=>`<a href="#${esc(s.id)}" style="--c:${esc(s.color)}" ${route===s.id?'aria-current="page"':''}><span class="dot"></span>${esc(s.short||s.name)}</a>`).join('');
+  $('#nav').innerHTML=`<a href="#dashboard" ${route==='dashboard'?'aria-current="page"':''}>Dashboard</a><a href="#practice" style="--c:#c2410c" ${route==='practice'?'aria-current="page"':''}><span class="dot"></span>Practice exams</a>`+M.subjects.map(s=>`<a href="#${esc(s.id)}" style="--c:${esc(s.color)}" ${route===s.id?'aria-current="page"':''}><span class="dot"></span>${esc(s.short||s.name)}</a>`).join('');
   const cur=$('#nav [aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
 }
 
@@ -329,7 +348,16 @@ const BASE_NEW={light:0,normal:2,heavy:3},EXTRA_CAP={light:0,normal:2,heavy:3},H
 const fmtD=k=>new Date(k+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const dKey=dt=>dt.toISOString().slice(0,10);
 function findTopic(loaded,id){for(const s of loaded){const t=s.topics.find(t=>t.id===id);if(t)return {s,t}}return null}
-function planDone(rec,t){const st=P.t[t.id];if(topicConf(t)>=80)return true;if(rec.m==='learn')return !!(st&&st.step>=t.learn.length);return topicConf(t)>=Math.min(80,(rec.c0||0)+15)}
+/* Fixed 2026-12-12: a drill pick used to count as done only when confidence rose 15 points or reached 80%,
+   so finishing drill sets never ticked it off. Now a pick is done once, on or after the day it was planned:
+   a full drill set was finished (P.ds log), or a drill item was mastered (box-1 items are due exactly 1 day after
+   mastering, which also catches sets done before the log existed), or the topic test was taken, or every item is mastered. */
+function drilledSince(t,since){if(!since)return false;if(((P.ds||{})[t.id]||[]).some(x=>x>=since))return true;
+  return t.items.some(i=>{const d=P.d[i.id];return d&&d.c>=3&&d.b===1&&d.due&&dKey(new Date(d.due-DAY))>=since})}
+function testedSince(t,since){const st=P.t[t.id];return !!(since&&st&&(st.tests||[]).some(z=>dKey(new Date(z.d))>=since))}
+function planDone(rec,t,d){const st=P.t[t.id];if(topicConf(t)>=80)return true;if(rec.m==='learn')return !!(st&&st.step>=t.learn.length);
+  if(t.items.length&&t.items.every(i=>(P.d[i.id]||{}).c>=3))return true;
+  const since=d||rec.from;return drilledSince(t,since)||testedSince(t,since)||topicConf(t)>=Math.min(80,(rec.c0||0)+15)}
 function modeFor(t){const st=P.t[t.id];return !st||st.step<t.learn.length?'learn':'drill'}
 function catchUp(loaded,L,pace){
   P.plan=P.plan||{};P.miss=P.miss||{};const k=today();let changed=false;
@@ -340,7 +368,7 @@ function catchUp(loaded,L,pace){
   const inToday=id=>todays.some(r=>r.id===id);
   // 1) carried topics: planned on an earlier day, not finished, still below 80%
   const back=[];const seen=new Set();
-  for(const d of Object.keys(P.plan).sort().reverse()){if(d>=k)continue;for(const rec of P.plan[d]){if(seen.has(rec.id))continue;seen.add(rec.id);const f=findTopic(loaded,rec.id);if(!f||planDone(rec,f.t))continue;back.push({rec,d:rec.from||d,...f})}}
+  for(const d of Object.keys(P.plan).sort().reverse()){if(d>=k)continue;for(const rec of P.plan[d]){if(seen.has(rec.id))continue;seen.add(rec.id);const f=findTopic(loaded,rec.id);if(!f||planDone(rec,f.t,d))continue;back.push({rec,d:rec.from||d,...f})}}
   back.sort((x,y)=>x.d<y.d?-1:1);
   // 2) owed topics from study days with no plan (site not opened)
   const win=dKey(new Date(Date.now()-21*DAY)),from=P.planStart>win?P.planStart:win;let owed=0;
@@ -402,8 +430,10 @@ async function dashboard(){
   if(L==='light')plan.push({c:'#5d6470',tag:'Light day',txt:'Full class day: keep it short',sub:due.length?'Just the reviews below, about 10 minutes. No new topics today.':'Nothing due. One 10-minute drill set if you have energy, otherwise rest.',href:'#review'});
   if(due.length)plan.push({c:'#15171b',tag:'Review',txt:`${Math.min(due.length,cap)} drill item${due.length>1?'s':''} due for spaced review${due.length>cap?` (${due.length-cap} more wait for tomorrow)`:''}`,sub:'Keeps what you have mastered from fading',href:'#review'});
   const ranked=loaded.map(s=>({s,conf:subjConf(s),d:daysTo(examDate(s.id))})).sort((a,b)=>(a.conf+a.d*0.6)-(b.conf+b.d*0.6));
-  const CU=catchUp(loaded,L,pace);
-  for(const e of CU.list){const t=e.t,s=e.s,r=e.rec;const done=planDone(r,t);plan.push({c:done?'#2a9d58':s.color,tag:done?'Done ✓':r.ms?'Missed lecture':r.from?'Carried over':r.x?'Catch-up':s.short,txt:`${r.m==='learn'?'Learn':'Drill'}: ${t.t}`,sub:`${s.short} · Topic ${t.n} · confidence ${topicConf(t)}%${r.from&&!done?' · planned '+fmtD(r.from):''}${r.x&&!done?' · makes up a skipped day':''}${done?' · finished, nice':''}`,href:`#${s.id}`,tid:t.id,mode:r.m,done})}
+  const inPractice=today()>=M.practiceStart;
+  if(inPractice){const nx=loaded.map(s=>({s,d:daysTo(examDate(s.id))})).filter(x=>x.d>=0).sort((a,b)=>a.d-b.d)[0];if(nx)plan.unshift({c:'#c2410c',tag:'Practice exam',txt:`Exam-style paper: ${nx.s.short}`,sub:`Practice period until ${fmtD(M.practiceEnd)} · your ${nx.s.short} exam is in ${nx.d} day${nx.d===1?'':'s'}`,href:'#practice'})}
+  const CU=catchUp(loaded,inPractice?'light':L,pace);
+  for(const e of CU.list){const t=e.t,s=e.s,r=e.rec;const done=planDone(r,t,today());plan.push({c:done?'#2a9d58':s.color,tag:done?'Done ✓':r.ms?'Missed lecture':r.from?'Carried over':r.x?'Catch-up':s.short,txt:`${r.m==='learn'?'Learn':'Drill'}: ${t.t}`,sub:`${s.short} · Topic ${t.n} · confidence ${topicConf(t)}%${r.from&&!done?' · planned '+fmtD(r.from):''}${r.x&&!done?' · makes up a skipped day':''}${done?' · finished, nice':''}`,href:`#${s.id}`,tid:t.id,mode:r.m,done})}
   const cuNote=CU.behind?`<p class="small" style="margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#fff4e5;border:1px solid #f0c27a"><b>${CU.behind} topic${CU.behind>1?'s':''} behind${CU.extraToday?` · ${CU.extraToday} extra today`:''}.</b> ${L==='light'?'Today stays light; catch-up starts on your next study day':'Extra topics are added to your study days'}${CU.clear?`, so you are back on track by ${esc(fmtD(CU.clear))} if you finish each day's plan`:''}.</p>`:(CU.extraToday?`<p class="small" style="margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#fff4e5;border:1px solid #f0c27a"><b>${CU.extraToday} catch-up topic${CU.extraToday>1?'s':''} today.</b> Finish them and you are back on track.</p>`:'')
   const ev=(M.events||[]).filter(e=>daysTo(e.date)>=0).slice(0,4);
   const weak=loaded.flatMap(s=>s.topics.filter(started).map(t=>({s,t,c:topicConf(t)}))).sort((a,b)=>a.c-b.c).slice(0,5);
@@ -412,7 +442,8 @@ async function dashboard(){
   <section class="wrap band"><div class="hero">
     <div><p class="mute" style="margin:0 0 6px;font-weight:700">Exam window ${esc(M.examWindow)}</p>
       <div class="count num">${Math.max(dl,0)}<small>days until your first exam (${esc(new Date(first).toLocaleDateString('en-GB',{day:'numeric',month:'long'}))})</small></div>
-      <div class="stats"><div><div class="num">${overall}%</div><div class="small mute">overall confidence</div></div><div><div class="num">${pace}</div><div class="small mute">topics per full study day (Wed and weekends; Thu/Fri count half) to finish before revision week</div></div><div><div class="num">${streak()}</div><div class="small mute">day streak (10+ answers; 5 on Mon/Tue)</div></div></div>
+      <div class="stats"><div><div class="num">${overall}%</div><div class="small mute">overall confidence</div></div><div><div class="num">${pace}</div><div class="small mute">topics per full study day (Wed and weekends; Thu/Fri count half) to finish everything by ${esc(fmtD(M.revisionStart))}</div></div><div><div class="num">${streak()}</div><div class="small mute">day streak (10+ answers; 5 on Mon/Tue)</div></div></div>
+      <p class="small" style="margin:14px 0 0"><a href="#practice"><b>${today()>=M.practiceStart?'Practice exam period is on':'Practice exams'}</b></a> · ${esc(fmtD(M.practiceStart))} – ${esc(fmtD(M.practiceEnd))}${today()<M.practiceStart?` · ${Math.max(0,daysTo(M.practiceStart))} days to finish all new topics`:''}</p>
     </div>
     <div class="tiles">${tiles}</div>
   </div></section>
@@ -491,8 +522,8 @@ function runLearn(t){
     const x=t.learn[i];const id=t.id+':L'+i;CTX.step=x;CTX.attempt=null;
     const head=`<div class="prog"><span>Part ${i+1} of ${N}</span><span class="bar"><i style="width:${i/N*100}%"></i></span>${i>0?'<button class="btn ghost" id="back" style="min-height:36px;padding:4px 12px">Back</button>':''}</div>`;
     const next=()=>{i++;if(i>st.step){st.step=i;touch()}draw();stage.scrollIntoView({block:'start',behavior:'smooth'})};
-    if(x.k==='read'){stage.innerHTML=head+`<div class="card"><div class="kind">Learn</div><h3>${esc(x.t)}</h3><div class="prose">${md(x.b)}</div><div class="row" style="margin-top:14px"><button class="btn sub" id="nx">Continue</button></div></div>`;$('#nx').onclick=next}
-    else if(x.k==='ex'){let shown=0;const sd=()=>{stage.innerHTML=head+`<div class="card"><div class="kind">Worked example — follow along</div><h3>${esc(x.t||'Example')}</h3><div class="prose">${md(x.q)}</div><ol class="steps">${x.s.slice(0,shown).map(z=>`<li><div class="prose">${md(z)}</div></li>`).join('')}</ol>${shown>=x.s.length?`<div class="key prose">${md('**Answer:** '+x.a)}</div><div class="row"><button class="btn sub" id="nx">Got it — my turn</button></div>`:`<div class="row"><button class="btn sub" id="st">${shown?'Next step':'Show first step'}</button><span class="small mute">Try each step yourself before revealing it.</span></div>`}</div>`;bindBack();if(shown>=x.s.length)$('#nx').onclick=next;else $('#st').onclick=()=>{shown++;sd()}};sd();return}
+    if(x.k==='read'){stage.innerHTML=head+`<div class="card"><div class="kind">Learn</div><h3>${mdi(x.t)}</h3><div class="prose">${md(x.b)}</div><div class="row" style="margin-top:14px"><button class="btn sub" id="nx">Continue</button></div></div>`;$('#nx').onclick=next}
+    else if(x.k==='ex'){let shown=0;const sd=()=>{stage.innerHTML=head+`<div class="card"><div class="kind">Worked example — follow along</div><h3>${mdi(x.t||'Example')}</h3><div class="prose">${md(x.q)}</div><ol class="steps">${x.s.slice(0,shown).map(z=>`<li><div class="prose">${md(z)}</div></li>`).join('')}</ol>${shown>=x.s.length?`<div class="key prose">${md('**Answer:** '+x.a)}</div><div class="row"><button class="btn sub" id="nx">Got it — my turn</button></div>`:`<div class="row"><button class="btn sub" id="st">${shown?'Next step':'Show first step'}</button><span class="small mute">Try each step yourself before revealing it.</span></div>`}</div>`;bindBack();if(shown>=x.s.length)$('#nx').onclick=next;else $('#st').onclick=()=>{shown++;sd()}};sd();return}
     else{stage.innerHTML=head+`<div class="card" id="qc"></div>`;question($('#qc'),x,id,{learn:true,onDone:next})}
     bindBack();
     function bindBack(){const b=$('#back');if(b)b.onclick=()=>{i--;draw()}}
@@ -508,22 +539,22 @@ function question(box,x,id,o){
     box.innerHTML=`<div class="kind">${kind}</div><div class="prose">${md(x.q)}</div><div class="opts">${order.map(z=>`<button data-j="${z.j}">${md(z.t).replace(/^<p>|<\/p>$/g,'')}</button>`).join('')}</div><div id="fb"></div>`;
     box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
       const j=+b.dataset.j,ok=j===x.c;first(ok);tries++;
-      if(ok||!o.learn||tries>=2){box.querySelectorAll('.opts button').forEach(q=>{q.disabled=true;if(+q.dataset.j===x.c)q.classList.add('right')});if(!ok)b.classList.add('wrong');fbk(box,ok,x.w,o)}
-      else{b.classList.add('wrong');b.disabled=true;box.querySelector('#fb').innerHTML=`<div class="fb no">Not quite — one more go.${x.h?' Hint: '+esc(x.h):''}</div>`}
+      if(ok||!o.learn||tries>=2){box.querySelectorAll('.opts button').forEach(q=>{q.disabled=true;if(+q.dataset.j===x.c)q.classList.add('right')});if(!ok)b.classList.add('wrong');fbk(box,ok,x.w,o,ok?'':x.o[x.c])}
+      else{b.classList.add('wrong');b.disabled=true;box.querySelector('#fb').innerHTML=`<div class="fb no">Not quite — one more go.${x.h?' Hint: '+mdi(x.h):''}</div>`}
     });
   }else{
     box.innerHTML=`<div class="kind">${kind}</div><div class="prose">${md(x.q)}</div><form class="ans"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="${x.n!==undefined?'Number'+(x.u?' in '+esc(x.u):''):'Type your answer'}"><button class="btn sub">Check</button></form><div id="fb"></div>`;
     const f=box.querySelector('form'),inp=f.querySelector('input');setTimeout(()=>inp.focus({preventScroll:true}),50);
     f.onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;
-      let ok,typo;if(x.n!==undefined)ok=numMatch(inp.value,x.n,x.tol);else{const r=textMatch(inp.value,x.a);ok=r.ok;typo=r.typo}
+      let ok,typo,near;if(x.n!==undefined)ok=numMatch(inp.value,x.n,x.tol);else{const r=textMatch(inp.value,x.a,strictFor(id,x));ok=r.ok;typo=r.typo;near=r.near}
       first(ok);tries++;
-      if(ok||!o.learn||tries>=2){inp.disabled=true;f.querySelector('button').disabled=true;fbk(box,ok,(typo?`Accepted (spelling: **${typo}**). `:'')+(x.sol||''),o,ok?'':(x.n!==undefined?`${fmt(x.n)}${x.u?' '+x.u:''}`:x.a[0]))}
-      else box.querySelector('#fb').innerHTML=`<div class="fb no">Not yet.${x.h?' <b>Hint:</b> '+esc(x.h):''} Try again.</div>`;
+      if(ok||!o.learn||tries>=2){inp.disabled=true;f.querySelector('button').disabled=true;fbk(box,ok,(near?'**So close, but spelling must be exact in this exam.** ':'')+(typo?`Accepted (spelling: **${typo}**). `:'')+(x.sol||''),o,ok?'':(x.n!==undefined?`${fmt(x.n)}${x.u?' '+x.u:''}`:x.a[0]))}
+      else box.querySelector('#fb').innerHTML=`<div class="fb no">Not yet.${x.h?' <b>Hint:</b> '+mdi(x.h):''} Try again.</div>`;
     };
   }
 }
 function fmt(n){if(n===0)return '0';const a=Math.abs(n);return (a>=1e5||a<1e-3)?n.toExponential(3).replace(/\.?0+e/,'e').replace('e',' × 10^').replace('^+','^'):String(+n.toPrecision(4))}
-function fbk(box,ok,why,o,ans){if(!ok)CTX.attempt={wrong:true,answer:ans,expl:why};box.querySelector('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct.':'Answer: '+esc(ans||'see the green option')}</b><div class="prose">${md(why||'')}</div></div><div class="row" style="margin-top:12px"><button class="btn sub" id="qn">${o.nextLabel||'Continue'}</button></div>`;const b=box.querySelector('#qn');b.focus({preventScroll:true});b.onclick=()=>o.onDone(ok);refreshHeader()}
+function fbk(box,ok,why,o,ans){if(!ok)CTX.attempt={wrong:true,answer:ans,expl:why};box.querySelector('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct.':'Answer: '+(ans?mdi(String(ans)):'see the green option')}</b>${why?`<div class="prose">${!ok?'<p style="margin:8px 0 2px"><b>Why:</b></p>':''}${md(why)}</div>`:''}</div><div class="row" style="margin-top:12px"><button class="btn sub" id="qn">${o.nextLabel||'Continue'}</button></div>`;const b=box.querySelector('#qn');b.focus({preventScroll:true});b.onclick=()=>o.onDone(ok);refreshHeader()}
 
 /* ---------- drill (Education Perfect style) ---------- */
 function runDrill(items,title,review,topic){
@@ -535,7 +566,7 @@ function runDrill(items,title,review,topic){
   if(!pool.length){stage.innerHTML=`<div class="card"><div class="kind">Drill</div><h3>All ${items.length} items mastered</h3><p>Each one comes back for review on a spaced schedule (1, 3, 7, 16, 35 days). Want to practise anyway?</p><div class="row"><button class="btn sub" id="anyway">Practise all again</button><button class="btn ghost" id="toTest">Take the test</button></div></div>`;$('#anyway').onclick=()=>{items.forEach(i=>{const d=D(i.id);d.c=0});persist();runDrill(items,title,review,topic)};$('#toTest').onclick=()=>{cur.mode='test';topicView()};return}
   let q=shuffle(pool).slice(0,review?40:12);const total=q.length;let doneN=0,miss=0;
   const draw=()=>{
-    if(!q.length){persist();stage.innerHTML=`<div class="card"><div class="kind">Set finished</div><h3>${total} item${total>1?'s':''} cleared${miss?`, ${miss} slip${miss>1?'s':''} fixed on the way`:' with no slips'}</h3><p class="mute">${review?'Reviews pushed further out.':`${items.filter(i=>{const d=P.d[i.id];return d&&d.c>=3}).length} of ${items.length} items in this topic are mastered.`}</p><div class="row"><button class="btn sub" id="more">${review?'Back':'Next set'}</button></div></div>`;$('#more').onclick=()=>review?route():runDrill(items,title,false,topic);refreshHeader();return}
+    if(!q.length){if(!review&&topic){P.ds=P.ds||{};P.ds[topic.id]=[...(P.ds[topic.id]||[]),today()].slice(-20);P.u=Date.now()}persist();stage.innerHTML=`<div class="card"><div class="kind">Set finished</div><h3>${total} item${total>1?'s':''} cleared${miss?`, ${miss} slip${miss>1?'s':''} fixed on the way`:' with no slips'}</h3><p class="mute">${review?'Reviews pushed further out.':`${items.filter(i=>{const d=P.d[i.id];return d&&d.c>=3}).length} of ${items.length} items in this topic are mastered.`}</p><div class="row"><button class="btn sub" id="more">${review?'Back':'Next set'}</button></div></div>`;$('#more').onclick=()=>review?route():runDrill(items,title,false,topic);refreshHeader();return}
     const it=q[0];const d=D(it.id);const isRev=d.c>=3;
     const parts=String(it.p).split('___');
     stage.innerHTML=`<div class="prog"><span>${title}</span><span class="bar"><i style="width:${doneN/total*100}%"></i></span><span>${doneN}/${total}</span></div>
@@ -543,7 +574,7 @@ function runDrill(items,title,review,topic){
     <div class="prompt">${parts.map(p=>md(p).replace(/^<p>|<\/p>$/g,'')).join('<span class="blank"></span>')}</div>
     <form class="ans"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer"><button class="btn sub">Check</button></form><div id="fb"></div></div>`;
     const f=stage.querySelector('form'),inp=f.querySelector('input');setTimeout(()=>inp.focus({preventScroll:true}),40);
-    f.onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;const r=textMatch(inp.value,it.a);inp.disabled=true;f.querySelector('button').disabled=true;
+    f.onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;const r=textMatch(inp.value,it.a,strictFor(it.id,it));inp.disabled=true;if(r.near)stage.dataset.near=r.near;else delete stage.dataset.near;f.querySelector('button').disabled=true;
       if(r.ok)good(r.typo);else bad()};
     function good(typo){
       if(d.c>=3){d.b=Math.min(d.b+1,BOX.length-1);d.due=sched(BOX[d.b]);q.shift();doneN++}
@@ -555,7 +586,7 @@ function runDrill(items,title,review,topic){
     function bad(){
       const prev={c:d.c,b:d.b,due:d.due};miss++;CTX.attempt={drill:it.p,given:inp.value,answer:it.a[0],expl:it.x};d.c=0;d.b=0;d.due=0;d.w++;touch();
       q.shift();q.splice(Math.min(q.length,1),0,it);
-      stage.querySelector('#fb').innerHTML=`<div class="fb no"><b>Answer: ${esc(it.a[0])}</b>${it.x?'<div class="prose">'+md(it.x)+'</div>':''}<p style="margin:8px 0 0">Type it out once to lock it in — this item resets to 0 and comes straight back.</p></div><form class="ans" id="rt"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Retype the answer"><button class="btn">Retype</button></form><div class="row" style="margin-top:8px"><button class="btn ghost" id="ovr" style="min-height:38px;padding:6px 12px">I was right — count it</button></div>`;
+      stage.querySelector('#fb').innerHTML=`<div class="fb no"><b>Answer: ${esc(it.a[0])}</b>${stage.dataset.near?'<p style="margin:6px 0 0"><b>So close, but spelling must be exact in this exam.</b></p>':''}${it.x?'<div class="prose">'+md(it.x)+'</div>':''}<p style="margin:8px 0 0">Type it out once to lock it in — this item resets to 0 and comes straight back.</p></div><form class="ans" id="rt"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Retype the answer"><button class="btn">Retype</button></form><div class="row" style="margin-top:8px"><button class="btn ghost" id="ovr" style="min-height:38px;padding:6px 12px">I was right — count it</button></div>`;
       const rf=$('#rt'),ri=rf.querySelector('input');ri.focus({preventScroll:true});
       rf.onsubmit=e=>{e.preventDefault();if(textMatch(ri.value,it.a).ok)draw();else{ri.value='';ri.placeholder='Type: '+it.a[0]}};
       $('#ovr').onclick=()=>{miss--;Object.assign(d,prev);d.w--;q.splice(q.indexOf(it),1);q.unshift(it);good()};
@@ -566,7 +597,7 @@ function runDrill(items,title,review,topic){
 
 /* ---------- test & mock ---------- */
 function runTest(topics,n,title){
-  const pool=topics.flatMap(t=>[...t.checks,...t.extra,...(t.exe||[]),...t.items.slice(0,Math.ceil(t.items.length/2)).map(i=>({k:'try',q:i.p.replace('___','_____'),a:i.a,sol:i.x,id:i.id+'T'}))].map(x=>({...x,topic:t})));
+  const pool=topics.flatMap(t=>[...t.checks,...t.extra,...(t.exe||[]),...t.items.slice(0,Math.ceil(t.items.length/2)).map(i=>({k:'try',q:i.p.replace('___','_____'),a:i.a,sol:i.x||autoWhy(t,i),id:i.id+'T'}))].map(x=>({...x,topic:t})));
   const qs=shuffle(pool).slice(0,n);let k=0,right=0;const per={};
   const stage=$('#stage');
   const draw=()=>{
@@ -601,6 +632,73 @@ function runExe(t){
   menu();
 }
 
+/* ---------- practice exam period (added 2026-12-12) ----------
+   From M.practiceStart to M.practiceEnd the user sits exam-style papers. Two kinds:
+   - generated: mixed questions from every topic of a subject, timed, no hints;
+   - uploaded: real or exam-style papers listed in content/papers.json
+     {papers:[{id, subj, title, source, minutes, questions:[{k:'mc'|'try'|'open', ..., marks?, topic?}]}]}.
+     k:'open' = written answer: {q, model (model answer), marks}; the student self-marks after seeing the model answer.
+   Results go to P.px[subjectId] = [{d, id, t, s (0..1), n, mins}] and per topic into the topic's test scores. */
+let paperTimer=null,PAPERS=null;
+async function papersList(){if(PAPERS)return PAPERS;try{PAPERS=(await loadJSON('content/papers.json')).papers||[]}catch(e){PAPERS=[]}return PAPERS}
+function genPaper(s,n){const per=Math.max(1,Math.ceil(n/s.topics.length));let qs=[];const ms=M.subjects.find(m=>m.id===s.id)||{};
+  /* paperExe: the professor takes exam questions from the exercise sheets / textbook problems, so those come first */
+  for(const t of s.topics){const pool=(ms.paperExe?[...shuffle([...(t.exe||[])]),...shuffle([...t.extra,...t.checks])]:shuffle([...(t.exe||[]),...t.extra,...t.checks])).map(x=>({...x,topic:t}));qs.push(...pool.slice(0,ms.paperExe&&(t.exe||[]).length?Math.max(per,Math.ceil(per*1.5)):per))}
+  return shuffle(qs).slice(0,n)}
+function openQ(box,x,onDone){
+  box.innerHTML=`<div class="kind">Written answer${x.marks?` · ${x.marks} mark${x.marks>1?'s':''}`:''}</div><div class="prose">${md(x.q)}</div><textarea id="oa" rows="5" style="width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:inherit" aria-label="Your answer"></textarea><div class="row" style="margin-top:10px"><button class="btn sub" id="om">Show model answer</button></div><div id="fb"></div>`;
+  box.querySelector('#om').onclick=()=>{box.querySelector('#om').remove();box.querySelector('#fb').innerHTML=`<div class="fb info"><b>Model answer</b><div class="prose">${md(x.model||'')}</div><p class="small mute" style="margin:6px 0 0">Mark yourself honestly, like the examiner would.</p></div><div class="row" style="margin-top:10px"><button class="btn sub" data-f="1">Full marks</button><button class="btn ghost" data-f="0.5">About half</button><button class="btn ghost" data-f="0">Missed it</button></div>`;
+    box.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>onDone(+b.dataset.f))}}
+function multiQ(box,x,onDone){
+  /* Moodle-style multi-response (biology exam): each correct tick +1/nCorrect, each wrong tick -1/nCorrect, floor 0 */
+  const ok=new Set(x.c),on=new Set();
+  box.innerHTML=`<div class="kind">Tick all correct${x.marks?` · ${x.marks} mark${x.marks>1?'s':''}`:''}</div><div class="prose">${md(x.q)}</div><p class="small mute" style="margin:6px 0 0">Wrong ticks cost points. Tick only what you are sure of.</p><div class="opts">${x.o.map((t,j)=>`<button data-j="${j}" aria-pressed="false">☐ ${mdi(t)}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn sub" id="msub">Submit</button></div><div id="fb"></div>`;
+  box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(on.has(j))on.delete(j);else on.add(j);b.classList.toggle('on',on.has(j));b.setAttribute('aria-pressed',on.has(j));b.innerHTML=(on.has(j)?'☑ ':'☐ ')+mdi(x.o[j])});
+  box.querySelector('#msub').onclick=()=>{let hit=0,bad=0;on.forEach(j=>ok.has(j)?hit++:bad++);const f=Math.max(0,(hit-bad)/ok.size);
+    box.querySelectorAll('.opts button').forEach(b=>{const j=+b.dataset.j;b.disabled=true;b.classList.remove('on');if(ok.has(j))b.classList.add('right');else if(on.has(j))b.classList.add('wrong')});
+    box.querySelector('#msub').remove();
+    box.querySelector('#fb').innerHTML=`<div class="fb ${f===1?'ok':f>0?'info':'no'}"><b>${Math.round(f*100)}% of the marks</b>${x.w?`<div class="prose">${md(x.w)}</div>`:''}</div><div class="row" style="margin-top:10px"><button class="btn sub" id="mnext">Next</button></div>`;
+    box.querySelector('#mnext').onclick=()=>onDone(f)}}
+function runPaper(s,qs,title,minutes,pid){
+  const stage=$('#stage');clearInterval(paperTimer);const start=Date.now(),end=start+minutes*60000;
+  let k=0,got=0,tot=0;const per={},rows=[];
+  const mark=x=>x.marks||1;
+  const finish=timeUp=>{clearInterval(paperTimer);for(let j=k;j<qs.length;j++){tot+=mark(qs[j]);rows.push(0)}
+    const sc=tot?got/tot:0,used=Math.round((Date.now()-start)/60000);
+    P.px=P.px||{};P.px[s.id]=[...(P.px[s.id]||[]),{d:Date.now(),id:pid,t:title,s:sc,n:qs.length,mins:used}].slice(-40);
+    for(const id in per){const t=s.topics.find(t=>t.id===id);if(t&&per[id].n){T(id).tests.push({d:Date.now(),s:per[id].r/per[id].n});T(id).tests=T(id).tests.slice(-6)}}
+    touch();
+    const tps=s.topics.filter(t=>per[t.id]).map(t=>({t,p:per[t.id]})).sort((a,b)=>a.p.r/a.p.n-b.p.r/b.p.n);
+    stage.innerHTML=`<div class="card"><div class="kind">${esc(title)}${timeUp?' · time is up':''}</div><h3>${Math.round(got*10)/10} / ${tot} marks · ${Math.round(sc*100)}%</h3><p>${sc>=.85?'Exam-ready. Keep the weakest topic below warm with a drill.':sc>=.6?'Pass territory. Drill the weakest topics below, then sit another paper in 2–3 days.':'Not yet exam-safe. Go back to Learn and Drill for the topics below before the next paper.'} Time used: ${used} of ${minutes} min.</p>${tps.length?`<div class="tblw prose"><table><tr><th>Topic (weakest first)</th><th>Score</th></tr>${tps.map(z=>`<tr><td>${esc(z.t.t)}</td><td>${Math.round(z.p.r*10)/10}/${z.p.n}</td></tr>`).join('')}</table></div>`:''}<div class="row" style="margin-top:12px"><button class="btn sub" id="pb">Back to practice exams</button></div></div>`;
+    $('#pb').onclick=()=>practicePage();stage.scrollIntoView({block:'start'})};
+  const tick=()=>{const left=Math.max(0,end-Date.now());const el=$('#ptime');if(el)el.textContent=`${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,'0')} left`;if(!left)finish(true)};
+  const draw=()=>{if(k>=qs.length){finish(false);return}
+    const x=qs[k];const next=f=>{const m=mark(x);tot+=m;got+=f*m;rows.push(f);if(x.topic){const p=per[x.topic.id]||(per[x.topic.id]={n:0,r:0});p.n++;p.r+=f}k++;touch();draw()};
+    stage.innerHTML=`<div class="prog"><span>${esc(title)}</span><span class="bar"><i style="width:${k/qs.length*100}%"></i></span><span>${k+1}/${qs.length}</span><b id="ptime" aria-live="off"></b><button class="btn ghost" id="pend" style="min-height:36px;padding:4px 12px">Hand in</button></div>${x.topic?`<div class="small mute" style="margin:-4px 0 6px">${esc(x.topic.t)}</div>`:''}<div class="card" id="qc"></div>`;
+    $('#pend').onclick=()=>finish(false);tick();
+    if(x.k==='open')openQ($('#qc'),x,next);
+    else if(x.k==='multi')multiQ($('#qc'),x,next);
+    else question($('#qc'),x,x.id||('px:'+k),{learn:false,record:false,kind:x.ref||(x.marks?`${x.marks} mark${x.marks>1?'s':''}`:'Question'),nextLabel:k+1<qs.length?'Next question':'Hand in',onDone:ok=>next(ok?1:0)})};
+  paperTimer=setInterval(tick,1000);draw();stage.scrollIntoView({block:'start'})}
+async function practicePage(){
+  clearInterval(paperTimer);
+  const loaded=[];for(const m of M.subjects)if(m.file)loaded.push(await subject(m.id));
+  const papers=await papersList();P.px=P.px||{};
+  const on=today()>=M.practiceStart,dStart=daysTo(M.practiceStart);
+  const LEN=[[20,40],[30,60],[45,90]];
+  $('#app').innerHTML=`<section class="wrap band" style="--c:#c2410c"><h1>Practice exams</h1><p class="mute" style="margin:8px 0 0">${esc(fmtD(M.practiceStart))} – ${esc(fmtD(M.practiceEnd))} · ${on?'the practice period is on: one paper a day, oldest exam first':`starts in ${dStart} day${dStart===1?'':'s'}. Until then, finish every topic; you can still try a paper any time`}</p>
+    <div class="panel" style="margin-top:18px"><h2>Your own past papers</h2><p>Collect past papers or exam-style papers from your professors, Moodle or older students, and put them in your Google Drive folder <b>Practice exams</b>, in the subfolder for the subject. Claude turns each one into an interactive, timed paper here (multiple choice, calculations and written answers with a model answer to mark yourself against), and they appear under the subject below.</p><p class="small mute">${papers.length?papers.length+' paper'+(papers.length>1?'s':'')+' added so far.':'No papers added yet.'}</p></div>
+    <div class="stage" id="stage" style="max-width:none"><div class="grid2" style="margin-top:6px">${loaded.map(s=>{const h=(P.px[s.id]||[]).slice(-4).reverse();const mine=papers.filter(p=>p.subj===s.id);
+      return `<div class="panel" style="--c:${esc(s.color)}"><div class="row" style="justify-content:space-between"><h3>${esc(s.name)}</h3><span class="small mute">exam ${esc(fmtD(examDate(s.id)))} · ${subjConf(s)}% confidence</span></div>
+      <p class="small mute" style="margin:6px 0 10px">Exam-style paper: mixed questions from all ${s.topics.length} topics, exercise-sheet questions included, no hints, timed.</p>
+      <div class="row">${LEN.map(([n,m])=>`<button class="btn ${n===30?'sub':'ghost'}" data-gen="${esc(s.id)}" data-n="${n}" data-m="${m}">${n} Q · ${m} min</button>`).join('')}</div>
+      ${mine.length?`<h3 style="margin-top:16px;font-size:16px">Your papers</h3><ul class="weak">${mine.map(p=>`<li><a href="#practice" data-paper="${esc(p.id)}"><span>${esc(p.title)}${p.source?' · '+esc(p.source):''}</span><span class="pct">${esc(String(p.minutes||60))}′</span></a></li>`).join('')}</ul>`:''}
+      ${h.length?`<h3 style="margin-top:16px;font-size:16px">Recent attempts</h3><ul class="weak">${h.map(r=>`<li><a><span>${esc(new Date(r.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))} · ${esc(r.t)}</span><span class="pct">${Math.round(r.s*100)}%</span></a></li>`).join('')}</ul>`:''}</div>`}).join('')}</div></div></section>`;
+  document.querySelectorAll('[data-gen]').forEach(b=>b.onclick=()=>{const s=S[b.dataset.gen];const n=+b.dataset.n,m=+b.dataset.m;runPaper(s,genPaper(s,n),`Exam-style paper · ${s.short} · ${n} questions`,m,'gen'+n)});
+  document.querySelectorAll('[data-paper]').forEach(a=>a.onclick=e=>{e.preventDefault();const p=papers.find(x=>x.id===a.dataset.paper);const s=S[p.subj];
+    const qs=p.questions.map((x,j)=>({...x,id:'pp:'+p.id+':'+j,topic:x.topic?s.topics.find(t=>t.id===x.topic):null}));runPaper(s,qs,p.title,p.minutes||60,p.id)});
+}
+
 /* ---------- review across all subjects ---------- */
 async function reviewPage(){
   const all=[];for(const m of M.subjects)if(m.file){const s=await subject(m.id);all.push(...dueItems(s))}
@@ -612,10 +710,10 @@ async function reviewPage(){
 /* ---------- router ---------- */
 async function route(){CTX.topic=null;CTX.subj=null;CTX.step=null;CTX.attempt=null;
   const h=(location.hash||'#dashboard').slice(1);
-  const id=M.subjects.some(s=>s.id===h)?h:(h==='review'?'review':'dashboard');
+  const id=M.subjects.some(s=>s.id===h)?h:(['review','practice'].includes(h)?h:'dashboard');clearInterval(paperTimer);
   if(syncOn()&&(id==='dashboard'||id==='review')&&Date.now()-pulledAt>10000)await pullSync();
   renderNav(id);
-  try{if(id==='dashboard')await dashboard();else if(id==='review')await reviewPage();else await subjectPage(id)}
+  try{if(id==='dashboard')await dashboard();else if(id==='review')await reviewPage();else if(id==='practice')await practicePage();else await subjectPage(id)}
   catch(e){$('#app').innerHTML=`<div class="wrap band"><h2>Something didn't load</h2><p class="mute">${esc(e.message)}</p></div>`}
   window.scrollTo(0,0);
 }
