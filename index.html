@@ -193,6 +193,7 @@ function md(src){
   flush();return out.join('');
 }
 const mdi=s=>md(s).replace(/^<p>|<\/p>$/g,'');
+const badge=x=>x&&x.gtk?' · 🍿 Good to know, not exam material':x&&x.imp?' · ⭐ Exam scheme: may be asked exactly like this':'';
 /* answer checking */
 const norm=s=>String(s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[−–—]/g,'-').replace(/[×·*]/g,'x').replace(/^(the|a|an)\s+/,'').replace(/[\s.,;:'"`()!?\[\]{}^_]/g,'');
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 2;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
@@ -321,8 +322,10 @@ const BOX=[0,1,3,7,16,35];
 function itemScore(it){const d=P.d[it.id];if(!d)return 0;if(d.c>=3)return d.due&&d.due<Date.now()?0.7:1;return d.c/3*0.4}
 function topicConf(t){
   const st=P.t[t.id]||{c:{},tests:[]};
-  const ch=t.checks.length?t.checks.reduce((a,c)=>a+(st.c[c.id]===1?1:0),0)/t.checks.length:null;
-  const dr=t.items.length?t.items.reduce((a,i)=>a+itemScore(i),0)/t.items.length:null;
+  /* gtk = "good to know" (biology popcorn slides): learnable, but not counted towards exam confidence */
+  const cks=t.checks.some(c=>!c.gtk)?t.checks.filter(c=>!c.gtk):t.checks,its=t.items.some(i=>!i.gtk)?t.items.filter(i=>!i.gtk):t.items;
+  const ch=cks.length?cks.reduce((a,c)=>a+(st.c[c.id]===1?1:0),0)/cks.length:null;
+  const dr=its.length?its.reduce((a,i)=>a+itemScore(i),0)/its.length:null;
   const ts=st.tests&&st.tests.length?st.tests.slice(-2).reduce((a,x)=>a+x.s,0)/Math.min(2,st.tests.length):null;
   const parts=[[ch,.35],[dr,.4],[ts,.25]].filter(p=>p[0]!==null);
   if(!parts.length)return 0;
@@ -534,7 +537,7 @@ function runLearn(t){
     const x=t.learn[i];const id=t.id+':L'+i;CTX.step=x;CTX.attempt=null;
     const head=`<div class="prog"><span>Part ${i+1} of ${N}</span><span class="bar"><i style="width:${i/N*100}%"></i></span>${i>0?'<button class="btn ghost" id="back" style="min-height:36px;padding:4px 12px">Back</button>':''}</div>`;
     const next=()=>{i++;if(i>st.step){st.step=i;touch()}draw();stage.scrollIntoView({block:'start',behavior:'smooth'})};
-    if(x.k==='read'){stage.innerHTML=head+`<div class="card"><div class="kind">Learn</div><h3>${mdi(x.t)}</h3><div class="prose">${md(x.b)}</div><div class="row" style="margin-top:14px"><button class="btn sub" id="nx">Continue</button></div></div>`;$('#nx').onclick=next}
+    if(x.k==='read'){stage.innerHTML=head+`<div class="card"><div class="kind">Learn${badge(x)}</div><h3>${mdi(x.t)}</h3><div class="prose">${md(x.b)}</div><div class="row" style="margin-top:14px"><button class="btn sub" id="nx">Continue</button></div></div>`;$('#nx').onclick=next}
     else if(x.k==='ex'){let shown=0;const sd=()=>{stage.innerHTML=head+`<div class="card"><div class="kind">Worked example — follow along</div><h3>${mdi(x.t||'Example')}</h3><div class="prose">${md(x.q)}</div><ol class="steps">${x.s.slice(0,shown).map(z=>`<li><div class="prose">${md(z)}</div></li>`).join('')}</ol>${shown>=x.s.length?`<div class="key prose">${md('**Answer:** '+x.a)}</div><div class="row"><button class="btn sub" id="nx">Got it — my turn</button></div>`:`<div class="row"><button class="btn sub" id="st">${shown?'Next step':'Show first step'}</button><span class="small mute">Try each step yourself before revealing it.</span></div>`}</div>`;bindBack();if(shown>=x.s.length)$('#nx').onclick=next;else $('#st').onclick=()=>{shown++;sd()}};sd();return}
     else{stage.innerHTML=head+`<div class="card" id="qc"></div>`;question($('#qc'),x,id,{learn:true,onDone:next})}
     bindBack();
@@ -548,14 +551,14 @@ function question(box,x,id,o){
   const kind=esc(o.kind||(o.learn?'Your turn':'Question'));
   if(x.k==='mc'){
     const order=shuffle(x.o.map((t,j)=>({t,j})));
-    box.innerHTML=`<div class="kind">${kind}</div><div class="prose">${md(x.q)}</div><div class="opts">${order.map(z=>`<button data-j="${z.j}">${md(z.t).replace(/^<p>|<\/p>$/g,'')}</button>`).join('')}</div><div id="fb"></div>`;
+    box.innerHTML=`<div class="kind">${kind}${badge(x)}</div><div class="prose">${md(x.q)}</div><div class="opts">${order.map(z=>`<button data-j="${z.j}">${md(z.t).replace(/^<p>|<\/p>$/g,'')}</button>`).join('')}</div><div id="fb"></div>`;
     box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
       const j=+b.dataset.j,ok=j===x.c;first(ok);tries++;
       if(ok||!o.learn||tries>=2){box.querySelectorAll('.opts button').forEach(q=>{q.disabled=true;if(+q.dataset.j===x.c)q.classList.add('right')});if(!ok)b.classList.add('wrong');fbk(box,ok,x.w,o,ok?'':x.o[x.c])}
       else{b.classList.add('wrong');b.disabled=true;box.querySelector('#fb').innerHTML=`<div class="fb no">Not quite — one more go.${x.h?' Hint: '+mdi(x.h):''}</div>`}
     });
   }else{
-    box.innerHTML=`<div class="kind">${kind}</div><div class="prose">${md(x.q)}</div><form class="ans"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="${x.n!==undefined?'Number'+(x.u?' in '+esc(x.u):''):'Type your answer'}"><button class="btn sub">Check</button></form><div id="fb"></div>`;
+    box.innerHTML=`<div class="kind">${kind}${badge(x)}</div><div class="prose">${md(x.q)}</div><form class="ans"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="${x.n!==undefined?'Number'+(x.u?' in '+esc(x.u):''):'Type your answer'}"><button class="btn sub">Check</button></form><div id="fb"></div>`;
     const f=box.querySelector('form'),inp=f.querySelector('input');setTimeout(()=>inp.focus({preventScroll:true}),50);
     f.onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;
       let ok,typo,near;if(x.n!==undefined)ok=numMatch(inp.value,x.n,x.tol);else{const r=textMatch(inp.value,x.a,strictFor(id,x));ok=r.ok;typo=r.typo;near=r.near}
@@ -582,7 +585,7 @@ function runDrill(items,title,review,topic){
     const it=q[0];const d=D(it.id);const isRev=d.c>=3;
     const parts=String(it.p).split('___');
     stage.innerHTML=`<div class="prog"><span>${title}</span><span class="bar"><i style="width:${doneN/total*100}%"></i></span><span>${doneN}/${total}</span></div>
-    <div class="card drill"><div class="row" style="justify-content:space-between"><span class="kind">${isRev?'Spaced review':'Fill the blank'}${it.topic?' · '+esc(it.topic.t):''}</span><span class="pips" aria-label="${d.c>=3?3:d.c} of 3 correct">${[0,1,2].map(k=>`<i class="${k<Math.min(d.c,3)?'on':''}"></i>`).join('')}</span></div>
+    <div class="card drill"><div class="row" style="justify-content:space-between"><span class="kind">${isRev?'Spaced review':'Fill the blank'}${it.topic?' · '+esc(it.topic.t):''}${badge(it)}</span><span class="pips" aria-label="${d.c>=3?3:d.c} of 3 correct">${[0,1,2].map(k=>`<i class="${k<Math.min(d.c,3)?'on':''}"></i>`).join('')}</span></div>
     <div class="prompt">${parts.map(p=>md(p).replace(/^<p>|<\/p>$/g,'')).join('<span class="blank"></span>')}</div>
     <form class="ans"><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer"><button class="btn sub">Check</button></form><div id="fb"></div></div>`;
     const f=stage.querySelector('form'),inp=f.querySelector('input');setTimeout(()=>inp.focus({preventScroll:true}),40);
@@ -609,8 +612,9 @@ function runDrill(items,title,review,topic){
 
 /* ---------- test & mock ---------- */
 function runTest(topics,n,title){
-  const pool=topics.flatMap(t=>[...t.checks,...t.extra,...(t.exe||[]),...t.items.slice(0,Math.ceil(t.items.length/2)).map(i=>({k:'try',q:i.p.replace('___','_____'),a:i.a,sol:i.x||autoWhy(t,i),id:i.id+'T'}))].map(x=>({...x,topic:t})));
-  const qs=shuffle(pool).slice(0,n);let k=0,right=0;const per={};
+  const pool=topics.flatMap(t=>{const di=t.items.filter(i=>!i.gtk);const dsel=[...di.filter(i=>i.imp),...shuffle(di.filter(i=>!i.imp))].slice(0,Math.max(Math.ceil(di.length/2),di.filter(i=>i.imp).length));
+    return [...t.checks,...t.extra,...(t.exe||[]),...dsel.map(i=>({k:'try',q:i.p.replace('___','_____'),a:i.a,sol:i.x||autoWhy(t,i),id:i.id+'T',imp:i.imp}))].filter(x=>!x.gtk).map(x=>({...x,topic:t}))});
+  const sh=shuffle(pool),im=sh.filter(x=>x.imp),ki=Math.min(im.length,Math.ceil(n*0.35));const qs=shuffle([...im.slice(0,ki),...shuffle([...im.slice(ki),...sh.filter(x=>!x.imp)])].slice(0,n));let k=0,right=0;const per={};
   const stage=$('#stage');
   const draw=()=>{
     if(k>=qs.length){const sc=right/qs.length;for(const t of topics){const p=per[t.id];if(p&&p.n){T(t.id).tests.push({d:Date.now(),s:p.r/p.n});T(t.id).tests=T(t.id).tests.slice(-6)}}touch();
@@ -655,7 +659,7 @@ let paperTimer=null,PAPERS=null;
 async function papersList(){if(PAPERS)return PAPERS;try{PAPERS=(await loadJSON('content/papers.json')).papers||[]}catch(e){PAPERS=[]}return PAPERS}
 function genPaper(s,n){const per=Math.max(1,Math.ceil(n/s.topics.length));let qs=[];const ms=M.subjects.find(m=>m.id===s.id)||{};
   /* paperExe: the professor takes exam questions from the exercise sheets / textbook problems, so those come first */
-  for(const t of s.topics){const pool=(ms.paperExe?[...shuffle([...(t.exe||[])]),...shuffle([...t.extra,...t.checks])]:shuffle([...(t.exe||[]),...t.extra,...t.checks])).map(x=>({...x,topic:t}));qs.push(...pool.slice(0,ms.paperExe&&(t.exe||[]).length?Math.max(per,Math.ceil(per*1.5)):per))}
+  for(const t of s.topics){const pool=(ms.paperExe?[...shuffle([...(t.exe||[])]),...shuffle([...t.extra,...t.checks])]:shuffle([...(t.exe||[]),...t.extra,...t.checks])).filter(x=>!x.gtk).sort((a,b)=>(b.imp?1:0)-(a.imp?1:0)).map(x=>({...x,topic:t}));qs.push(...pool.slice(0,ms.paperExe&&(t.exe||[]).length?Math.max(per,Math.ceil(per*1.5)):per))}
   return shuffle(qs).slice(0,n)}
 function openQ(box,x,onDone){
   box.innerHTML=`<div class="kind">Written answer${x.marks?` · ${x.marks} mark${x.marks>1?'s':''}`:''}</div><div class="prose">${md(x.q)}</div><textarea id="oa" rows="5" style="width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:inherit" aria-label="Your answer"></textarea><div class="row" style="margin-top:10px"><button class="btn sub" id="om">Show model answer</button></div><div id="fb"></div>`;

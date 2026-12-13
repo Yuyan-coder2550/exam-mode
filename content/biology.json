@@ -13,12 +13,12 @@
 {
 "k": "read",
 "t": "Why microbes matter",
-"b": "- Cellular life began about **3.8 billion years ago**. **Cyanobacteria** slowly oxygenated the Earth, and until about **0.8 billion years ago** only microbes existed.\n- 16S rRNA comparisons sort all cells into three **domains**: **Bacteria, Archaea, Eukarya**, which go back to **LUCA**, the last universal common ancestor.\n- Microbes live everywhere: the gut, soil, lakes, sewage sludge, fermenters.\n- They matter for disease (in 1900 infections led the death statistics), digestion, agriculture (nitrogen fixation), food, energy and the environment."
+"b": "- Cellular life began about **3.8 billion years ago**. **Cyanobacteria** slowly oxygenated the Earth, and until about **0.8 billion years ago** only microbes existed.\n- 16S rRNA comparisons sort all cells into three **domains**: **Bacteria, Archaea, Eukarya**, which go back to **LUCA**, the last universal common ancestor.\n- Microbes live everywhere: the gut, soil, lakes, sewage sludge, fermenters.\n- They matter for disease (in 1900 infections led the death statistics), digestion, agriculture (nitrogen fixation), food, energy and the environment.\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam."
 },
 {
 "k": "read",
 "t": "Milestones you must know",
-"b": "|Who|When|What|\n|Robert Hooke|1665|first microorganisms seen: a mould (fungus)|\n|Antoni van Leeuwenhoek|1684|first bacteria seen|\n|Louis Pasteur|1860s|swan-neck flasks defeat **spontaneous generation**|\n|Robert Koch|1884|M. tuberculosis drawings; **Koch's postulates**|\n**Pasteur's experiment**: boiled broth in a flask with a long curved (swan) neck stays sterile because dust and microbes get trapped in the bend. Break the neck and it spoils. So microbes come from microbes, not from the broth itself."
+"b": "|Who|When|What|\n|Robert Hooke 🍿|1665|first microorganisms seen: a mould (fungus)|\n|Antoni van Leeuwenhoek 🍿|1684|first bacteria seen|\n|Louis Pasteur|1860s|swan-neck flasks defeat **spontaneous generation**|\n|Robert Koch|1884|M. tuberculosis drawings; **Koch's postulates**|\n**Pasteur's experiment**: boiled broth in a flask with a long curved (swan) neck stays sterile because dust and microbes get trapped in the bend. Break the neck and it spoils. So microbes come from microbes, not from the broth itself."
 },
 {
 "k": "read",
@@ -73,7 +73,8 @@
 "Robert Koch"
 ],
 "c": 1,
-"w": "Leeuwenhoek, 1684. Hooke (1665) saw a mould."
+"w": "Leeuwenhoek, 1684. Hooke (1665) saw a mould.",
+"gtk": true
 },
 {
 "k": "mc",
@@ -124,14 +125,16 @@
 "p": "First microorganism seen (mould, 1665): Robert ___.",
 "a": [
 "hooke"
-]
+],
+"gtk": true
 },
 {
 "p": "First bacteria seen (1684): Antoni van ___.",
 "a": [
 "leeuwenhoek",
 "leewenhoek"
-]
+],
+"gtk": true
 },
 {
 "p": "Swan-neck flasks disproved spontaneous generation: Louis ___.",
@@ -173,7 +176,8 @@
 "p": "Malaria: Plasmodium ___.",
 "a": [
 "falciparum"
-]
+],
+"gtk": true
 },
 {
 "p": "Work with M. tuberculosis requires biosafety level ___.",
@@ -191,7 +195,8 @@
 {
 "k": "read",
 "t": "Shape and size",
-"b": "Animals are classified by morphology; bacteria are not, because shapes are few and say little about relationships. For bacteria, **physiology** and **16S rRNA** work better.\nShapes: **coccus** (sphere), **rod** (bacillus), **spirillum**, **spirochete**, budding or appendaged cells, filaments.\nBeing small is an advantage: a high surface-to-volume ratio means faster nutrient exchange and faster growth (and prokaryotes have no lungs!). Giant exceptions: *Epulopiscium fishelsoni* (600 × 75 µm) and *Thiomargarita namibiensis* (up to 750 µm)."
+"b": "Animals are classified by morphology; bacteria are not, because shapes are few and say little about relationships. For bacteria, **physiology** and **16S rRNA** work better.\nShapes: **coccus** (sphere), **rod** (bacillus), **spirillum**, **spirochete**, budding or appendaged cells, filaments.\nBeing small is an advantage: a high surface-to-volume ratio means faster nutrient exchange and faster growth (and prokaryotes have no lungs!). Giant exceptions: *Epulopiscium fishelsoni* (600 × 75 µm) and *Thiomargarita namibiensis* (up to 750 µm).\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam.",
+"imp": true
 },
 {
 "k": "read",
@@ -201,7 +206,8 @@
 {
 "k": "read",
 "t": "Cell walls and the Gram stain",
-"b": "|Gram-positive (purple)|Gram-negative (pink/red)|\n|thick, multi-layer **peptidoglycan**|thin peptidoglycan in the **periplasm**|\n|teichoic acids|**outer membrane** with **LPS**|\n|one membrane|two membranes|\n**LPS** (lipopolysaccharide) = lipid A + core polysaccharide + O-specific polysaccharide.\n**Peptidoglycan (murein)**: glycan chains (NAG–NAM) cross-linked by short peptides. A **transglycosidase** links the sugars and a **transpeptidase** cross-links the peptides (this is what penicillin blocks).\n**Archaea** have no peptidoglycan: **pseudomurein** (Methanobacteria) or a protein **S-layer** (most Archaea, some Bacteria)."
+"b": "|Gram-positive (purple)|Gram-negative (pink/red)|\n|thick, multi-layer **peptidoglycan**|thin peptidoglycan in the **periplasm**|\n|teichoic acids|**outer membrane** with **LPS**|\n|one membrane|two membranes|\n**LPS** (lipopolysaccharide) = lipid A + core polysaccharide + O-specific polysaccharide.\n**Peptidoglycan (murein)**: glycan chains (NAG–NAM) cross-linked by short peptides. A **transglycosidase** links the sugars and a **transpeptidase** cross-links the peptides (this is what penicillin blocks).\n🍿 **Archaea** have no peptidoglycan: **pseudomurein** (Methanobacteria) or a protein **S-layer** (most Archaea, some Bacteria).",
+"imp": true
 },
 {
 "k": "mc",
@@ -213,7 +219,8 @@
 "a Mycoplasma"
 ],
 "c": 1,
-"w": "Outer membrane + LPS + thin murein = Gram-negative, which stains pink."
+"w": "Outer membrane + LPS + thin murein = Gram-negative, which stains pink.",
+"imp": true
 },
 {
 "k": "read",
@@ -325,21 +332,24 @@
 "p": "LPS stands for ___.",
 "a": [
 "lipopolysaccharide"
-]
+],
+"imp": true
 },
 {
 "p": "Gram-positive bacteria have a thick layer of ___.",
 "a": [
 "peptidoglycan",
 "murein"
-]
+],
+"imp": true
 },
 {
 "p": "Gram-negative bacteria stain ___ in the Gram stain.",
 "a": [
 "pink",
 "red"
-]
+],
+"imp": true
 },
 {
 "p": "Enzyme cross-linking peptidoglycan peptides: ___.",
@@ -351,7 +361,8 @@
 "p": "Methanobacteria have a cell wall of ___.",
 "a": [
 "pseudomurein"
-]
+],
+"gtk": true
 },
 {
 "p": "Protein surface layer of most Archaea: the ___.",
@@ -359,7 +370,8 @@
 "s-layer",
 "s layer",
 "slayer"
-]
+],
+"gtk": true
 },
 {
 "p": "Flagella all over the cell: ___.",
@@ -426,7 +438,7 @@
 {
 "k": "read",
 "t": "Three things every cell needs",
-"b": "- **Energy**, stored as **ATP**.\n- **Reducing power**: **NAD(P)H**.\n- **Carbon** for biosynthesis.\nMicrobes are classified by where each comes from."
+"b": "- **Energy**, stored as **ATP**.\n- **Reducing power**: **NAD(P)H**.\n- **Carbon** for biosynthesis.\nMicrobes are classified by where each comes from.\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam."
 },
 {
 "k": "read",
@@ -459,7 +471,8 @@
 {
 "k": "read",
 "t": "Extremes and identification",
-"b": "Microbes grow over enormous ranges: below 0 °C to above 120 °C, below pH 0 to pH 11, up to saturated salt.\nPhysiology helps identify them: the **'Bunte Reihe'** (colourful row) is a set of biochemical tests, e.g. for *Proteus vulgaris*. Each tube changes colour if a particular substrate is used."
+"b": "Microbes grow over enormous ranges: below 0 °C to above 120 °C, below pH 0 to pH 11, up to saturated salt.\nPhysiology helps identify them: the **'Bunte Reihe'** (colourful row) is a set of biochemical tests, e.g. for *Proteus vulgaris*. Each tube changes colour if a particular substrate is used.",
+"gtk": true
 },
 {
 "k": "try",
@@ -567,7 +580,8 @@
 "p": "Biochemical identification test series: Bunte ___.",
 "a": [
 "reihe"
-]
+],
+"gtk": true
 }
 ]
 },
@@ -579,7 +593,7 @@
 {
 "k": "read",
 "t": "Three words, three meanings",
-"b": "- **Taxonomy**: how organisms are classified (phenotypic or genotypic), **named** (nomenclature) and identified.\n- **Phylogeny**: ordering organisms by their evolutionary (genetic) relationship.\n- **Systematics**: the study of diversity and relationships. It links phylogeny with taxonomy.\nBefore genetics, bacteria were classified by structure and physiology. That is fine for identification but poor for evolutionary relationships."
+"b": "- **Taxonomy**: how organisms are classified (phenotypic or genotypic), **named** (nomenclature) and identified.\n- **Phylogeny**: ordering organisms by their evolutionary (genetic) relationship.\n- **Systematics**: the study of diversity and relationships. It links phylogeny with taxonomy.\nBefore genetics, bacteria were classified by structure and physiology. That is fine for identification but poor for evolutionary relationships.\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam."
 },
 {
 "k": "read",
@@ -751,7 +765,7 @@
 {
 "k": "read",
 "t": "Proteobacteria: the biggest, most varied phylum",
-"b": "Gram-negative, with huge metabolic diversity:\n- **Chemoorganotrophs**: *E. coli*, *Pseudomonas* (degrades many organic and toxic compounds; *P. aeruginosa* is a pathogen), pathogens such as *Salmonella*, *Shigella*, *Neisseria*, *Vibrio cholerae*, *Helicobacter pylori*, *Rickettsia* (obligate intracellular).\n- **Azotobacter**: free-living, aerobic **nitrogen fixer**.\n- **Purple phototrophic bacteria**: **anoxygenic** photosynthesis (no O_{2}) on internal membranes; use H_{2}S as the electron donor and store **elemental sulfur** inside the cell; autotrophs.\n- **Nitrifiers** (chemolithotrophs): *Nitrosococcus* NH_{3} → NO_{2}^{−}; *Nitrobacter* NO_{2}^{−} → NO_{3}^{−}.\n- **Methanotrophs**: C1 compounds (methane) as energy and carbon source; internal membranes; contain **sterols** (the only other sterol-containing bacteria are Mycoplasma).\n- **Acetic acid bacteria** (*Acetobacter*, *Gluconobacter*): ethanol → acetic acid; tolerate low pH.\n- **Bioluminescence** (*Photobacterium*, *Aliivibrio*, *Vibrio*): **lux operon** with luciferase; light only above a minimal cell density, controlled by **quorum sensing**.\n- Odd ones: *Bdellovibrio* (a predator living in another bacterium's periplasm), gliding **Myxobacteria** (no flagella, multicellular fruiting bodies), **sulfate/sulfur reducers** such as *Desulfovibrio* (anaerobic respiration)."
+"b": "Gram-negative, with huge metabolic diversity:\n- **Chemoorganotrophs**: *E. coli*, *Pseudomonas* (degrades many organic and toxic compounds; *P. aeruginosa* is a pathogen), pathogens such as *Salmonella*, *Shigella*, *Neisseria*, *Vibrio cholerae*, *Helicobacter pylori*, *Rickettsia* (obligate intracellular).\n- **Azotobacter**: free-living, aerobic **nitrogen fixer**.\n- **Purple phototrophic bacteria**: **anoxygenic** photosynthesis (no O_{2}) on internal membranes; use H_{2}S as the electron donor and store **elemental sulfur** inside the cell; autotrophs.\n- **Nitrifiers** (chemolithotrophs): *Nitrosococcus* NH_{3} → NO_{2}^{−}; *Nitrobacter* NO_{2}^{−} → NO_{3}^{−}.\n- **Methanotrophs**: C1 compounds (methane) as energy and carbon source; internal membranes; contain **sterols** (the only other sterol-containing bacteria are Mycoplasma).\n- **Acetic acid bacteria** (*Acetobacter*, *Gluconobacter*): ethanol → acetic acid; tolerate low pH.\n- **Bioluminescence** (*Photobacterium*, *Aliivibrio*, *Vibrio*): **lux operon** with luciferase; light only above a minimal cell density, controlled by **quorum sensing**.\n- Odd ones: 🍿 *Bdellovibrio* (a predator living in another bacterium's periplasm), gliding **Myxobacteria** (no flagella, multicellular fruiting bodies), **sulfate/sulfur reducers** such as *Desulfovibrio* (anaerobic respiration).\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam."
 },
 {
 "k": "mc",
@@ -768,7 +782,7 @@
 {
 "k": "read",
 "t": "Gram-positive bacteria",
-"b": "One of the rare cases where the cell-wall property (Gram stain) and 16S phylogeny agree. Three classes:\n- **Firmicutes**: non-sporulating lactic acid bacteria (*Lactobacillus*, *Lactococcus*, *Streptococcus*, *Leuconostoc*: dairy fermentation) and pathogens (*Staphylococcus*, *Listeria*, some *Streptococcus*). Sporulating: **Bacillus** (aerobe; enzymes, antibiotics, insecticidal toxin of *B. thuringiensis*) and **Clostridium** (**obligate anaerobe**, no respiratory chain; some make the most toxic substances known).\n- **Tenericutes = Mycoplasma**: **no cell wall** (so no Gram stain), smallest cells (0.2 µm), tiny genome (~500 kbp), **sterols** in the membrane resist osmotic lysis; chronic infections (*M. genitalium*: STD, urethritis).\n- **Actinobacteria**: coryneforms (*Corynebacterium*, *Arthrobacter*); **Mycobacterium** (**mycolic acids** → **acid-fast** staining; TB); filamentous **Streptomyces** (mycelium, **conidiospores**, smell of soil, most antibiotics)."
+"b": "One of the rare cases where the cell-wall property (Gram stain) and 16S phylogeny agree. Three classes:\n- **Firmicutes**: non-sporulating lactic acid bacteria (*Lactobacillus*, *Lactococcus*, *Streptococcus*, *Leuconostoc*: dairy fermentation) and pathogens (*Staphylococcus*, *Listeria*, some *Streptococcus*). Sporulating: **Bacillus** (aerobe; enzymes, antibiotics, insecticidal toxin of *B. thuringiensis*) and **Clostridium** (**obligate anaerobe**, no respiratory chain; some make the most toxic substances known).\n- **Tenericutes = Mycoplasma**: **no cell wall** (so no Gram stain), smallest cells (0.2 µm), tiny genome (~500 kbp), **sterols** in the membrane resist osmotic lysis; chronic infections (🍿 *M. genitalium*: STD, urethritis).\n- **Actinobacteria**: coryneforms (*Corynebacterium*, *Arthrobacter*); **Mycobacterium** (**mycolic acids** → **acid-fast** staining; TB); filamentous **Streptomyces** (mycelium, **conidiospores**, smell of soil, most antibiotics)."
 },
 {
 "k": "mc",
@@ -785,7 +799,7 @@
 {
 "k": "read",
 "t": "Cyanobacteria, Chlamydia, Spirochetes",
-"b": "**Cyanobacteria**: **oxygenic** phototrophs, the first O_{2} producers on Earth; chlorophyll a plus **phycobilin** accessory pigments; Gram-negative-like wall; morphology groups I–V (unicellular, colonial/baeocytes, filamentous, filamentous with heterocysts, branched). **Heterocysts** are specialised cells that **fix N_{2}** but cannot fix CO_{2}; they swap metabolites with neighbouring cells.\n**Chlamydia**: **obligate intracellular** parasites with poor metabolism; leading bacterial STD. Two forms: **elementary body** (small, dense, resistant, infectious: for transmission) and **reticulate body** (vegetative, replicating, non-infectious).\n**Spirochetes**: Gram-negative, motile, tightly coiled; **endoflagella** inside the periplasm. *Treponema pallidum* (syphilis), *Borrelia burgdorferi* (Lyme disease)."
+"b": "**Cyanobacteria**: **oxygenic** phototrophs, the first O_{2} producers on Earth; chlorophyll a plus **phycobilin** accessory pigments; Gram-negative-like wall; 🍿 morphology groups I–V (unicellular, colonial/baeocytes, filamentous, filamentous with heterocysts, branched). **Heterocysts** are specialised cells that **fix N_{2}** but cannot fix CO_{2}; they swap metabolites with neighbouring cells.\n**Chlamydia**: **obligate intracellular** parasites with poor metabolism; leading bacterial STD. Two forms: **elementary body** (small, dense, resistant, infectious: for transmission) and **reticulate body** (vegetative, replicating, non-infectious).\n**Spirochetes**: Gram-negative, motile, tightly coiled; **endoflagella** inside the periplasm. *Treponema pallidum* (syphilis), *Borrelia burgdorferi* (Lyme disease)."
 },
 {
 "k": "mc",
@@ -925,7 +939,8 @@
 "p": "Bacterial predator in the periplasm: ___.",
 "a": [
 "bdellovibrio"
-]
+],
+"gtk": true
 },
 {
 "p": "Gliding bacteria forming fruiting bodies: ___.",
@@ -1012,7 +1027,7 @@
 {
 "k": "read",
 "t": "Archaea",
-"b": "Five phyla. **No pathogenic species described so far.**\n- **Euryarchaeota**: physiologically diverse.\n  - **Extreme halophiles** (*Halobacterium*): need **≥ 9% NaCl** and grow in saturated brine (32%). They keep high internal **K^{+}** as a compatible solute, have acidic (negatively charged) proteins and cell-wall glycoproteins that bind Na^{+}, and some make ATP using light (Dead Sea, Great Salt Lake).\n  - **Methanogens**: produce **CH_{4}**, **obligate anaerobes** (strict anoxic culture), the terminal step of anaerobic breakdown of organic matter. Most use CO_{2}-type substrates; few use acetate, yet acetate is the main source of methane in nature. *Methanopyrus kandleri* still grows at **> 121 °C**.\n  - Extreme acidophile *Picrophilus* grows **below pH 0**.\n- **Crenarchaeota**: mostly **hyperthermophiles** (optimum > 80 °C); slow evolution makes them models of early life.\n- **Thaumarchaeota**: among the most abundant organisms on the planet; nitrifying chemolithoautotrophs working at extremely low NH_{3}."
+"b": "Five phyla. **No pathogenic species described so far.**\n- **Euryarchaeota**: physiologically diverse.\n  - **Extreme halophiles** (*Halobacterium*): need **≥ 9% NaCl** and grow in saturated brine (32%). They keep high internal **K^{+}** as a compatible solute, have acidic (negatively charged) proteins and cell-wall glycoproteins that bind Na^{+}, and some make ATP using light (Dead Sea, Great Salt Lake).\n  - **Methanogens**: produce **CH_{4}**, **obligate anaerobes** (strict anoxic culture), the terminal step of anaerobic breakdown of organic matter. 🍿 Most use CO_{2}-type substrates; few use acetate, yet acetate is the main source of methane in nature. 🍿 *Methanopyrus kandleri* still grows at **> 121 °C**.\n  - Extreme acidophile *Picrophilus* grows **below pH 0**.\n- **Crenarchaeota**: mostly **hyperthermophiles** (optimum > 80 °C); slow evolution makes them models of early life.\n- **Thaumarchaeota**: among the most abundant organisms on the planet; nitrifying chemolithoautotrophs working at extremely low NH_{3}.\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam."
 },
 {
 "k": "mc",
@@ -1029,7 +1044,7 @@
 {
 "k": "read",
 "t": "Fungi",
-"b": "About **100,000** described species (moulds, mushrooms, yeasts). Most closely related to **animals**. Mostly terrestrial decomposers (mineralising organic carbon); many are **mycorrhizal** plant symbionts or plant pathogens; few are animal pathogens.\n|Group|Key facts|\n|Chytridiomycetes|primitive, **flagellated spores**; *Batrachochytrium* kills amphibians worldwide|\n|Zygomycetes|*Rhizopus* (bread mould); Microsporidia: tiny parasites with small genomes (*Encephalitozoon*: ~2000 genes, no organelles)|\n|Glomeromycetes|**arbuscular endomycorrhiza**; obligate symbionts; ~80% of trees|\n|Ascomycetes|yeast *Saccharomyces cerevisiae*, *Neurospora*; **ascospores** after meiosis; lichens; exomycorrhiza|\n|Basidiomycetes|mushrooms (*Amanita*); **basidium** makes **basidiospores**; mostly haploid mycelium|\n**Conidiospores** are **asexual** spores. Yeast multiplies by **budding**; mating cells 'shmoo'."
+"b": "About **100,000** described species (moulds, mushrooms, yeasts). Most closely related to **animals**. Mostly terrestrial decomposers (mineralising organic carbon); many are **mycorrhizal** plant symbionts or plant pathogens; few are animal pathogens.\n|Group|Key facts|\n|Chytridiomycetes|primitive, **flagellated spores**; *Batrachochytrium* kills amphibians worldwide|\n|Zygomycetes|*Rhizopus* (bread mould); Microsporidia: tiny parasites with small genomes (*Encephalitozoon*: ~2000 genes, no organelles)|\n|Glomeromycetes|**arbuscular endomycorrhiza**; obligate symbionts; ~80% of trees|\n|Ascomycetes|yeast *Saccharomyces cerevisiae*, *Neurospora*; **ascospores** after meiosis; lichens; exomycorrhiza|\n|Basidiomycetes|mushrooms (*Amanita*); **basidium** makes **basidiospores**; mostly haploid mycelium|\n**Conidiospores** are **asexual** spores. Yeast multiplies by **budding**; 🍿 mating cells 'shmoo'."
 },
 {
 "k": "mc",
@@ -1046,7 +1061,8 @@
 {
 "k": "read",
 "t": "Viruses, viroids and prions",
-"b": "**Viruses**: nucleic acid (DNA or RNA) in a protein **capsid**, sometimes with a lipid **envelope**. They replicate only inside host cells.\nRNA virus cycle (e.g. coronavirus): attachment → entry and uncoating → translation of viral proteins → RNA replication by an RNA-dependent RNA polymerase → assembly → release.\nEffects on animal cells: **lytic** (cell dies), **persistent** (slow release), **latent**, or **transformation** (tumour).\nImmune protection: antibodies neutralise free virus; T cells kill infected cells; interferons.\n**Viroids**: naked infectious **RNA** with no capsid, **246–399 nucleotides**, causing plant diseases (potato spindle tuber viroid).\n**Prions**: infectious **protein** with no DNA or RNA. They have the same amino-acid sequence as a host protein but a different **folding**, and they convert the normal protein. They cause transmissible spongiform encephalopathies: scrapie (sheep), **BSE** (cattle), kuru and **Creutzfeldt-Jakob** disease (humans)."
+"b": "**Viruses**: nucleic acid (DNA or RNA) in a protein **capsid**, sometimes with a lipid **envelope**. They replicate only inside host cells.\n⭐ RNA virus cycle (exam scheme; 🍿 the coronavirus detail is good to know): attachment → entry and uncoating → translation of viral proteins → RNA replication by an RNA-dependent RNA polymerase → assembly → release.\nEffects on animal cells: **lytic** (cell dies), **persistent** (slow release), **latent**, or **transformation** (tumour).\n⭐ Immune protection (exam scheme): antibodies neutralise free virus; T cells kill infected cells; interferons.\n**Viroids**: naked infectious **RNA** with no capsid, **246–399 nucleotides**, causing plant diseases (potato spindle tuber viroid).\n**Prions**: infectious **protein** with no DNA or RNA. They have the same amino-acid sequence as a host protein but a different **folding**, and they convert the normal protein. They cause transmissible spongiform encephalopathies: scrapie (sheep), **BSE** (cattle), kuru and **Creutzfeldt-Jakob** disease (humans).",
+"imp": true
 },
 {
 "k": "mc",
@@ -1146,7 +1162,8 @@
 "p": "Methanopyrus kandleri still grows above ___ °C.",
 "a": [
 "121"
-]
+],
+"gtk": true
 },
 {
 "p": "Mostly hyperthermophilic archaeal phylum: ___.",
@@ -1203,13 +1220,15 @@
 "p": "Yeast multiplies by ___.",
 "a": [
 "budding"
-]
+],
+"imp": true
 },
 {
 "p": "The protein coat of a virus is the ___.",
 "a": [
 "capsid"
-]
+],
+"imp": true
 },
 {
 "p": "Naked infectious RNA of 246–399 nucleotides: ___.",
@@ -1247,7 +1266,7 @@
 {
 "k": "read",
 "t": "What a cell is made of and needs",
-"b": "Microbial growth = **increase in cell number**. Prerequisites: **water**, an energy source, a source of reducing power, macro-elements, micro-elements (trace elements), vitamins and growth factors.\nDry mass of a prokaryote: **C 50%**, O 20%, **N 14%**, H 8%, P 3%, S 1%, K 1%, Ca/Mg/Cl 0.5% each, Fe 0.2%.\n- **Auxotrophs** need **growth factors** (amino acids, purines, pyrimidines: needed in large amounts) and/or **vitamins** (coenzymes: small amounts). **Prototrophs** need neither.\n- Most heterotrophs need **C3 or larger**; only some use C1 (formate, methanol).\n- N and S occur mostly oxidised; most microbes reduce them. Some strict anaerobes and animal cells need reduced forms (amino acids, cysteine).\n- Phosphate: low demand; used as a **buffer** in media; high levels are toxic to many."
+"b": "Microbial growth = **increase in cell number**. Prerequisites: **water**, an energy source, a source of reducing power, macro-elements, micro-elements (trace elements), vitamins and growth factors.\n🍿 Dry mass of a prokaryote: **C 50%**, O 20%, **N 14%**, H 8%, P 3%, S 1%, K 1%, Ca/Mg/Cl 0.5% each, Fe 0.2%.\n- **Auxotrophs** need **growth factors** (amino acids, purines, pyrimidines: needed in large amounts) and/or **vitamins** (coenzymes: small amounts). **Prototrophs** need neither.\n- Most heterotrophs need **C3 or larger**; only some use C1 (formate, methanol).\n- N and S occur mostly oxidised; most microbes reduce them. Some strict anaerobes and animal cells need reduced forms (amino acids, cysteine).\n- Phosphate: low demand; used as a **buffer** in media; high levels are toxic to many.\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam."
 },
 {
 "k": "read",
@@ -1274,7 +1293,8 @@
 {
 "k": "read",
 "t": "Oxygen",
-"b": "|Class|O_{2} relation|Thioglycolate tube|\n|Obligate aerobe|requires O_{2}|growth only at the top|\n|Microaerophile|needs low O_{2}|band just below the surface|\n|Facultative anaerobe|uses O_{2}, can grow without|throughout, densest at top|\n|Aerotolerant anaerobe|doesn't use O_{2} but tolerates it|evenly throughout|\n|Obligate anaerobe|O_{2} is toxic|only at the bottom|\nAnaerobes need O_{2}-free media, oxygen absorbers, gassing or anaerobic boxes. Aerobes need guaranteed O_{2} supply (dissolved O_{2}: shaking, baffled flasks, aeration)."
+"b": "|Class|O_{2} relation|Thioglycolate tube|\n|Obligate aerobe|requires O_{2}|growth only at the top|\n|Microaerophile|needs low O_{2}|band just below the surface|\n|Facultative anaerobe|uses O_{2}, can grow without|throughout, densest at top|\n|Aerotolerant anaerobe|doesn't use O_{2} but tolerates it|evenly throughout|\n|Obligate anaerobe|O_{2} is toxic|only at the bottom|\nAnaerobes need O_{2}-free media, oxygen absorbers, gassing or anaerobic boxes. Aerobes need guaranteed O_{2} supply (dissolved O_{2}: shaking, baffled flasks, aeration).",
+"imp": true
 },
 {
 "k": "mc",
@@ -1286,12 +1306,14 @@
 "microaerophile"
 ],
 "c": 1,
-"w": "Even growth + no O_{2} use = aerotolerant. A facultative anaerobe grows densest at the top because O_{2} gives more energy."
+"w": "Even growth + no O_{2} use = aerotolerant. A facultative anaerobe grows densest at the top because O_{2} gives more energy.",
+"imp": true
 },
 {
 "k": "read",
 "t": "Water activity and temperature",
-"b": "**Water activity a_{w}** = water available in a solution or solid (0 to 1). Typical minimum ranges: bacteria 0.90–0.99, yeasts 0.88–0.91, **moulds 0.65–0.93** (moulds tolerate the driest food).\n- **Halophiles**: high salt. **Osmophiles**: high sugar. **Xerophiles**: dry environments.\n- Cells accumulate **compatible solutes** to keep their own water.\n**Temperature**: each organism has cardinal temperatures (minimum, optimum, maximum).\n|Class|Optimum|\n|Psychrophile|< 15 °C|\n|Mesophile|~ 20–45 °C (human pathogens ~37 °C)|\n|Thermophile|~ 45–80 °C|\n|Hyperthermophile|> 80 °C|"
+"b": "**Water activity a_{w}** = water available in a solution or solid (0 to 1). Typical minimum ranges: bacteria 0.90–0.99, yeasts 0.88–0.91, **moulds 0.65–0.93** (moulds tolerate the driest food).\n- **Halophiles**: high salt. **Osmophiles**: high sugar. **Xerophiles**: dry environments.\n- 🍿 Cells accumulate **compatible solutes** to keep their own water.\n**Temperature**: each organism has cardinal temperatures (minimum, optimum, maximum).\n|Class|Optimum|\n|Psychrophile|< 15 °C|\n|Mesophile|~ 20–45 °C (human pathogens ~37 °C)|\n|Thermophile|~ 45–80 °C|\n|Hyperthermophile|> 80 °C|",
+"imp": true
 },
 {
 "k": "mc",
@@ -1329,7 +1351,8 @@
 "Hydrogen"
 ],
 "c": 2,
-"w": "C 50%, O 20%, N 14%."
+"w": "C 50%, O 20%, N 14%.",
+"gtk": true
 },
 {
 "k": "mc",
@@ -1353,7 +1376,8 @@
 "psychrophiles"
 ],
 "c": 1,
-"w": "High sugar solute = osmophile."
+"w": "High sugar solute = osmophile.",
+"imp": true
 }
 ],
 "drill": [
@@ -1368,13 +1392,15 @@
 "p": "Carbon makes up about ___% of bacterial dry mass.",
 "a": [
 "50"
-]
+],
+"gtk": true
 },
 {
 "p": "Nitrogen makes up about ___% of bacterial dry mass.",
 "a": [
 "14"
-]
+],
+"gtk": true
 },
 {
 "p": "Strains needing growth factors: ___.",
@@ -1441,20 +1467,23 @@
 "p": "O_{2} is toxic to obligate ___.",
 "a": [
 "anaerobes"
-]
+],
+"imp": true
 },
 {
 "p": "Organisms needing low O_{2} concentrations: ___.",
 "a": [
 "microaerophiles",
 "microaerophilic"
-]
+],
+"imp": true
 },
 {
 "p": "Uses O_{2} but can grow without it: ___ anaerobe.",
 "a": [
 "facultative"
-]
+],
+"imp": true
 },
 {
 "p": "Available water in a material: water ___ (a_{w}).",
@@ -1466,19 +1495,22 @@
 "p": "Microbes tolerating high salt: ___.",
 "a": [
 "halophiles"
-]
+],
+"imp": true
 },
 {
 "p": "Microbes tolerating high sugar: ___.",
 "a": [
 "osmophiles"
-]
+],
+"imp": true
 },
 {
 "p": "Microbes living in dry environments: ___.",
 "a": [
 "xerophiles"
-]
+],
+"imp": true
 },
 {
 "p": "Optimum around 37 °C: ___.",
@@ -1511,7 +1543,7 @@
 {
 "k": "read",
 "t": "Counting cells",
-"b": "|Method|Measures|Dead vs alive?|\n|Counting chamber (Thoma, Neubauer)|total cells|no|\n|Electronic counter (Coulter)|total cells|no|\n|Dye exclusion (trypan blue, eukaryotes)|live cells|yes|\n|**CFU** plate count (colony forming units) after serial dilution|live cells|yes|\n**Cell mass**: *direct* (fresh mass, dry mass, total N or C, protein e.g. Bradford) or *indirect* (**turbidity OD_{600}**, metabolism: O_{2} use, CO_{2} or acid production).\nTurbidity measures scattered light. It is only linear up to about **OD 0.8**: above that, dilute to ~0.5 (never below 0.1), measure and multiply by the dilution factor. Each organism needs its **own standard curve** (OD vs cell count) because cells differ in size and shape. Always measure a **blank** (medium without cells) first."
+"b": "|Method|Measures|Dead vs alive?|\n|Counting chamber (Thoma, Neubauer)|total cells|no|\n|Electronic counter (Coulter)|total cells|no|\n|Dye exclusion (trypan blue, eukaryotes)|live cells|yes|\n|**CFU** plate count (colony forming units) after serial dilution|live cells|yes|\n**Cell mass**: *direct* (fresh mass, dry mass, total N or C, protein e.g. Bradford) or *indirect* (**turbidity OD_{600}**, metabolism: O_{2} use, CO_{2} or acid production).\nTurbidity measures scattered light. It is only linear up to about **OD 0.8**: above that, dilute to ~0.5 (never below 0.1), measure and multiply by the dilution factor. Each organism needs its **own standard curve** (OD vs cell count) because cells differ in size and shape. Always measure a **blank** (medium without cells) first.\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam."
 },
 {
 "k": "ex",
@@ -1534,7 +1566,8 @@
 {
 "k": "read",
 "t": "The four phases of a batch growth curve",
-"b": "- **Lag phase**: cells adapt, make enzymes and grow in size, but there is no division yet. It is long when cells move from rich to poor (or different) medium, and short or absent when exponential cells go into the same fresh medium.\n- **Exponential (log) phase**: division at a constant, maximal rate. The healthiest cells, most useful in biotech. The doubling time is the **generation time** (*E. coli* ~20 min).\n- **Stationary phase**: nutrients used up, waste and inhibitors accumulate; dividing = dying, so the cell number stays constant.\n- **Death phase**: cells lose viability at a uniform rate; dead cells outnumber living ones.\n> Plot log(cell number) or OD against time: a sigmoid curve."
+"b": "- **Lag phase**: cells adapt, make enzymes and grow in size, but there is no division yet. It is long when cells move from rich to poor (or different) medium, and short or absent when exponential cells go into the same fresh medium.\n- **Exponential (log) phase**: division at a constant, maximal rate. The healthiest cells, most useful in biotech. The doubling time is the **generation time** (*E. coli* ~20 min).\n- **Stationary phase**: nutrients used up, waste and inhibitors accumulate; dividing = dying, so the cell number stays constant.\n- **Death phase**: cells lose viability at a uniform rate; dead cells outnumber living ones.\n> Plot log(cell number) or OD against time: a sigmoid curve.",
+"imp": true
 },
 {
 "k": "mc",
@@ -1546,7 +1579,8 @@
 "replaced by death phase"
 ],
 "c": 1,
-"w": "Exponential cells already have the right enzymes for this medium."
+"w": "Exponential cells already have the right enzymes for this medium.",
+"imp": true
 },
 {
 "k": "read",
@@ -1583,7 +1617,7 @@
 {
 "k": "read",
 "t": "Enrichment and isolation",
-"b": "Why: pure cultures are needed for full physiological characterisation and for finding biotechnologically interesting organisms.\n**Enrichment culture**: choose selective incubation conditions and medium that copy the organism's ecological niche (e.g. *Azotobacter*: N-free medium, aerobic). The **Winogradsky column** (Sergei Winogradsky, 19th century) is an artificial microbial ecosystem with O_{2} and sulfide gradients, a long-term source of many bacteria.\n**Isolation**:\n- solid media: **streak plate**; agar dilution tubes (good for **anaerobes**)\n- liquid: **MPN** (most probable number) analysis, then inoculate many tubes with < 1 MPN each\n- modern: **laser tweezers**, **flow cytometry** (cell sorting)"
+"b": "Why: pure cultures are needed for full physiological characterisation and for finding biotechnologically interesting organisms.\n**Enrichment culture**: choose selective incubation conditions and medium that copy the organism's ecological niche (e.g. *Azotobacter*: N-free medium, aerobic). The **Winogradsky column** (Sergei Winogradsky, 19th century) is an artificial microbial ecosystem with O_{2} and sulfide gradients, a long-term source of many bacteria.\n**Isolation**:\n- solid media: **streak plate**; agar dilution tubes (good for **anaerobes**)\n- liquid: **MPN** (most probable number) analysis, then inoculate many tubes with < 1 MPN each\n- 🍿 modern: **laser tweezers**, **flow cytometry** (cell sorting)"
 },
 {
 "k": "mc",
@@ -1595,7 +1629,8 @@
 "death phase"
 ],
 "c": 3,
-"w": "Cells are dying (viable count drops) but dead cells are still counted in the total."
+"w": "Cells are dying (viable count drops) but dead cells are still counted in the total.",
+"imp": true
 }
 ],
 "quiz": [
@@ -1621,7 +1656,8 @@
 "Stationary, lag, exponential, death"
 ],
 "c": 1,
-"w": "Lag → log → stationary → death."
+"w": "Lag → log → stationary → death.",
+"imp": true
 },
 {
 "k": "try",
@@ -1689,7 +1725,8 @@
 "p": "Phase where cells adapt but don't divide: ___ phase.",
 "a": [
 "lag"
-]
+],
+"imp": true
 },
 {
 "p": "Phase of constant maximal division: ___ phase.",
@@ -1697,13 +1734,15 @@
 "exponential",
 "log",
 "logarithmic"
-]
+],
+"imp": true
 },
 {
 "p": "Division = death, constant cell number: ___ phase.",
 "a": [
 "stationary"
-]
+],
+"imp": true
 },
 {
 "p": "Generation time G = t / ___",
@@ -1751,7 +1790,8 @@
 "p": "Modern single-cell isolation tools: laser tweezers and flow ___.",
 "a": [
 "cytometry"
-]
+],
+"gtk": true
 }
 ]
 },
@@ -1763,7 +1803,7 @@
 {
 "k": "read",
 "t": "Three levels of killing",
-"b": "- **Sterilisation**: complete elimination of **all** microorganisms, spores included.\n- **Decontamination**: treating an object or surface to make it safe to handle.\n- **Disinfection**: inactivating **pathogens**.\nMethods are physical (heat, radiation, filtration) or chemical (external use; internal use = synthetic drugs and antibiotics)."
+"b": "- **Sterilisation**: complete elimination of **all** microorganisms, spores included.\n- **Decontamination**: treating an object or surface to make it safe to handle.\n- **Disinfection**: inactivating **pathogens**.\nMethods are physical (heat, radiation, filtration) or chemical (external use; internal use = synthetic drugs and antibiotics).\n\n> Icons from your slides: 🍿 = popcorn slide, good to know but not exam material (left out of tests and your confidence score). ⭐ = serious-man slide: this exact scheme may appear in the exam."
 },
 {
 "k": "read",
@@ -1792,7 +1832,7 @@
 {
 "k": "read",
 "t": "Radiation and filtration",
-"b": "- **UV**: modifies and breaks DNA; works only on surfaces (laminar flow hoods) or non-absorbing liquids.\n- **Ionising radiation**: creates ions and radicals (OH•) that attack lipids, proteins and DNA. The **D_{10}** dose gives a 10-fold reduction; sterilisation usually applies **12 × D_{10}**.\n|Organism|D_{10} (Gy)|\n|Humans (lethal dose)|10|\n|*E. coli*|300|\n|*Aspergillus niger*, yeast|500|\n|*Lactobacillus brevis*|1200|\n|*Deinococcus radiodurans*|2200|\n|*Clostridium botulinum* spores|3300|\n|Foot-and-mouth virus|13,000|\n- **Microwaves** kill through the heat they induce.\n- **Filtration** (e.g. 0.2 µm) for heat-sensitive liquids."
+"b": "- **UV**: modifies and breaks DNA; works only on surfaces (laminar flow hoods) or non-absorbing liquids.\n- **Ionising radiation**: creates ions and radicals (OH•) that attack lipids, proteins and DNA. The **D_{10}** dose gives a 10-fold reduction; sterilisation usually applies **12 × D_{10}**.\n🍿 The D_{10} table is from a popcorn slide:\n|Organism|D_{10} (Gy)|\n|Humans (lethal dose)|10|\n|*E. coli*|300|\n|*Aspergillus niger*, yeast|500|\n|*Lactobacillus brevis*|1200|\n|*Deinococcus radiodurans*|2200|\n|*Clostridium botulinum* spores|3300|\n|Foot-and-mouth virus|13,000|\n- **Microwaves** kill through the heat they induce.\n- **Filtration** (e.g. 0.2 µm) for heat-sensitive liquids."
 },
 {
 "k": "read",
@@ -1893,7 +1933,8 @@
 "Lactobacillus brevis"
 ],
 "c": 1,
-"w": "D_{10} 2200 Gy."
+"w": "D_{10} 2200 Gy.",
+"gtk": true
 },
 {
 "k": "mc",
@@ -1962,7 +2003,8 @@
 "p": "Lethal radiation dose for humans: about ___ Gy.",
 "a": [
 "10"
-]
+],
+"gtk": true
 },
 {
 "p": "Ethylene oxide gas is a ___.",
@@ -2062,13 +2104,15 @@
 "a": [
 "tamiflu",
 "oseltamivir"
-]
+],
+"gtk": true
 },
 {
 "p": "Antiviral blocking influenza uncoating: ___.",
 "a": [
 "amantadine"
-]
+],
+"gtk": true
 }
 ]
 },
