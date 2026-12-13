@@ -141,6 +141,18 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #chat textarea{flex:1;resize:none;min-height:46px;max-height:120px;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font:inherit;font-size:16px;color:inherit}
 #chat textarea:focus{border-color:var(--ink);outline:none}
 @media(max-width:600px){#chat{right:0;bottom:0;left:0;width:100%;height:85vh;border-radius:18px 18px 0 0}}
+.cal-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:18px}
+.cal-m h3{margin:0 0 8px}.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-w{font-size:12px;font-weight:700;color:var(--mute);text-align:center;padding-bottom:2px}
+.cal-d{position:relative;min-height:54px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;padding:4px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.cal-d b{font-size:14px;line-height:1}.cal-d .cl{font-size:10px;color:var(--mute);line-height:1.1}
+.cd{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:100%}.cd i{display:block;width:7px;height:7px;border-radius:50%}
+.cal-d.lt{background:var(--soft)}.cal-d.ok{background:color-mix(in srgb,#2a9d58 18%,var(--card));border-color:#2a9d58}
+.cal-d.no{background:color-mix(in srgb,#d64545 14%,var(--card));border-color:color-mix(in srgb,#d64545 55%,var(--line))}
+.cal-d.pr{box-shadow:inset 0 3px 0 #c2410c}.cal-d.ex{border:2px solid #d64545}.cal-d.ex .cl{color:#d64545;font-weight:800}
+.cal-d.now{outline:3px solid #2563eb;outline-offset:1px}.cal-d.sel{outline:3px solid var(--ink);outline-offset:1px}.cal-d.now.sel{outline-color:#2563eb;outline-width:4px}
+.cal-key{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}.cal-key li{display:flex;align-items:center;gap:8px}
+.cal-d.sw{min-height:0;width:22px;height:16px;padding:0;cursor:default;flex:none}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.plan li{grid-template-columns:minmax(0,1fr) auto}.plan .tag{grid-column:1/-1;justify-self:start}}
 @media(max-width:420px){.tiles{gap:7px}.tile .in{padding:7px 8px}.tile .nm{font-size:11px}}
@@ -332,7 +344,7 @@ function streak(){let n=0;for(let i=0;;i++){const dt=new Date(Date.now()-i*DAY);
 
 /* ---------- nav ---------- */
 function renderNav(route){
-  $('#nav').innerHTML=`<a href="#dashboard" ${route==='dashboard'?'aria-current="page"':''}>Dashboard</a><a href="#practice" style="--c:#c2410c" ${route==='practice'?'aria-current="page"':''}><span class="dot"></span>Practice exams</a>`+M.subjects.map(s=>`<a href="#${esc(s.id)}" style="--c:${esc(s.color)}" ${route===s.id?'aria-current="page"':''}><span class="dot"></span>${esc(s.short||s.name)}</a>`).join('');
+  $('#nav').innerHTML=`<a href="#dashboard" ${route==='dashboard'?'aria-current="page"':''}>Dashboard</a><a href="#practice" style="--c:#c2410c" ${route==='practice'?'aria-current="page"':''}><span class="dot"></span>Practice exams</a><a href="#calendar" style="--c:#2563eb" ${route==='calendar'?'aria-current="page"':''}><span class="dot"></span>Calendar</a>`+M.subjects.map(s=>`<a href="#${esc(s.id)}" style="--c:${esc(s.color)}" ${route===s.id?'aria-current="page"':''}><span class="dot"></span>${esc(s.short||s.name)}</a>`).join('');
   const cur=$('#nav [aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
 }
 
@@ -699,6 +711,76 @@ async function practicePage(){
     const qs=p.questions.map((x,j)=>({...x,id:'pp:'+p.id+':'+j,topic:x.topic?s.topics.find(t=>t.id===x.topic):null}));runPaper(s,qs,p.title,p.minutes||60,p.id)});
 }
 
+/* ---------- calendar (added 2026-12-13) ----------
+   Month view from today's month to the last exam. Past days: answers given, plan picks done/not done,
+   daily goal met. Today: today's plan. Future days: a projection (not saved) that spreads every topic still
+   under 80% over the study days until M.revisionStart with the same load rules as the planner, then the
+   practice-exam period and the exams. Tap a day for details. */
+function calPlan(loaded){
+  const k=today(),out={};const add=(d,x)=>(out[d]=out[d]||[]).push(x);
+  const todayIds=new Set((P.plan&&P.plan[k]||[]).map(r=>r.id));
+  const ranked=loaded.map(s=>({s,conf:subjConf(s),d:daysTo(examDate(s.id)),q:s.topics.filter(t=>topicConf(t)<80&&!todayIds.has(t.id))})).sort((a,b)=>(a.conf+a.d*0.6)-(b.conf+b.d*0.6));
+  const queue=[];for(let more=true;more;){more=false;for(const r of ranked){const t=r.q.shift();if(t){queue.push({s:r.s,t});more=true}}}
+  const total=queue.length;const pace=total/Math.max(0.5,studyDaysLeft()-LOADW[load(new Date().getDay())]);
+  let i=0,finish=null;const subjEnd={};
+  for(let dt=new Date(Date.now()+DAY);dKey(dt)<M.revisionStart;dt=new Date(dt.getTime()+DAY)){
+    const d=dKey(dt),L=load(dt.getDay());if(L==='light'){add(d,{k:'light'});continue}
+    const n=Math.min(HARD_CAP[L],Math.max(BASE_NEW[L],Math.ceil(pace*LOADW[L])));
+    for(let j=0;j<n&&i<queue.length;j++,i++){add(d,{k:'topic',...queue[i]});subjEnd[queue[i].s.id]=d;finish=d}
+    if(i>=queue.length&&!(out[d]||[]).some(x=>x.k==='topic'))add(d,{k:'review'})}
+  const over=queue.slice(i);
+  const order=loaded.map(s=>({s,e:examDate(s.id)})).sort((a,b)=>a.e<b.e?-1:1);let pi=0;
+  for(let dt=new Date(M.practiceStart+'T12:00:00');dKey(dt)<=M.practiceEnd;dt=new Date(dt.getTime()+DAY)){
+    const d=dKey(dt);if(d<=k)continue;const open=order.filter(o=>o.e>d);if(!open.length)continue;const o=open[pi++%open.length];add(d,{k:'paper',s:o.s})}
+  for(const s of loaded)add(examDate(s.id),{k:'exam',s});
+  for(const e of M.events||[])add(e.date,{k:'event',e});
+  return {out,total,finish,over,subjEnd}}
+async function calendarPage(){
+  const loaded=[];for(const m of M.subjects)if(m.file)loaded.push(await subject(m.id));
+  {const left=loaded.flatMap(s=>s.topics.filter(t=>topicConf(t)<80));const L=load(new Date().getDay());catchUp(loaded,today()>=M.practiceStart?'light':L,left.length/studyDaysLeft())}
+  const k=today(),CP=calPlan(loaded),SM=Object.fromEntries(loaded.map(s=>[s.id,s]));
+  const all=loaded.flatMap(s=>s.topics),doneN=all.filter(t=>topicConf(t)>=80).length;
+  const last=loaded.map(s=>examDate(s.id)).sort().pop()||M.practiceEnd;
+  const goal=d=>load(new Date(d+'T12:00:00').getDay())==='light'?5:10;
+  const dayInfo=d=>{const dt=new Date(d+'T12:00:00'),L=load(dt.getDay()),ans=(P.days||{})[d]||0,items=CP.out[d]||[];
+    const picks=(P.plan&&P.plan[d]||[]).map(r=>{const f=findTopic(loaded,r.id);return f&&{r,...f,done:planDone(r,f.t,d)}}).filter(Boolean);
+    return {d,L,ans,items,picks,past:d<k,isToday:d===k,met:ans>=goal(d),started:P.planStart&&d>=P.planStart,
+      exam:items.filter(x=>x.k==='exam'),paper:items.find(x=>x.k==='paper'),prac:d>=M.practiceStart&&d<=M.practiceEnd}};
+  const cell=d=>{const x=dayInfo(d);let cls='cal-d',dots=[],lab='';
+    if(x.isToday)cls+=' now';if(x.L==='light')cls+=' lt';if(x.prac)cls+=' pr';if(x.exam.length)cls+=' ex';
+    if(x.past){if(x.met)cls+=' ok';else if(x.started&&x.L!=='light'&&!x.ans)cls+=' no';
+      dots=x.picks.map(p=>`<i style="background:${esc(p.s.color)};opacity:${p.done?1:.35}"></i>`);lab=x.ans?`${x.ans}`:''}
+    else{const ts=x.isToday?x.picks.map(p=>({s:p.s,done:p.done})):x.items.filter(i=>i.k==='topic');dots=ts.map(p=>`<i style="background:${esc(p.s.color)};opacity:${p.done?1:.8}"></i>`);
+      lab=x.exam.length?'Exam':x.paper?'Paper':x.items.some(i=>i.k==='review')?'review':x.L==='light'?'light':''}
+    return `<button class="${cls}" data-day="${d}" aria-label="${esc(fmtD(d))}"><b>${+d.slice(8)}</b><span class="cd">${dots.slice(0,6).join('')}</span><span class="cl">${esc(lab)}</span></button>`};
+  const months=[];for(let m=new Date(k.slice(0,7)+'-01T12:00:00');dKey(m)<=last;m=new Date(m.getFullYear(),m.getMonth()+1,1,12)){
+    const y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate(),lead=(new Date(y,mo,1).getDay()+6)%7;
+    const days=[];for(let i=1;i<=n;i++)days.push(`${y}-${String(mo+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`);
+    months.push(`<div class="cal-m"><h3>${m.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h3><div class="cal-g">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span class="cal-w">${w}</span>`).join('')}${'<span></span>'.repeat(lead)}${days.map(cell).join('')}</div></div>`)}
+  const left=all.length-doneN;
+  const subjRows=loaded.map(s=>{const n=s.topics.length,dn=s.topics.filter(t=>topicConf(t)>=80).length,end=CP.subjEnd[s.id];
+    return `<div class="subrow" style="--c:${esc(s.color)};grid-template-columns:minmax(0,6.5em) minmax(0,1fr) auto;padding:2px 0"><b>${esc(s.short)}</b><span class="bar"><i style="width:${n?dn/n*100:0}%"></i></span><span class="small mute" style="white-space:nowrap">${dn}/${n}${dn<n?` · done by ${end?esc(fmtD(end)):'today'}`:' ✓'}</span></div>`}).join('');
+  $('#app').innerHTML=`<section class="wrap band"><h1>Calendar</h1>
+  <p class="mute" style="margin:8px 0 0">${doneN} of ${all.length} topics at 80%+. ${left?`${left} to go. At this pace you finish on <b>${CP.finish?esc(fmtD(CP.finish)):'today'}</b>${CP.over.length?`, but <b>${CP.over.length} topic${CP.over.length>1?'s':''} don't fit before ${esc(fmtD(M.revisionStart))}</b>: catch up on a light day or raise a day's load`:`, before the ${esc(fmtD(M.revisionStart))} target`}.`:'Everything is done: keep reviewing.'}</p>
+  <div class="grid2" style="margin-top:18px"><div class="panel"><h2>What's left, by subject</h2><div style="display:grid;gap:10px;margin-top:10px">${subjRows}</div></div>
+  <div class="panel"><h2>How to read it</h2><ul class="small cal-key"><li><span class="cal-d ok sw"></span>daily goal met</li><li><span class="cal-d no sw"></span>study day missed</li><li><span class="cal-d now sw"></span>today</li><li><span class="cal-d lt sw"></span>light day (Mon/Tue)</li><li><span class="cal-d pr sw"></span>practice-exam period</li><li><span class="cal-d ex sw"></span>exam</li><li><span class="cd"><i style="background:var(--ink)"></i></span> one dot per topic, in the subject's colour (faded = not finished)</li><li>Number on past days = answers given</li></ul><p class="small mute">Future days are a forecast from your current progress. It updates as you study. Tap a day for details.</p></div></div>
+  <div class="cal-wrap">${months.join('')}</div><div id="calx" class="panel" style="margin-top:18px"></div></section>`;
+  const show=d=>{const x=dayInfo(d);document.querySelectorAll('.cal-d.sel').forEach(b=>b.classList.remove('sel'));const b=document.querySelector(`[data-day="${d}"]`);if(b)b.classList.add('sel');
+    const li=[];
+    for(const e of x.exam)li.push(`<li style="--c:${esc(e.s.color)}"><span class="tag">Exam</span><span><b>${esc(e.s.name)}</b><br><span class="small mute">${esc(e.s.examInfo||'').slice(0,140)}</span></span></li>`);
+    for(const it of x.items.filter(i=>i.k==='event'))li.push(`<li style="--c:${esc((SM[it.e.subj]||{}).color||'#15171b')}"><span class="tag">Event</span><span><b>${esc(it.e.text)}</b>${it.e.prep?`<br><span class="small mute">${esc(it.e.prep)}</span>`:''}</span></li>`);
+    if(x.past||x.isToday){for(const p of x.picks)li.push(`<li style="--c:${p.done?'#2a9d58':esc(p.s.color)}"><span class="tag">${p.done?'Done ✓':x.isToday?p.s.short:'Not done'}</span><span><b>${p.r.m==='learn'?'Learn':'Drill'}: ${esc(p.t.t)}</b><br><span class="small mute">${esc(p.s.short)} · now ${topicConf(p.t)}%</span></span><a class="btn ghost" href="#${esc(p.s.id)}" data-tid="${esc(p.t.id)}" data-mode="${esc(p.r.m)}">Open</a></li>`);
+      if(!x.picks.length&&!x.isToday)li.push(`<li><span class="tag" style="background:var(--mute)">Log</span><span>${x.ans?`${x.ans} answers that day`:'Nothing recorded'}${x.started?'':' (before the planner started)'}</span></li>`);
+      else if(x.past)li.push(`<li><span class="tag" style="background:var(--mute)">Log</span><span>${x.ans} answers · goal ${goal(d)} ${x.met?'met ✓':'not met'}</span></li>`)}
+    else{for(const it of x.items.filter(i=>i.k==='topic'))li.push(`<li style="--c:${esc(it.s.color)}"><span class="tag">${esc(it.s.short)}</span><span><b>${modeFor(it.t)==='learn'?'Learn':'Drill'}: ${esc(it.t.t)}</b><br><span class="small mute">forecast · now ${topicConf(it.t)}%</span></span><a class="btn ghost" href="#${esc(it.s.id)}" data-tid="${esc(it.t.id)}" data-mode="${esc(modeFor(it.t))}">Start early</a></li>`);
+      if(x.paper)li.push(`<li style="--c:${esc(x.paper.s.color)}"><span class="tag">Paper</span><span><b>Practice exam: ${esc(x.paper.s.name)}</b><br><span class="small mute">timed exam-style paper</span></span><a class="btn ghost" href="#practice">Open</a></li>`);
+      if(x.items.some(i=>i.k==='review'))li.push(`<li><span class="tag" style="background:var(--mute)">Review</span><span><b>Reviews and weakest topics</b><br><span class="small mute">all topics already planned before this day</span></span></li>`);
+      if(x.L==='light')li.push(`<li><span class="tag" style="background:var(--mute)">Light</span><span><b>Full class day</b><br><span class="small mute">only due reviews, about 10 minutes</span></span></li>`)}
+    $('#calx').innerHTML=`<h2>${esc(fmtD(d))}${x.isToday?' · today':''}</h2><p class="small mute" style="margin:4px 0 10px">${x.L} day${x.prac?' · practice-exam period':''}</p>${li.length?`<ol class="plan">${li.join('')}</ol>`:'<p class="mute">Nothing planned.</p>'}`;bindJump()};
+  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{show(b.dataset.day);$('#calx').scrollIntoView({block:'nearest',behavior:'smooth'})});
+  show(k);
+}
+
 /* ---------- review across all subjects ---------- */
 async function reviewPage(){
   const all=[];for(const m of M.subjects)if(m.file){const s=await subject(m.id);all.push(...dueItems(s))}
@@ -710,10 +792,10 @@ async function reviewPage(){
 /* ---------- router ---------- */
 async function route(){CTX.topic=null;CTX.subj=null;CTX.step=null;CTX.attempt=null;
   const h=(location.hash||'#dashboard').slice(1);
-  const id=M.subjects.some(s=>s.id===h)?h:(['review','practice'].includes(h)?h:'dashboard');clearInterval(paperTimer);
-  if(syncOn()&&(id==='dashboard'||id==='review')&&Date.now()-pulledAt>10000)await pullSync();
+  const id=M.subjects.some(s=>s.id===h)?h:(['review','practice','calendar'].includes(h)?h:'dashboard');clearInterval(paperTimer);
+  if(syncOn()&&['dashboard','review','calendar'].includes(id)&&Date.now()-pulledAt>10000)await pullSync();
   renderNav(id);
-  try{if(id==='dashboard')await dashboard();else if(id==='review')await reviewPage();else if(id==='practice')await practicePage();else await subjectPage(id)}
+  try{if(id==='dashboard')await dashboard();else if(id==='review')await reviewPage();else if(id==='practice')await practicePage();else if(id==='calendar')await calendarPage();else await subjectPage(id)}
   catch(e){$('#app').innerHTML=`<div class="wrap band"><h2>Something didn't load</h2><p class="mute">${esc(e.message)}</p></div>`}
   window.scrollTo(0,0);
 }

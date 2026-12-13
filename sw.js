@@ -1,6 +1,6 @@
 /* Exam Mode service worker: works offline, and picks up new lessons when online.
    Bump VERSION whenever you change any file, so phones pick up the new app. */
-const VERSION = "v3";
+const VERSION = "v4";
 const APP = "exam-app-" + VERSION;
 const FONTS = "exam-fonts";
 const FILES = [
